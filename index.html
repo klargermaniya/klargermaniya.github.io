@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klar! Germaniya</title>
+<meta name="description" content="Germaniyada hayot, iş va hujjatlar – qisqa va aniq. Bepul kalkulyatorlar va foydali havolalar.">
+<style>
+:root{color-scheme:dark;--bg:#0b1033;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ink:#f4f6ff;--soft:#b9c1e6;--acc:#5aa2ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:640px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(160deg,#1b2a7a,#0b1033 75%);padding:22px 0 34px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2a3aa8,#0b1033 70%);display:grid;place-items:center;font-weight:900;font-size:22px;color:#7d86ff;border:1px solid var(--line)}
+.langs{display:flex;gap:6px}
+.langs button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:18px 0 8px;font-weight:800}
+h1 b{color:var(--acc)}
+.lead{color:var(--soft);margin:0;font-size:17px}
+h2{font-size:19px;margin:28px 0 12px}
+.main{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#2f6bff,#8b5cf6);border-radius:22px;padding:20px 22px;box-shadow:0 10px 30px rgba(60,90,255,.25)}
+.main strong{display:block;font-size:21px;line-height:1.2}
+.main span{display:block;color:#e8ecff;margin-top:6px}
+.main em{font-style:normal;display:inline-block;margin-top:12px;background:rgba(255,255,255,.18);border-radius:16px;padding:4px 12px;font-weight:600}
+.main:focus-visible,.ch a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.soon{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.soon span{border:1px dashed var(--line);border-radius:16px;padding:6px 12px;color:var(--soft);font-size:14px}
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ch a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+footer{margin:34px 0 40px;color:var(--soft);font-size:14px}
+footer p{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo" aria-hidden="true">K!</div>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-l="uz" aria-pressed="true">Özbekça</button>
+        <button data-l="ru" aria-pressed="false">Русский</button>
+        <button data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <h1>Klar! <b data-t="brand">Germaniya</b></h1>
+    <p class="lead" data-t="lead">Germaniyada hayot, iş va hujjatlar – qisqa va aniq.</p>
+  </div>
+</header>
+<main class="wrap">
+  <h2 data-t="hTools">Bepul kalkulyatorlar</h2>
+  <a class="main" id="ck" href="chancenkarte/#uz" data-goatcounter-click="hub-chancenkarte">
+    <strong data-t="ckT">Chancenkarte kalkulyatori</strong>
+    <span data-t="ckS">Ballaringiz va oldindan kerakli pul – rasmiy qoidalar asosida.</span>
+    <em data-t="ckB">Ochiş →</em>
+  </a>
+  <div class="soon"><span data-t="soon">Tez orada:</span><span>Blue Card</span><span data-t="stud">Talabalar</span><span data-t="tour">Turistlar va mehmonlar</span></div>
+
+  <h2 data-t="hCh">Kanallarimiz</h2>
+  <div class="ch">
+    <a href="https://www.youtube.com/@klar.germaniya" data-goatcounter-click="hub-youtube">YouTube</a>
+    <a href="https://t.me/klargermaniya" data-goatcounter-click="hub-telegram">Telegram</a>
+    <a href="https://www.instagram.com/klargermaniya" data-goatcounter-click="hub-instagram">Instagram</a>
+  </div>
+
+  <footer>
+    <p data-t="disc">Umumiy maʼlumot, yuridik maslahat emas.</p>
+    <p data-t="priv">Bu sahifada faqat anonim tashriflar soni hisoblanadi (GoatCounter, cookie-siz). Şaxsiy maʼlumot yiğilmaydi.</p>
+  </footer>
+</main>
+<script>
+{
+const T={
+ru:{brand:"Германия",lead:"Жизнь, работа и документы в Германии – просто и понятно.",hTools:"Бесплатные калькуляторы",ckT:"Калькулятор Chancenkarte",ckS:"Ваши баллы и деньги, нужные заранее – по официальным правилам.",ckB:"Открыть →",soon:"Скоро:",stud:"Студенты",tour:"Туристы и гости",hCh:"Наши каналы",disc:"Общая информация, не юридическая консультация.",priv:"На этой странице считается только анонимное число посещений (GoatCounter, без cookies). Личные данные не собираются."},
+en:{brand:"Germany",lead:"Life, work and paperwork in Germany – made simple.",hTools:"Free calculators",ckT:"Chancenkarte calculator",ckS:"Your points and the money you need upfront – based on the official rules.",ckB:"Open →",soon:"Coming soon:",stud:"Students",tour:"Tourists and visitors",hCh:"Our channels",disc:"General information, not legal advice.",priv:"This page only counts anonymous visits (GoatCounter, no cookies). No personal data is collected."},
+uz:{}
+};
+document.querySelectorAll('[data-t]').forEach(e=>T.uz[e.dataset.t]=e.textContent);
+function setLang(l){
+  const lang=T[l]?l:"uz";document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(v)e.textContent=v});
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
+  document.getElementById('ck').setAttribute('href','chancenkarte/#'+lang);
+}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.l}));
+const fromHash=()=>setLang((location.hash||"#uz").slice(1).toLowerCase());
+addEventListener('hashchange',fromHash);fromHash();
+}
+</script>
+<script data-goatcounter="https://klargermaniya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

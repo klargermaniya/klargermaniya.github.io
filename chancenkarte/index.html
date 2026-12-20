@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chancenkarte kalkulyatori</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1033;--band:#121a4d;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ink:#f4f6ff;--soft:#b9c1e6;--acc:#5aa2ff;--ok:#3ddc84;--warn:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:.2em 0 .25em;font-weight:800}
+h2{font-size:21px;margin:0 0 12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(160deg,#1b2a7a,#0b1033 70%);padding:22px 0 30px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px}.brand b{color:var(--acc)}
+.langs{display:flex;gap:6px}
+.langs button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lead{color:var(--soft);max-width:60ch;margin:0}
+.pill{display:inline-block;background:rgba(90,162,255,.16);color:#cfe2ff;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="../#uz" id="home" style="color:inherit;text-decoration:none">← Klar! <b data-t="brand">Germaniya</b></a>
+      <div class="langs" role="group" aria-label="Language">
+        <button id="l-uz" data-l="uz" aria-pressed="true">Özbekça</button>
+        <button id="l-ru" data-l="ru" aria-pressed="false">Русский</button>
+        <button id="l-en" data-l="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+    <p class="pill" data-t="pill">Bepul · 2 daqiqa</p>
+    <h1 data-t="h1">Chancenkarte kalkulyatori</h1>
+    <p class="lead" data-t="lead">Ballaringizni va oldindan kerak bölgan pulni hisoblang. Rasmiy qoidalar (§ 20a va § 20b AufenthG) asosida.</p>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:18px}
+.q{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.q:first-of-type{border-top:0}
+.q input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.q span{flex:1}.q em{font-style:normal;color:var(--acc);font-weight:700;white-space:nowrap}
+.or{margin-top:12px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px}
+.or .q{border-top:0;padding:0}
+label.sel{display:block;padding:10px 0;border-top:1px solid var(--line)}
+select,input[type=number]{width:100%;min-height:44px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:#141c52;color:var(--ink);font:16px system-ui,sans-serif;padding:0 12px}
+select:focus,input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{color:var(--soft);font-size:14px;margin:6px 0 0}
+</style>
+<main>
+<div class="wrap grid">
+  <div>
+    <section class="card" aria-labelledby="h-basic">
+      <h2 id="h-basic" data-t="hBasic">1. Asosiy şartlar – hammasi kerak</h2>
+      <label class="q"><input type="checkbox" id="b-qual"><span data-t="bQual">Oliy maʼlumot yoki kamida 2 yillik kasb-hunar taʼlimi – olingan davlatda rasman tan olingan (anabin H+ yoki ZAB)</span></label>
+      <label class="q"><input type="checkbox" id="b-lang"><span data-t="bLang">Nemis tili A1 yoki ingliz tili B2 (sertifikat bilan)</span></label>
+      <label class="q"><input type="checkbox" id="b-money"><span data-t="bMoney">Mablağ: oyiga 1 091 € – bloklangan hisob, Verpflichtungserklärung yoki yarim stavkali iş şartnomasi (haftasiga 20 soatgaça)</span></label>
+      <div class="or">
+        <label class="q"><input type="checkbox" id="b-full"><span data-t="bFull">Yoki: diplomim Germaniyada töliq tan olingan yoki Germaniyada olingan (Fachkraft) – bu holda til va ball şart emas, faqat mablağ kerak</span></label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-pts">
+      <h2 id="h-pts" data-t="hPts">2. Ballar – kamida 6 kerak</h2>
+      <label class="q"><input type="checkbox" id="p-part"><span data-t="pPart">Diplomim Germaniyada qisman tan olingan (Teilanerkennung)</span><em>+4</em></label>
+      <label class="q"><input type="checkbox" id="p-short"><span data-t="pShort">Kasbim Germaniyada taqçil (Mangelberuf), masalan, IT yoki şifokor</span><em>+1</em></label>
+      <label class="sel"><span data-t="pExp">Diplomdan keyingi iş tajribasi (kasbingiz böyiça)</span>
+        <select id="p-exp"><option value="0" data-t="exp0">Yöq yoki 2 yildan kam</option><option value="2" data-t="exp2">Sönggi 5 yilda kamida 2 yil (+2)</option><option value="3" data-t="exp3">Sönggi 7 yilda kamida 5 yil (+3)</option></select></label>
+      <label class="sel"><span data-t="pDe">Nemis tili</span>
+        <select id="p-de"><option value="0" data-t="de0">Yöq yoki A1</option><option value="1">A2 (+1)</option><option value="2">B1 (+2)</option><option value="3" data-t="de3">B2 yoki undan yuqori (+3)</option></select></label>
+      <label class="q"><input type="checkbox" id="p-en"><span data-t="pEn">Ingliz tili C1 yoki undan yuqori (yoki ona tili)</span><em>+1</em></label>
+      <label class="sel"><span data-t="pAge">Yoşingiz (ariza kuni)</span>
+        <select id="p-age"><option value="2" data-t="age2">35 yoşgaça (+2)</option><option value="1" data-t="age1">35 yoşdan 40 yoşgaça (+1)</option><option value="0" data-t="age0">40 yoşdan katta</option></select>
+        <span class="note" style="display:block" data-t="nAge">Roppa-rosa 35 yoki 40 yoşda bölsangiz, elçixonadan aniqlang.</span></label>
+      <label class="q"><input type="checkbox" id="p-stay"><span data-t="pStay">Sönggi 5 yilda Germaniyada kamida 6 oy uzluksiz, qonuniy yaşagansiz (turist emas)</span><em>+1</em></label>
+      <label class="q"><input type="checkbox" id="p-sp"><span data-t="pSp">Turmuş örtoğingiz ham barça şartlarga mos va birga ariza beradi</span><em>+1</em></label>
+    </section>
+  </div>
+
+<style>
+.res{position:sticky;top:16px}
+@media(max-width:860px){.res{position:static}}
+.meter{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big{font-size:84px;font-weight:800;line-height:1}
+.of{font-size:18px;color:var(--soft)}
+.bar{height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 6px;position:relative}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:7px;transition:width .35s}
+.bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);left:37.5%}
+.scale{position:relative;height:20px;color:var(--soft);font-size:13px}
+.scale span{position:absolute}
+.status{margin-top:14px;padding:12px 14px;border-radius:14px;font-weight:600}
+.status.ok{background:rgba(61,220,132,.14);color:#9ff0c3}
+.status.no{background:rgba(255,107,94,.14);color:#ffc1bb}
+</style>
+  <aside class="res">
+    <section class="card" aria-live="polite">
+      <h2 data-t="hRes">Sizning ballaringiz</h2>
+      <div class="meter"><span class="big" id="score">0</span><span class="of" id="need"></span></div>
+      <div class="bar"><i id="fill"></i><b></b></div>
+      <div class="scale"><span style="left:0">0</span><span style="left:37.5%;transform:translateX(-50%)">6</span><span style="right:0">16</span></div>
+      <div class="status no" id="status"></div>
+    </section>
+
+<style>
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.row span{flex:1}.row strong{text-align:right;overflow-wrap:anywhere;max-width:45%}
+.tot{font-size:22px;font-weight:800;border-top:2px solid var(--ink);margin-top:6px;padding-top:10px}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
+.inp label{font-size:14px;color:var(--soft);display:flex;flex-direction:column;justify-content:flex-end}
+</style>
+    <section class="card" aria-labelledby="h-bud">
+      <h2 id="h-bud" data-t="hBud">3. Oldindan kerakli pul</h2>
+      <div class="row"><span data-t="rFunds">Mablağ: 12 oy × 1 091 € (2026)</span><strong id="fundsAmt">13 092 €</strong></div>
+      <p class="note" data-t="nFunds">Bu tölov emas: Germaniyada yaşaş uçun öz pulingiz, har oy bir qismini olasiz.</p>
+      <p class="note" data-t="nSponsor">Verpflichtungserklärung bölsa, bu pul sizning hisobingizda bölişi şart emas – uni kafilingiz kafolatlaydi (bloklangan hisob haqi ham yöq).</p>
+      <div class="row"><span data-t="rVisa">Milliy viza yiğimi</span><strong>75 €</strong></div>
+      <p class="note" data-t="nVisa">Mahalliy valyutada tölanadi; 18 yoşgaça – 37,50 €.</p>
+      <p class="note" data-t="nYours">Quyidagilarni özingiz kiriting (narxlar har xil):</p>
+      <div class="inp">
+        <label><span data-t="iFee">Bloklangan hisob xizmat haqi, €</span><input type="number" id="i-fee" min="0" max="100000" step="10" value="100"></label>
+        <label><span data-t="iDoc">Tarjima va diplom baholaş, €</span><input type="number" id="i-doc" min="0" max="100000" step="10" value="300"></label>
+        <label><span data-t="iFly">Aviaçipta, €</span><input type="number" id="i-fly" min="0" max="100000" step="10" value="350"></label>
+        <label><span data-t="iRent">Oylik ijara (kommunalsiz, Kaltmiete), €</span><input type="number" id="i-rent" min="0" max="100000" step="10" value="500"></label>
+        <label><span data-t="iDep">Depozit, oy (eng köpi 3)</span><input type="number" id="i-dep" min="0" max="3" step="1" value="3"></label>
+        <label><span data-t="iIns">Tibbiy suğurta, €/oy</span><input type="number" id="i-ins" min="0" max="100000" step="5" value="80"></label>
+      </div>
+      <p class="note" data-t="nSample">Boşlanğiç raqamlar – faqat namuna, özingizniki bilan almaştiring. Depozitni 3 qismga bölib tölaş mumkin.</p>
+      <div class="row"><span data-t="rExtra">Mablağdan taşqari (viza, xizmat, hujjatlar, çipta, depozit)</span><strong id="extra">0 €</strong></div>
+      <div class="row"><span data-t="rMonth">Har oy: ijara + suğurta (mablağdan tölanadi)</span><strong id="month">0 €</strong></div>
+      <div class="row tot"><span data-t="rTotal">Jami oldindan</span><strong id="total">0 €</strong></div>
+    </section>
+  </aside>
+</div>
+</main>
+
+<style>
+footer{background:var(--band);border-top:1px solid var(--line);padding:30px 0 40px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
+.disc{color:var(--soft);font-size:14px}
+.links a{display:inline-block;margin:0 14px 8px 0;font-weight:600;padding:10px 4px}footer li a{display:inline-block;padding:12px 0}
+</style>
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h2 data-t="hSrc">Qoidalar va manbalar</h2>
+      <ul>
+        <li><span data-t="s1">Asosiy şartlar va ballar: Germaniya yaşaş qonuni (Aufenthaltsgesetz),</span> <a href="https://www.gesetze-im-internet.de/aufenthg_2004/__20a.html">§ 20a</a>, <a href="https://www.gesetze-im-internet.de/aufenthg_2004/__20b.html">§ 20b</a></li>
+        <li><span data-t="s2">Rasmiy ballar jadvali va bepul tekşiruv:</span> <a href="https://www.make-it-in-germany.com/de/visum-aufenthalt/chancenkarte/chancenkarte-zur-jobsuche">make-it-in-germany.com</a></li>
+        <li><span data-t="s3">Mablağ 1 091 €/oy (2026):</span> <a href="https://www.make-it-in-germany.com/pdf-lebensunterhaltssicherung">make-it-in-germany.com (PDF)</a>. <span data-t="s3b">Viza yiğimi:</span> <a href="https://www.auswaertiges-amt.de/de/service/visa-und-aufenthalt/visabestimmungen-allgemein">auswaertiges-amt.de</a>. <span data-t="s3c">Depozit:</span> <a href="https://www.gesetze-im-internet.de/bgb/__551.html">BGB § 551</a></li>
+        <li data-t="s4">1 091 € – faqat 2026-yil uçun. 2027-yilgi miqdorni elçixona saytida tekşiring.</li>
+      </ul>
+      <p class="disc" data-t="disc">Umumiy maʼlumot, yuridik maslahat emas. Natija viza berilişiga kafolat emas, qarorni faqat Germaniya elçixonasi qabul qiladi. Hisob-kitob brauzeringizda bajariladi: kiritgan maʼlumotlaringiz heç qayerga yuborilmaydi. Biz faqat anonim tashriflar sonini hisoblaymiz (GoatCounter, cookie-siz). Tekşirilgan: 2026-yil 20-dekabr.</p>
+    </div>
+    <div>
+      <h2 data-t="hMore">Kanalimiz</h2>
+      <p class="disc" data-t="series">Tez orada: «Chancenkarte: kelganingizdan keyin» seriyasi (7 qism).</p>
+      <p class="links"><a href="https://www.youtube.com/@klar.germaniya">YouTube</a><a href="https://t.me/klargermaniya">Telegram</a><a href="https://www.instagram.com/klargermaniya">Instagram</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const ru3=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:(m>=2&&m<=4&&(h<12||h>14)?b:c)};
+const T={
+ru:{brand:"Германия",pill:"Бесплатно · 2 минуты",h1:"Калькулятор Chancenkarte",lead:"Посчитайте свои баллы и деньги, которые нужны заранее. По официальным правилам (§ 20a и § 20b AufenthG).",
+hBasic:"1. Основные условия – нужны все",bQual:"Высшее образование или профобразование не менее 2 лет – официально признано в стране, где получено (anabin H+ или ZAB)",bLang:"Немецкий A1 или английский B2 (с сертификатом)",bMoney:"Средства: 1 091 € в месяц – блокированный счёт, Verpflichtungserklärung или договор о частичной занятости (до 20 часов в неделю)",bFull:"Или: диплом полностью признан или получен в Германии (Fachkraft) – тогда язык и баллы не нужны, только средства",
+hPts:"2. Баллы – нужно минимум 6",pPart:"Диплом частично признан в Германии (Teilanerkennung)",pShort:"Моя профессия в дефиците (Mangelberuf), например IT или врач",pExp:"Опыт работы после диплома (по профессии)",exp0:"Нет или меньше 2 лет",exp2:"От 2 лет за последние 5 (+2)",exp3:"От 5 лет за последние 7 (+3)",pDe:"Немецкий язык",de0:"Нет или A1",de3:"B2 или выше (+3)",pEn:"Английский C1 или выше (или родной)",pAge:"Возраст (на день подачи)",age2:"До 35 лет (+2)",age1:"От 35 до 40 лет (+1)",age0:"Старше 40",nAge:"Если вам ровно 35 или 40, уточните в посольстве.",pStay:"За последние 5 лет не менее 6 месяцев подряд законно жили в Германии (не туризм)",pSp:"Супруг(а) тоже выполняет все условия и подаёт заявление вместе с вами",
+hRes:"Ваши баллы",hBud:"3. Деньги заранее",rFunds:"Средства: 12 мес. × 1 091 € (2026)",nFunds:"Это не платёж: это ваши деньги на жизнь в Германии, вы получаете часть каждый месяц.",nSponsor:"С Verpflichtungserklärung эта сумма не нужна на вашем счёте – её гарантирует ваш поручитель (и комиссии за блокированный счёт нет).",rVisa:"Сбор за национальную визу",nVisa:"Оплачивается в местной валюте; до 18 лет – 37,50 €.",nYours:"Остальное введите сами (цены разные):",iFee:"Комиссия за блокированный счёт, €",iDoc:"Переводы и оценка диплома, €",iFly:"Авиабилет, €",iRent:"Аренда в месяц (без коммунальных, Kaltmiete), €",iDep:"Залог, месяцев (макс. 3)",iIns:"Медстраховка, € в месяц",nSample:"Начальные цифры – только пример, замените своими. Залог можно оплатить тремя частями.",rExtra:"Сверх средств (виза, сборы, документы, билет, залог)",rMonth:"Каждый месяц: аренда + страховка (из средств)",rTotal:"Итого заранее",
+hSrc:"Правила и источники",s1:"Основные условия и баллы: Закон о пребывании (Aufenthaltsgesetz),",s2:"Официальная таблица баллов и бесплатная проверка:",s3:"Средства 1 091 €/мес (2026):",s3b:"Визовый сбор:",s3c:"Залог:",s4:"1 091 € – только на 2026 год. Сумму на 2027 год проверьте на сайте посольства.",disc:"Общая информация, не юридическая консультация. Результат не гарантирует выдачу визы, решение принимает только посольство Германии. Расчёт идёт в вашем браузере: введённые данные никуда не отправляются. Мы считаем только анонимное число посещений (GoatCounter, без cookies). Проверено: 20 декабря 2026 г.",hMore:"Наш канал",series:"Скоро: серия «Chancenkarte: после приезда» (7 частей).",
+need:n=>`${ru3(n,"балл","балла","баллов")} · нужно минимум 6`,ok:"Баллов достаточно.",no:n=>`Не хватает ${n} ${ru3(n,"балла","баллов","баллов")}.`,full:"Fachkraft: баллы не нужны.",okMiss:"Баллов достаточно, но не выполнены основные условия из пункта 1.",fullMiss:"Fachkraft: баллы не нужны, но нужны средства из пункта 1."},
+en:{brand:"Germany",pill:"Free · 2 minutes",h1:"Chancenkarte calculator",lead:"Work out your points and the money you need upfront. Based on the official rules (§ 20a and § 20b AufenthG).",
+hBasic:"1. Basic requirements – all are required",bQual:"University degree or at least 2 years of vocational training – officially recognised in the country where you obtained it (anabin H+ or ZAB)",bLang:"German A1 or English B2 (with a certificate)",bMoney:"Funds: 1,091 € a month – blocked account, Verpflichtungserklärung or a part-time job contract (up to 20 hours a week)",bFull:"Or: my qualification is fully recognised in Germany or obtained in Germany (skilled worker) – then no language or points needed, only the funds",
+hPts:"2. Points – you need at least 6",pPart:"Qualification partly recognised in Germany (Teilanerkennung)",pShort:"My job is a shortage occupation (Mangelberuf), e.g. IT or doctor",pExp:"Work experience after your qualification (in your field)",exp0:"None or under 2 years",exp2:"2+ years in the last 5 (+2)",exp3:"5+ years in the last 7 (+3)",pDe:"German",de0:"None or A1",de3:"B2 or higher (+3)",pEn:"English C1 or higher (or native)",pAge:"Age (on the day you apply)",age2:"Up to 35 (+2)",age1:"From 35 to 40 (+1)",age0:"Over 40",nAge:"If you are exactly 35 or 40, ask the embassy.",pStay:"In the last 5 years you lived legally in Germany for at least 6 months in a row (not as a tourist)",pSp:"Your spouse also meets all requirements and applies with you",
+hRes:"Your points",hBud:"3. Money you need upfront",rFunds:"Funds: 12 months × 1,091 € (2026)",nFunds:"Not a fee: it is your own money for living in Germany, paid out to you month by month.",nSponsor:"With a Verpflichtungserklärung you don't need this sum yourself – your sponsor guarantees it (and there is no blocked-account fee).",rVisa:"National visa fee",nVisa:"Paid in local currency; under 18 – 37.50 €.",nYours:"Enter the rest yourself (prices vary):",iFee:"Blocked account fee, €",iDoc:"Translations and degree evaluation, €",iFly:"Flight, €",iRent:"Monthly rent excl. utilities (Kaltmiete), €",iDep:"Deposit, months (max. 3)",iIns:"Health insurance, €/month",nSample:"Starting numbers are only an example – replace them with yours. The deposit can be paid in 3 instalments.",rExtra:"On top of the funds (visa, fees, documents, flight, deposit)",rMonth:"Each month: rent + insurance (paid from the funds)",rTotal:"Total upfront",
+hSrc:"Rules and sources",s1:"Basic requirements and points: German Residence Act (Aufenthaltsgesetz),",s2:"Official points table and free self-check:",s3:"Funds 1,091 €/month (2026):",s3b:"Visa fee:",s3c:"Deposit:",s4:"1,091 € applies to 2026 only. Check the 2027 amount on your embassy's website.",disc:"General information, not legal advice. The result does not guarantee a visa; only the German embassy decides. The calculation runs in your browser: nothing you enter is sent anywhere. We only count anonymous visits (GoatCounter, no cookies). Checked: 20 December 2026.",hMore:"Our channel",series:"Coming soon: series \"Chancenkarte: after you arrive\" (7 episodes).",
+need:n=>`${n==1?"point":"points"} · you need at least 6`,ok:"You have enough points.",no:n=>`${n} more ${n==1?"point":"points"} needed.`,full:"Skilled worker: no points needed.",okMiss:"Enough points, but the basic requirements in step 1 are not met yet.",fullMiss:"Skilled worker: no points needed, but you still need the funds from step 1."},
+uz:{need:()=>"ball · kamida 6 kerak",ok:"Ball yetarli.",no:n=>`Yana ${n} ball kerak.`,full:"Fachkraft: ball kerak emas.",okMiss:"Ball yetarli, lekin 1-banddagi asosiy şartlar hali bajarilmagan.",fullMiss:"Fachkraft: ball kerak emas, lekin 1-banddagi mablağ kerak."}
+};
+const uz={};document.querySelectorAll('[data-t]').forEach(e=>uz[e.dataset.t]=e.textContent);
+Object.assign(T.uz,uz);
+const $=i=>document.getElementById(i);
+let lang="uz";
+const fmt=n=>new Intl.NumberFormat(lang=="en"?"en-GB":"ru-RU").format(Math.round(n))+" €";
+function setLang(l){
+  lang=T[l]?l:"uz";document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(typeof v=="string")e.textContent=v});
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
+  document.title=T[lang].h1;document.getElementById('home').setAttribute('href','../#'+lang);calc();
+}
+function num(id,max){let v=parseFloat($(id).value);if(!isFinite(v)||v<0)v=0;return Math.min(v,max)}
+function clampAll(){document.querySelectorAll('input[type=number]').forEach(e=>{const mx=+e.max||100000;let v=parseFloat(e.value);if(!isFinite(v)||v<0)v=0;if(v>mx)v=mx;if(e.id=='i-dep')v=Math.round(v);if(String(v)!==e.value)e.value=v})}
+function calc(){
+  const t=T[lang];
+  const p=($('p-part').checked?4:0)+($('p-short').checked?1:0)+(+$('p-exp').value)+(+$('p-de').value)+($('p-en').checked?1:0)+(+$('p-age').value)+($('p-stay').checked?1:0)+($('p-sp').checked?1:0);
+  $('score').textContent=p;$('need').textContent=t.need(p);$('fill').style.width=Math.min(100,p/16*100)+"%";
+  const full=$('b-full').checked,money=$('b-money').checked;
+  const qual=$('b-qual').checked||$('p-part').checked;
+  const basics=money&&qual&&($('b-lang').checked||+$('p-de').value>0||$('p-en').checked);
+  const st=$('status');let ok=false,msg;
+  if(full){ok=money;msg=money?t.full:t.fullMiss}
+  else if(p<6){msg=t.no(6-p)}
+  else{ok=basics;msg=basics?t.ok:t.okMiss}
+  st.textContent=msg;st.className="status "+(ok?"ok":"no");
+  const dep=Math.min(3,Math.max(0,Math.round(num('i-dep',3)))),rent=num('i-rent',100000);
+  const extra=75+num('i-fee',100000)+num('i-doc',100000)+num('i-fly',100000)+rent*dep;
+  $('fundsAmt').textContent=fmt(13092);$('extra').textContent=fmt(extra);$('month').textContent=fmt(rent+num('i-ins',100000));$('total').textContent=fmt(extra+13092);
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
+document.querySelectorAll('input[type=number]').forEach(e=>e.addEventListener('change',()=>{clampAll();calc()}));
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.l}));
+const fromHash=()=>setLang((location.hash||"#uz").slice(1));
+addEventListener('hashchange',fromHash);fromHash();
+addEventListener('pageshow',calc);
+let used=false;addEventListener('input',e=>{if(used||!e.isTrusted)return;used=true;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'chancenkarte-used',title:'Chancenkarte calculator used',event:true})}catch(_){}} ,true);
+}
+</script>
+<script data-goatcounter="https://klargermaniya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
