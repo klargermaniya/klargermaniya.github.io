@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chancenkarte kalkulyatori</title>
+<!--seo-->
+<title>Chancenkarte kalkulyatori: ballaringizni hisoblang | Klar! Germaniya</title>
+<meta name="description" content="Chancenkarte uçun ballaringizni va oldindan kerakli pulni 2 daqiqada hisoblang. Bepul, rasmiy qoidalar asosida. Özbekça, rusça va inglizça.">
+<link rel="canonical" href="https://klargermaniya.github.io/chancenkarte/">
+<link rel="alternate" hreflang="uz" href="https://klargermaniya.github.io/chancenkarte/">
+<link rel="alternate" hreflang="ru" href="https://klargermaniya.github.io/chancenkarte/ru/">
+<link rel="alternate" hreflang="en" href="https://klargermaniya.github.io/chancenkarte/en/">
+<link rel="alternate" hreflang="x-default" href="https://klargermaniya.github.io/chancenkarte/">
+<!--/seo-->
 <style>
 :root{color-scheme:dark;--bg:#0b1033;--band:#121a4d;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ink:#f4f6ff;--soft:#b9c1e6;--acc:#5aa2ff;--ok:#3ddc84;--warn:#ff6b5e}
 *{box-sizing:border-box;min-width:0}
@@ -204,16 +212,17 @@ hSrc:"Rules and sources",s1:"Basic requirements and points: German Residence Act
 need:n=>`${n==1?"point":"points"} · you need at least 6`,ok:"You have enough points.",no:n=>`${n} more ${n==1?"point":"points"} needed.`,full:"Qualification from Germany or fully recognised: no points needed.",okMiss:"Enough points, but the basic requirements in step 1 are not met yet.",fullMiss:"Qualification from Germany or fully recognised: no points needed, but you still need the funds from step 1."},
 uz:{need:()=>"ball · kamida 6 kerak",ok:"Ball yetarli.",no:n=>`Yana ${n} ball kerak.`,full:"Diplom Germaniyada olingan yoki töliq tan olingan: ball kerak emas.",okMiss:"Ball yetarli, lekin 1-banddagi asosiy şartlar hali bajarilmagan.",fullMiss:"Diplom Germaniyada olingan yoki töliq tan olingan: ball kerak emas, lekin 1-banddagi mablağ kerak."}
 };
+const PAGE="uz";const TT={"uz": "Chancenkarte kalkulyatori: ballaringizni hisoblang | Klar! Germaniya", "ru": "Калькулятор Chancenkarte: посчитайте баллы | Klar! Германия", "en": "Chancenkarte calculator: check your points | Klar! Germany"};
 const uz={};document.querySelectorAll('[data-t]').forEach(e=>uz[e.dataset.t]=e.textContent);
 Object.assign(T.uz,uz);
 const $=i=>document.getElementById(i);
 let lang="uz";
 const fmt=n=>new Intl.NumberFormat(lang=="en"?"en-GB":"ru-RU").format(Math.round(n))+" €";
 function setLang(l){
-  lang=T[l]?l:"uz";document.documentElement.lang=lang;
+  lang=T[l]?l:PAGE;document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(typeof v=="string")e.textContent=v});
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
-  document.title=T[lang].h1;document.getElementById('home').setAttribute('href','../#'+lang);calc();
+  document.title=TT[lang];document.getElementById('home').setAttribute('href','../#'+lang);calc();
 }
 function num(id,max){let v=parseFloat($(id).value);if(!isFinite(v)||v<0)v=0;return Math.min(v,max)}
 function clampAll(){document.querySelectorAll('input[type=number]').forEach(e=>{const mx=+e.max||100000;let v=parseFloat(e.value);if(!isFinite(v)||v<0)v=0;if(v>mx)v=mx;if(e.id=='i-dep')v=Math.round(v);if(String(v)!==e.value)e.value=v})}
@@ -236,7 +245,7 @@ function calc(){
 document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',calc));
 document.querySelectorAll('input[type=number]').forEach(e=>e.addEventListener('change',()=>{clampAll();calc()}));
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.l}));
-const fromHash=()=>setLang((location.hash||"#uz").slice(1));
+const fromHash=()=>setLang((location.hash||"#"+PAGE).slice(1));
 addEventListener('hashchange',fromHash);fromHash();
 addEventListener('pageshow',calc);
 let used=false;addEventListener('input',e=>{if(used||!e.isTrusted)return;used=true;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'chancenkarte-used',title:'Chancenkarte calculator used',event:true})}catch(_){}} ,true);

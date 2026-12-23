@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Klar! Germaniya</title>
 <meta name="description" content="Germaniyada hayot, iş va hujjatlar – qisqa va aniq. Bepul kalkulyatorlar va foydali havolalar.">
+<link rel="canonical" href="https://klargermaniya.github.io/">
 <style>
 :root{color-scheme:dark;--bg:#0b1033;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ink:#f4f6ff;--soft:#b9c1e6;--acc:#5aa2ff}
 *{box-sizing:border-box;min-width:0}
@@ -52,7 +53,7 @@ footer p{margin:6px 0}
 </header>
 <main class="wrap">
   <h2 data-t="hTools">Bepul kalkulyatorlar</h2>
-  <a class="main" id="ck" href="chancenkarte/#uz" data-goatcounter-click="hub-chancenkarte">
+  <a class="main" id="ck" href="chancenkarte/" data-goatcounter-click="hub-chancenkarte">
     <strong data-t="ckT">Chancenkarte kalkulyatori</strong>
     <span data-t="ckS">Ballaringiz va oldindan kerakli pul – rasmiy qoidalar asosida.</span>
     <em data-t="ckB">Oçiş →</em>
@@ -83,7 +84,7 @@ function setLang(l){
   const lang=T[l]?l:"uz";document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=T[lang][e.dataset.t];if(v)e.textContent=v});
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
-  document.getElementById('ck').setAttribute('href','chancenkarte/#'+lang);
+  document.getElementById('ck').setAttribute('href',lang=='uz'?'chancenkarte/':'chancenkarte/'+lang+'/');
 }
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.l}));
 const fromHash=()=>setLang((location.hash||"#uz").slice(1).toLowerCase());
