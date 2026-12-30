@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Найдите свой путь в Германию | Klar! Германия</title>
+<meta name="description" content="Какой легальный путь в Германию ближе к вашей ситуации? Ответьте на простые вопросы. Бесплатно: калькуляторы Chancenkarte, Blue Card, учёбы и зарплаты.">
+<link rel="canonical" href="https://klargermaniya.github.io/ru/">
+<link rel="alternate" hreflang="uz" href="https://klargermaniya.github.io/">
+<link rel="alternate" hreflang="ru" href="https://klargermaniya.github.io/ru/">
+<link rel="alternate" hreflang="en" href="https://klargermaniya.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://klargermaniya.github.io/">
+<style>
+:root{color-scheme:dark;--bg:#0b1033;--band:#121a4d;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ink:#f4f6ff;--soft:#b9c1e6;--acc:#5aa2ff;--ok:#3ddc84;--mid:#ffd60a;--warn:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,#1b2a7a,#0b1033 75%);padding:18px 0 22px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:18px}.brand b{color:var(--acc)}
+.pill{background:rgba(90,162,255,.16);color:#cfe2ff;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+h1{font-size:clamp(28px,8vw,42px);line-height:1.1;margin:18px 0 8px;font-weight:800;text-wrap:balance}
+.lead{color:var(--soft);margin:0}
+main{padding:22px 0 36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:var(--soft);font-size:15px;font-weight:600}
+.prog .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s}
+.qh{font-size:23px;line-height:1.25;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.qh:focus{outline:none}
+.qn{color:var(--soft);font-size:15px;margin:0 0 6px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.opt small{display:block;font-weight:400;color:var(--soft);font-size:14.5px;margin-top:2px}
+.opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:rgba(90,162,255,.18)}
+.opt[aria-pressed=true]::before{border:6px solid var(--acc)}
+@media(hover:hover){.opt:hover{border-color:var(--acc)}}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.link{background:none;border:0;color:var(--acc);font:600 16px system-ui,sans-serif;padding:12px 4px;min-height:44px;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;border:0;background:var(--acc);color:#06102f;font:800 18px system-ui,sans-serif;cursor:pointer;text-decoration:none;padding:10px 16px;text-align:center}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:700;margin-top:10px}
+.sum h2{font-size:24px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.sum p{margin:0;color:var(--soft)}
+.r{border-width:2px}
+.r.ok{border-color:var(--ok)}.r.near{border-color:var(--mid)}.r.far{border-color:var(--line)}
+.r h3{font-size:21px;line-height:1.25;margin:10px 0 4px}
+.r .de{color:var(--soft);font-size:15px;margin:0 0 8px}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:5px 13px 5px 6px;font-weight:700;font-size:15px}
+.tag::before{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--bg)}
+.ok .tag{background:rgba(61,220,132,.2);color:#b9f7d3}.ok .tag::before{content:"✓";background:var(--ok)}
+.near .tag{background:rgba(255,214,10,.18);color:#ffe88f}.near .tag::before{content:"!";background:var(--mid)}
+.far .tag{background:rgba(255,255,255,.1);color:var(--ink)}.far .tag::before{content:"…";background:var(--soft)}
+.r p{margin:6px 0}
+.h4{font-size:16px;font-weight:800;margin:16px 0 2px}
+.li{list-style:none;margin:0;padding:0}
+.li li{position:relative;padding:7px 0 7px 32px}
+.li li::before{position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--bg)}
+.li.have li::before{content:"✓";background:var(--ok)}
+.li.need li::before{content:attr(data-n);background:var(--mid)}
+.li.chk li::before{content:"?";background:var(--acc)}
+.li a{font-weight:700;display:inline-block;padding:4px 0}
+.note{color:var(--soft);font-size:15px}
+.r .btn{margin-top:14px}
+.tip{border:1px solid rgba(90,162,255,.5);background:rgba(90,162,255,.14)}
+.red{border:1px solid rgba(255,107,94,.6);background:rgba(255,107,94,.14)}
+.tip h3,.red h3{margin:0 0 6px;font-size:19px;line-height:1.3}.tip p,.red p{margin:6px 0 0}
+details.r>summary{list-style:none;display:block;padding:0;font-size:inherit;font-weight:400}details.r>summary::-webkit-details-marker{display:none}.more{color:var(--acc);font-weight:700;display:inline-block;padding:6px 0}
+details:not(.r)>summary{cursor:pointer;font-size:18px;font-weight:700;padding:8px 0;min-height:44px}
+.oth{border-top:1px solid var(--line);padding:12px 0}.oth b{display:block}.oth:last-child{padding-bottom:0}
+.ans{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:4px 0}
+.ans span{flex:1;font-size:15px}.ans small{display:block;color:var(--soft)}
+footer{background:var(--band);border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:14.5px}
+footer ul{padding-left:18px;margin:0}footer li{margin:4px 0}footer li a{display:inline-block;padding:6px 0}
+.ch a{display:inline-block;margin:0 14px 0 0;font-weight:600;padding:10px 0}
+textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:#141c52;color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:12px;margin-top:8px}
+.card>a:not(.btn),.oth a{display:inline-block;padding:10px 0;font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;border-radius:14px;padding:12px 18px;max-width:90vw}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.row{display:grid;grid-template-columns:1fr 44px;gap:6px;align-items:center}
+.row.one{grid-template-columns:1fr}
+.inf{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--acc);font:italic 800 19px Georgia,"Times New Roman",serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.inf[aria-expanded=true]{background:var(--acc);color:#06102f;border-color:var(--acc)}
+.itx{grid-column:1/-1;margin:0 0 4px;padding:10px 14px;border-left:3px solid var(--acc);background:rgba(90,162,255,.1);border-radius:0 12px 12px 0;font-size:15.5px;color:#dbe6ff}
+.why{margin:0 0 4px}.why .link{padding:8px 0;font-size:15px}
+.num{display:flex;align-items:center;gap:12px;margin-top:14px}
+.num input{flex:1;height:60px;border-radius:16px;border:1.5px solid var(--line);background:#141c52;color:var(--ink);font:700 24px system-ui,sans-serif;padding:0 18px;width:100%}
+.num input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.num span{color:var(--soft);font-size:18px;font-weight:600}
+.err{color:#ffb4ac;font-weight:600;margin:10px 0 0}
+#quiz .btn{margin-top:14px}
+.chips{display:grid;gap:6px;list-style:none;margin:4px 0 0;padding:0}
+.chips li{position:relative;padding:3px 0 3px 30px;font-weight:600}
+.chips li::before{position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--bg)}
+.chips.n li::before{content:"";background:transparent;border:2.5px solid var(--mid)}
+.chips.h li{color:var(--soft);font-weight:500}.chips.h li::before{content:"✓";background:var(--ok)}
+.r h3{font-size:22px}.r .w{font-size:17.5px;margin:4px 0 10px}
+.r details{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}.r details>summary{color:var(--acc);font-size:16.5px!important}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
+.cmp thead td{font-weight:800;vertical-align:top;padding:4px 6px 10px 0;hyphens:auto}
+.cmp th{text-align:left;color:var(--soft);font-weight:600;font-size:14px;padding:9px 0 0;border-top:1px solid var(--line)}
+.cmp tbody td{vertical-align:top;padding:2px 6px 9px 0;font-weight:600;overflow-wrap:break-word}
+.brand{white-space:nowrap}
+.chips.q li{font-weight:500}.chips.q li::before{content:"?";background:var(--acc)}
+.door{display:block;width:100%;text-align:left;border-radius:22px;border:2px solid var(--acc);background:rgba(90,162,255,.12);color:var(--ink);padding:18px 20px;margin-bottom:14px;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.door strong{display:block;font-size:23px;line-height:1.25;margin-bottom:6px;text-wrap:balance}.door span{display:block;color:var(--soft)}.door em{display:inline-block;margin-top:14px;font-style:normal;font-weight:800;color:#06102f;background:var(--acc);border-radius:12px;padding:10px 16px}
+.door{text-decoration:none}.door.c{border-color:var(--mid);background:rgba(255,214,10,.08)}.door.c em{background:var(--mid)}
+.door.b{border-color:var(--ok);background:rgba(61,220,132,.1)}.door.b em{background:var(--ok)}
+#calc{display:grid;gap:10px;margin:-4px 0 18px}.go{text-decoration:none}.go::before{content:"→";border:0!important;color:var(--acc);font-weight:800;font-size:20px;display:grid;place-items:center}
+h1:focus{outline:none}
+.gl b{color:var(--ink)}
+.opt span,.li li{overflow-wrap:anywhere}
+.langs{display:flex;gap:6px}.langs a{display:grid;place-items:center;min-height:40px;min-width:44px;padding:0 10px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.langs a[aria-current]{background:var(--ink);color:var(--bg)}
+#resume{margin-bottom:16px;text-align:center}#sit .card{margin-top:0}
+.rt{padding:0 0 18px;overflow:hidden;border:2px solid var(--rc);margin-bottom:30px}.rt>*{margin-left:20px;margin-right:20px}
+.r1{--rc:#6db1ff}.r2{--rc:#c9a2ff}.r3{--rc:#ff9fcf}
+.rb{margin:0!important;padding:14px 20px 16px;background:var(--rc);color:#06102f}.rb span{display:block;font-weight:900;letter-spacing:.07em;text-transform:uppercase;font-size:15px}.rb h3{font-size:25px;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.rt .tag{margin-top:14px;font-size:14px;padding:3px 11px 3px 4px}.rt .tag::before{width:21px;height:21px;font-size:12px}
+.rt .w{font-size:17.5px;margin-top:10px;margin-bottom:10px}.rt p{margin-top:6px;margin-bottom:6px}.rt .h4{margin-top:16px;margin-bottom:2px}.rt .big{font-weight:600}
+.rt details{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}.rt details>summary{color:var(--rc);font-size:16.5px!important}.rt .btn{margin-top:14px}
+.li.step li::before{content:attr(data-n);background:var(--rc,var(--acc))}
+.ch3{margin:0 0 10px;font-size:20px;line-height:1.3}
+.cmp{border-collapse:separate;border-spacing:4px 0}.cmp thead td{padding:8px 8px 10px;color:#06102f;border-radius:12px 12px 0 0;font-size:15px;line-height:1.25}.cmp thead small{display:block;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px;margin-bottom:2px}
+.k1{background:#6db1ff}.k2{background:#c9a2ff}.k3{background:#ff9fcf}
+.cmp tbody th{background:#070b26;color:#dbe6ff;border:0;border-radius:8px;padding:7px 10px;font-weight:700}
+.cmp td{-webkit-hyphens:auto;hyphens:auto}.cmp tbody td{padding:9px 8px 12px}.c1{background:rgba(109,177,255,.14)}.c2{background:rgba(201,162,255,.14)}.c3{background:rgba(255,159,207,.14)}
+.oth .ny{margin:6px 0 0;font-size:15.5px}.oth .h4{margin-top:12px}.oth .li li{font-size:15.5px}
+button.opt.go::before{display:none}
+@media(max-width:359px){.cmp{font-size:13.5px}.cmp thead td{font-size:13.5px;padding-left:6px;padding-right:4px}.cmp tbody td{padding-left:6px;padding-right:4px}}
+.legal a{display:inline-block;padding:10px 0;font-weight:700}
+@media(max-width:359px){.langs a{padding:0 7px;min-width:40px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a class="brand" href="https://klargermaniya.github.io/ru/" data-home style="color:inherit;text-decoration:none">Klar! <b>Германия</b></a><nav class="langs" aria-label="Language"><a href="https://klargermaniya.github.io/" data-lang="uz" lang="uz" aria-label="Özbekça">UZ</a><a href="https://klargermaniya.github.io/ru/" data-lang="ru" lang="ru" aria-label="Русский" aria-current="page">RU</a><a href="https://klargermaniya.github.io/en/" data-lang="en" lang="en" aria-label="English">EN</a></nav></div>
+  <h1 id="h1" tabindex="-1">Найдите свой путь в Германию</h1>
+  <p class="lead" id="lead">Какая виза подходит вам: для работы, учёбы или семьи? Ответьте на вопросы и узнайте. Всё бесплатно и без регистрации.</p>
+</div></header>
+
+<main><div class="wrap">
+  <section id="home">
+    <button class="btn" id="resume" type="button" hidden></button>
+    <button class="door b" id="d2" type="button" data-goatcounter-click="hub-yol"><strong>Хочу узнать, какой путь мне подходит</strong><span>Вы отвечаете на простые вопросы. В конце вы увидите пути, которые ближе всего к вашей ситуации, и что для них нужно.</span><em>Начать →</em></button>
+    <button class="door" id="d1" type="button" aria-expanded="false" aria-controls="calc"><strong>Свой путь знаю, хочу проверить</strong><span>Учёба в университете, Blue Card или виза для поиска работы (Chancenkarte).</span><em>Выбрать калькулятор ↓</em></button>
+    <div id="calc" hidden>
+      <a class="opt go" href="https://klargermaniya.github.io/student/ru/" data-goatcounter-click="hub-student"><span>Учёба в университете<small>Куда можно поступить с вашим аттестатом и сколько денег нужно для визы?</small></span></a>
+      <a class="opt go" href="https://klargermaniya.github.io/chancenkarte/ru/" data-goatcounter-click="hub-chancenkarte"><span>Виза для поиска работы (Chancenkarte)<small>Хватает ли баллов и сколько нужно денег?</small></span></a>
+      <a class="opt go" href="https://klargermaniya.github.io/bluecard/ru/" data-goatcounter-click="hub-bluecard"><span>Blue Card<small>Подходят ли ваш диплом и зарплата?</small></span></a>
+      <button class="opt go" id="d4" type="button"><span>Моего пути здесь нет<small>Например: медсестра, водитель, Ausbildung, семья. Ответьте на вопросы.</small></span></button>
+    </div>
+    <a class="door c" id="d3" href="https://klargermaniya.github.io/netto/ru/" data-goatcounter-click="hub-netto"><strong>Калькулятор зарплаты</strong><span>Сколько денег вы получите на руки в Германии после налогов и страховок?</span><em>Посчитать →</em></a>
+  </section>
+  <section id="quiz" class="card" hidden>
+    <div class="prog"><span id="pn"></span><span class="bar" aria-hidden="true"><i id="pb"></i></span></div>
+    <h2 class="qh" id="qh" tabindex="-1"></h2>
+    <p class="qn" id="qn"></p>
+    <div class="why" id="why"></div>
+    <div class="opts" id="opts" role="group" aria-labelledby="qh"></div>
+    <button class="link" id="back" type="button">← Назад</button>
+  </section>
+  <div id="sit"></div>
+  <section id="res" hidden></section>
+</div></main>
+
+<footer><div class="wrap">
+  <details><summary>Правила и источники</summary><ul>
+    <li>Закон о пребывании иностранцев в Германии (Aufenthaltsgesetz): <a href="https://www.gesetze-im-internet.de/aufenthg_2004/" target="_blank" rel="noopener">§ 11, 16a, 16b, 16d, 16f, 17, 18, 18a, 18b, 18d, 18g, 19c, 20, 20a, 20b, 21, 28–30, 32, 36, 66–68, 81a</a></li>
+    <li>Положение о трудоустройстве иностранцев (Beschäftigungsverordnung): <a href="https://www.gesetze-im-internet.de/beschv_2013/" target="_blank" rel="noopener">§ 1, 6, 11, 12, 14, 15, 15a, 15d, 22a, 24a, 26</a></li>
+    <li>Официальный портал о визах: <a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types" target="_blank" rel="noopener">make-it-in-germany.com</a></li>
+    <li>Заявление на визу, МИД Германии: <a href="https://digital.diplo.de" target="_blank" rel="noopener">digital.diplo.de</a></li>
+    <li>Сезонная и краткосрочная работа, Федеральное агентство занятости: <a href="https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/saisonarbeitskraefte-drittstaaten" target="_blank" rel="noopener">arbeitsagentur.de</a></li>
+    <li>База для проверки аттестатов и дипломов: <a href="https://anabin.kmk.org/" target="_blank" rel="noopener">anabin.kmk.org</a></li>
+  </ul></details>
+  <p>Общая информация, не юридическая консультация. Результат – примерная оценка, а не гарантия визы: решение принимает посольство или ведомство по делам иностранцев в Германии (Ausländerbehörde). Всё считается на вашем телефоне или компьютере: ответы никуда не отправляются. Они остаются только в этом окне браузера и удаляются, когда вы его закроете. Cookies не используются, собирается только общая статистика (GoatCounter). Проверено: 30 декабря 2026 года.</p>
+  <p class="ch"><a href="https://www.youtube.com/@klar.germaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-youtube">YouTube</a><a href="https://t.me/klargermaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-telegram">Telegram</a><a href="https://www.instagram.com/klargermaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-instagram">Instagram</a><a href="https://www.tiktok.com/@klargermaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-tiktok">TikTok</a></p>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+/*ENGINE*/
+const HUB='https://klargermaniya.github.io/';
+
+const solo=a=>a.goal=='visit'||a.goal=='fam'&&(['sp','ch','fi'].includes(a.rel)||a.age<18&&a.par=='yes'||a.age<14);
+
+const FULL=a=>a.dde=='de'||a.rec=='ful';
+const TEMP=['job','aus','adm','fsj','aup'];
+const D=a=>{const deg=a.unif=='bak'||a.unif=='mag',voc=a.coly=='y2'||a.unic=='yes';return{deg,voc,dip:deg||voc,uni:a.edu=='uni'&&!deg,att:a.edu=='s11'||a.edu=='uni'||a.coly=='y2'||a.att=='yes',young:a.age<18}};
+const PERM=[
+  ['skl','Разрешение специалиста или Blue Card','','Работает по профессии или диплому. На карте (вид на жительство) написано § 18a, § 18b, § 18g, § 19c Abs. 2 или «Blaue Karte EU». Если это разрешение водителя или повара, выберите «Не знаю или другое».'],
+  ['nie','Бессрочный вид на жительство (ПМЖ)','','На карте написано «Niederlassungserlaubnis» или «Daueraufenthalt-EU».'],
+  ['neg','Гражданство Германии','','Есть немецкий паспорт.'],
+  ['eu','Гражданство другой страны Евросоюза','','Например, есть паспорт Польши или Италии.'],
+  ['std','Виза для учёбы, Ausbildung или поиска работы','','Студент, ученик Ausbildung или владелец Chancenkarte.'],
+  ['unk','Не знаю или другое','','Спросите, что написано на карте.']];
+const KPER=[
+  ['new','Разрешение специалиста или Blue Card','Получено впервые 1 марта 2024 года или позже','Сын или дочь старше 18 лет и работает по профессии. На карте написано § 18a, § 18b, § 18g, § 19c Abs. 2 или «Blaue Karte EU».'],
+  ['kid','Ему или ей ещё нет 18 лет, гражданство Германии','','Например, если один из родителей – гражданин Германии.'],
+  ['oth','Другой документ или более раннее разрешение','','Например, учебная виза, Ausbildung, постоянное разрешение или паспорт Германии.'],
+  ['unk','Не знаю','','Спросите, что написано на карте.']];
+const YN=(y,n)=>[['yes',y||'Да'],['no',n||'Нет']];
+
+const Q=[
+ {k:'goal',q:'Что вы хотите делать в Германии прежде всего?',y:'Выбранное вами направление мы обязательно покажем среди результатов.',o:[
+  ['work','Работать','','Вы хотите работать по профессии или на другой работе и получать зарплату.'],
+  ['voc','Получить профессию и зарабатывать','','В Германии это называется «Ausbildung». 2–3,5 года вы учитесь профессии на предприятии и каждый месяц получаете зарплату. Например: медсестра, электрик, повар.'],
+  ['study','Учиться в университете','','Бакалавриат или магистратура. В государственных университетах учёба чаще всего бесплатная, но расходы на жизнь вы оплачиваете сами.'],
+  ['year','Хочу поехать на год и учить язык','','Например, уход за детьми в семье (au-pair), год волонтёрства или языковые курсы.'],
+  ['fam','Хочу переехать к семье','','Если в Германии живут муж, жена, сын или дочь. До 18 лет: если там живут мать или отец.'],
+  ['visit','Хочу в гости, в путешествие или на лечение','','Для поездки до 90 дней. Работать нельзя.'],
+  ['any','Пока точно не знаю','','Ничего страшного. По вашим ответам мы покажем пути, которые ближе всего к вашей ситуации.']]},
+ {k:'age',num:1,min:a=>a.goal=='fam'?0:14,max:99,unit:'',q:'Сколько вам лет?',n:'Если вы заполняете за ребёнка, напишите его возраст.',if:a=>a.goal!='visit',ph:'Например: 23',y:'У некоторых путей есть возрастные границы. Например, au-pair (жизнь в семье и уход за детьми) – только для тех, кому 18–26 лет.',err:a=>a.goal=='fam'?'Напишите возраст цифрами, например 23.':'Напишите возраст цифрами, например 23. Эти вопросы для тех, кому уже исполнилось 14 лет.'},
+ {k:'par',q:'Ваш отец или ваша мать живёт в Германии?',n:'Если скоро туда переедет, тоже выберите «Да».',y:'Если мать или отец живут в Германии, возможно, вы сможете переехать к ним.',if:a=>a.age<18,o:YN()},
+ {k:'perm',q:'С каким документом ваши мать или отец живут в Германии?',y:'С 16 лет от этого зависят требования к языку.',if:a=>a.goal=='fam'&&a.par=='yes'&&a.age>=16&&a.age<18,o:PERM},
+ {k:'rel',q:'Кто из ваших близких живёт в Германии?',n:'Если человек скоро туда переедет, это тоже считается.',y:'По закону семейный путь открыт только для самых близких родственников.',if:a=>a.goal=='fam'&&a.age>=18,o:[
+  ['sp','Муж или жена','','Ваш брак официально зарегистрирован.'],
+  ['ch','Мой ребёнок','','Сын или дочь.'],
+  ['pa','Мои родители','','Отец или мать.'],
+  ['si','Брат, сестра или другие родственники','','Внуки, дяди и тёти тоже относятся сюда.'],
+  ['fi','Жених или невеста: хотим пожениться в Германии','','Если вы ещё не в браке.'],
+  ['nb','Никого нет','','Если семейный путь не открыт, мы покажем другие.']]},
+ {k:'kper',q:'С каким документом ваш сын или дочь живёт в Германии?',y:'Для родителей путь зависит от документа сына или дочери.',if:a=>a.goal=='fam'&&a.rel=='ch',o:KPER},
+ {k:'perm',q:'Какой документ на проживание в Германии есть у вашего мужа или вашей жены?',y:'От этого зависит, нужен ли вам немецкий язык.',if:a=>a.rel=='sp',o:PERM},
+ {k:'edu',q:'Где вы учились в последний раз?',n:'Если вы ещё учитесь, выберите это место.',y:'Многие визы зависят от образования. Это один из самых важных вопросов.',o:[
+  ['now','Ещё учусь в школе','','Если вы ещё не окончили школу.',a=>a.age<=19],
+  ['g9','Только неполная средняя школа (примерно 9 классов)','','Если после этого вы ничего больше не окончили. Если вы ушли из школы в 10 или 11 классе, тоже выберите этот ответ.',a=>a.age>=15],
+  ['s11','Полная средняя школа (11–12 классов)','','Если потом вы не учились в колледже или университете. Языковые курсы и автошкола не считаются. Старая 10-летняя школа тоже подходит сюда.',a=>a.age>=16],
+  ['col','Колледж, техникум или училище','Место, где учат одной профессии','Например: медицинский, строительный или педагогический колледж, профессиональный лицей, ПТУ. В конце выдают диплом о профессии. Курсы на несколько месяцев сюда не относятся.',a=>a.age>=15],
+  ['uni','Университет или институт','','Выберите этот ответ, если вы окончили вуз, учитесь сейчас или бросили учёбу.',a=>a.age>=17]]},
+ {k:'colf',q:'Вы окончили колледж (техникум, училище)?',if:a=>a.edu=='col',o:[
+  ['fin','Да, диплом есть','','У вас есть диплом государственного образца. Если он потерян, тоже выберите этот ответ: копию можно получить в архиве.',a=>a.age>=17],
+  ['cnow','Ещё учусь','','Если диплома пока нет.'],
+  ['left','Нет, учёбу не закончил(а)','','Если диплома нет.']]},
+ {k:'coly',q:'Сколько лет вы всего учились в колледже?',n:'Считайте полные годы: 1 год и 8 месяцев = 1 год. Срок указан в приложении к диплому.',y:'Германия обычно учитывает профессиональный диплом, только если обучение длилось не меньше 2 лет.',if:a=>a.colf=='fin',o:[
+  ['y1','0–1 год','','Например: 10 месяцев или 1 год.'],['y2','2 года и больше','','Например: 3 года колледжа после 9 класса.']]},
+ {k:'att',q:'У вас есть ещё и аттестат о полном среднем образовании?',n:'Если после 9 класса вы пошли в колледж и отдельного аттестата не получили, выберите «Нет».',y:'Для университета и некоторых профессий нужно полное среднее образование.',if:a=>a.edu=='col'&&(a.colf&&a.colf!='fin'||a.coly),o:YN()},
+ {k:'unif',q:'Вы окончили университет?',if:a=>a.edu=='uni',o:[
+  ['bak','Да, есть диплом бакалавра или специалиста','','Бакалавр (3–4 года), специалист (5 лет) или медицинский диплом (6–7 лет).',a=>a.age>=20],
+  ['mag','Да, есть и диплом магистра','','Если после бакалавриата вы окончили и магистратуру.',a=>a.age>=22],
+  ['unow','Ещё учусь','','Если вы сейчас студент(ка).'],
+  ['left','Нет, учёбу не закончил(а)','','Вы учились в университете, но диплом не получили.']]},
+ {k:'uniy',q:'Сколько курсов вы уже закончили в университете?',n:'Считайте только курсы, где сданы все экзамены.',y:'После успешных курсов в вузе иногда можно подать документы на близкую специальность без подготовительного курса.',if:a=>a.unif=='unow'||a.unif=='left',o:[
+  ['u0','Пока ни одного','','Если вы учитесь на первом курсе.'],['u1','1 курс','','Экзамены первого курса сданы.',a=>a.age>=18],['u2','2 курса и больше','','Закончено не меньше двух курсов.',a=>a.age>=19]]},
+ {k:'unic',q:'До этого вы окончили ещё и колледж или техникум?',n:'Выберите «Да», если вы учились не меньше 2 лет и получили диплом.',y:'С дипломом колледжа вам открываются и рабочие визы.',if:a=>(a.unif=='unow'||a.unif=='left')&&a.age>=18,o:YN()},
+ {k:'dfld',q:a=>a.unic=='yes'&&!D(a).deg?'По какой специальности ваш диплом колледжа?':'По какой специальности ваш диплом?',n:'Если точного варианта нет, выберите самый близкий.',y:'Для некоторых профессий нужно отдельное разрешение, а в некоторых в Германии не хватает людей, и условия легче.',if:a=>D(a).dip,o:a=>D(a).deg?[
+   ['med','Медицина: врач, стоматолог, фармацевт','','Ветеринария тоже относится сюда.',a=>a.age>=(a.unif=='mag'?24:22)],
+   ['nur','Сестринское дело (высшее)','','Университетская программа по сестринскому делу.'],
+   ['tea','Педагогика: учитель, воспитатель','','Школа, детский сад или преподавание языка.'],
+   ['it','IT и программирование','','Программист, сети, компьютерная инженерия, анализ данных.'],
+   ['eng','Инженерия, строительство, архитектура','','Техника, энергетика, транспорт, нефть и газ, дороги и похожее.'],
+   ['sci','Математика, физика, химия, биология','','Естественные и точные науки.'],
+   ['eco','Экономика, финансы, бухгалтерия, менеджмент','','Банк, налоги и маркетинг тоже относятся сюда.'],
+   ['hum','Право, языки, история, журналистика','','Также филология, перевод, искусство, психология.'],
+   ['agr','Сельское хозяйство','','Агрономия, зоотехния, орошение.'],
+   ['oth','Другая специальность','','Если вашей специальности нет в списке.']]:[
+   ['nur','Медсестра, медбрат, акушерка, фельдшер','','Медицинский колледж или училище.'],
+   ['pha','Фармация, лаборатория','','Помощник фармацевта, лаборант.'],
+   ['tea','Воспитатель, педагогика','','Педагогический колледж.'],
+   ['cra','Строительство, электрика, сварка, сантехника, авто','','Технические профессии: также мастер, механик, станочник.'],
+   ['drv','Водитель, автотранспорт','','Водитель грузовика или автобуса, тракторист.'],
+   ['gas','Повар, пекарь, гостиница','','Профессии в сфере услуг.'],
+   ['it','IT, компьютеры','','Специалист по компьютерам и сетям.'],
+   ['eco','Бухгалтерия, торговля, банк','','Офисные профессии.'],
+   ['agr','Сельское хозяйство, животноводство','','Фермер, животновод, садовник.'],
+   ['oth','Другая специальность','Например: шитьё, парикмахер, салон красоты','Если вашей специальности нет в списке.']]},
+ {k:'when',q:'Когда вы получили диплом университета?',y:'Для недавних выпускников порог зарплаты для Blue Card ниже.',if:a=>D(a).deg&&a.dfld&&!['med','nur','tea','it','eng','sci','agr'].includes(a.dfld),o:[
+  ['new','0–3 года назад','','Посмотрите на дату в дипломе.'],['old','Больше 3 лет назад','','Посмотрите на дату в дипломе.',a=>a.age>=(a.unif=='mag'?25:24)]]},
+ {k:'dde',q:'Где вы получили диплом?',y:'Диплом, полученный в Германии, признавать не нужно.',if:a=>D(a).dip,o:[
+  ['no','Не в Германии','','Если вы учились не в Германии.'],
+  ['de','В Германии','','Диплом немецкого университета или после Ausbildung.']]},
+ {k:'rec',q:'Немецкое ведомство уже проверило ваш диплом и прислало официальный ответ?',n:'У большинства такого ответа ещё нет. Это обычная ситуация.',y:'С таким ответом некоторые визы получить легче.',if:a=>D(a).dip&&a.dde=='no',o:[
+  ['unk','Нет или не знаю','','Если вы ещё не обращались или ждёте ответа.'],
+  ['par','Да, признан частично','','В письме написано «teilweise Gleichwertigkeit»: какой-то части не хватает.'],
+  ['ful','Да, признан полностью','','В письме написано «volle Gleichwertigkeit», или ваш университетский диплом признан равным немецкому.']]},
+ {k:'job',q:'Вы работали по этой специальности?',y:'Опыт по профессии даёт дополнительные возможности.',if:a=>D(a).dip&&a.age>=18,o:[
+  ['same','Да, по своей профессии','','Например: с дипломом медсестры работали в больнице.'],
+  ['joth','Работал(а), но в другой сфере','','Например: с дипломом учителя работали водителем.'],
+  ['jnon','Ещё не работал(а)','','Если официального опыта работы нет.']]},
+ {k:'wrk',q:'Кем вы работали дольше всего?',y:'Для IT, водителей и поваров есть отдельные пути.',if:a=>a.job=='joth'||!D(a).dip&&a.age>=17&&a.edu!='now'&&a.edu&&!['study','year'].includes(a.goal),o:a=>[
+  ['wnon','Ещё не работал(а)','','',a=>!D(a).dip],
+  ['cra','Стройка, ремонт, электрика, сварка, авто','','Мастер, механик, сантехник, сварщик.'],
+  ['drv','Водитель грузовика или автобуса','','Такси сюда не относится: для него выберите «Другая работа».',a=>a.age>=18],
+  ['gas','Повар, пекарь, официант','','Кафе, ресторан, гостиница.'],
+  ['it','IT, программирование','','Программист или специалист по сетям. Дизайнерам лучше выбрать «Другая работа».'],
+  ['agr','Сельское хозяйство, животные, ферма','','Работа в поле, в теплице или с животными.'],
+  ['car','Уход за больными, пожилыми или детьми','','Санитар(ка), няня, помощник воспитателя.'],
+  ['tex','Завод, цех, швейное дело','','Работа на производстве.'],
+  ['sel','Продажи, офис, банк','','Продавец, кассир, бухгалтер, администратор.'],
+  ['oth','Другая работа','Например: такси, парикмахер, охрана, уборка','Если вашей специальности нет в списке.']].filter(o=>o[0]!=a.dfld||a.dfld=='oth')},
+ {k:'lic',q:'Есть ли у вас права на грузовик или автобус?',n:'Категория C, CE или D. Она указана на обратной стороне прав.',y:'В Германии для водителей есть отдельный путь, диплом не нужен.',if:a=>a.age>=18&&(a.wrk=='drv'||a.dfld=='drv'||!D(a).deg&&!['nur','pha','tea','it','eco'].includes(a.dfld)&&['work','any'].includes(a.goal)&&(a.wrk||a.job)),o:[
+  ['c','Да: C, CE или D','','C и CE – грузовик, D – автобус.'],['b','Нет или только B','','B – легковой автомобиль.']]},
+ {k:'yrs',q:'Сколько всего лет вы проработали на такой работе за последние 7 лет?',n:a=>'Считайте полные годы: 2 года и 8 месяцев = 2 года. '+(a.job=='same'?'Считайте работу после получения диплома. ':'')+'Позже опыт нужно подтвердить трудовой книжкой или договорами. Официальная работа в другой стране тоже считается.',y:'Для некоторых виз нужно не меньше 2 лет опыта.',if:a=>a.job=='same'||a.wrk&&a.wrk!='wnon'&&(D(a).dip||a.wrk=='it'),o:a=>{const b=a.job=='same'?(a.dfld=='med'?22:D(a).deg?20:17):a.wrk=='drv'?18:16,nb=a.job=='same'&&a.unif=='bak'&&a.when=='new';return[
+  ['y0','0–1 год'],['yn','Работа была, но документов нет','','Если нет трудовой книжки, договора или письма от работодателя.'],['y2','2 года','','',a=>a.age>=b+2],['y3','3–4 года','','',a=>a.age>=b+3&&!nb],['y5','5 лет и больше','','',a=>a.age>=b+5&&!nb]]}},
+ {k:'de',q:'Насколько хорошо вы знаете немецкий?',n:'Если не знаете точно, выберите примерно.',y:'Для многих путей немецкий – самое важное условие.',o:[
+  ['0','Пока не знаю немецкий','','Если вы ещё не учили язык.'],['1','A1: самые простые фразы','','Могу поздороваться и представиться. Уровень после 2–4 месяцев курса.'],['2','A2: простой разговор','','Могу коротко поговорить в магазине, на улице, о семье.'],['3','B1: говорю на бытовые темы','','Могу рассказать о работе, учёбе, поездках. Для Ausbildung обычно нужен этот уровень.'],['4','B2: говорю свободно','','Легко говорю на работе и по телефону, понимаю статьи.'],['5','C1 или выше','','Могу учиться в университете на немецком.']]},
+ {k:'cert',q:'У вас есть официальный сертификат по немецкому?',n:'Например: Goethe, ÖSD, telc или TestDaF. Справка с языковых курсов не считается.',y:'Для визы самих знаний мало, обычно нужен сертификат.',if:a=>+a.de>0,o:YN('Да, на этот уровень')},
+ {k:'en',q:'А английский?',y:'В IT и некоторых университетах может хватить английского.',if:a=>D(a).dip||a.edu=='uni'||a.wrk=='it'||(a.edu=='s11'||a.edu=='now')&&(a.goal=='study'||a.goal=='any'),o:[
+  ['0','Не знаю или знаю слабо','','Также если IELTS ниже 5,5.'],['1','B2: хорошо','Примерно IELTS 5,5–6,5','Свободно общаюсь и читаю.'],['2','C1 или выше: очень хорошо','Примерно IELTS 7 и выше','Могу учиться в университете на английском.']]},
+ {k:'off',q:'У вас уже есть письменное предложение из Германии?',n:'Устные обещания и слова посредников не считаются.',y:'Для многих путей письменное предложение – главное условие. Предложение простой работы обычно не помогает.',o:[
+  ['no','Нет','','Так отвечает большинство. Ничего страшного.'],
+  ['mid','Посредник обещает работу, но договора нет','','Знакомый, агентство или человек из интернета обещает найти работу.',a=>a.age>=17],
+  ['job','Да, работа по профессии','','Договор или официальное письмо. Для работы нужна профессия или диплом: медсестра, инженер, мастер, программист. Профессиональные спортсмены, артисты и служители религии тоже выбирают это.',a=>a.age>=18],
+  ['hlp','Да, простая работа','','Работа без профессии: склад, уборка, поле, подсобный рабочий на заводе.',a=>a.age>=18],
+  ['aus','Да, место для Ausbildung','','Договор с предприятием об обучении профессии.',a=>a.edu!='now'||a.age>=16],
+  ['adm','Да, письмо о зачислении в университет','','Письмо от университета или Studienkolleg (подготовительный курс).',a=>D(a).att||a.edu=='now'&&a.age>=17],
+  ['fsj','Да, место волонтёра','','Соглашение по программе FSJ, FÖJ или BFD.',a=>a.age>=16&&a.edu!='now'],
+  ['aup','Да, семья для au-pair','','Семья в Германии согласилась взять вас ухаживать за детьми.',a=>a.age>=18&&a.age<=26]]},
+ {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'Не знаю',q:'Какая месячная зарплата в предложении?',n:'Сумма до налогов (брутто), в евро.',ph:'Например: 3500',y:'Для некоторых виз установлена минимальная зарплата.',err:'Напишите сумму за месяц цифрами, например 3500.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
+ {k:'mon',q:a=>a.age<18?'Сколько денег ваша семья может выделить на ваш первый год в Германии?':'Сколько у вас денег на первый год жизни в Германии?',n:'Помощь семьи тоже считается. Разные визы требуют разные суммы. Эти деньги вы никому не отдаёте: они лежат на специальном счёте на ваше имя, и каждый месяц вы получаете часть.',y:'Для виз на учёбу и поиск работы нужно подтвердить деньги на жизнь. Если вы едете на работу или Ausbildung, обычно это не нужно.',if:a=>!TEMP.includes(a.off)&&a.off&&a.edu!='g9'&&!(a.edu=='col'&&!D(a).dip&&a.att=='no'),o:[
+  ['0','Пока нет или меньше 11 900 €','Есть и пути, где деньги показывать не нужно.','Так у многих. Например, для Ausbildung или работы это чаще всего не нужно.'],
+  ['k','Денег не хватает, но в Германии есть поручитель','Он официально обязуется оплатить ваши расходы.','Поручитель – человек с хорошим доходом, который живёт в Германии. В ведомстве своего города он подписывает документ «Verpflichtungserklärung» и отвечает за ваши расходы по закону. Достаточно ли этого, решает посольство.'],
+  ['2','Не меньше 11 900 €','Хватит для визы на учёбу в университете.','Для учебной визы нужно 11 904 € (на 2027 год).'],
+  ['3','Не меньше 13 100 €','Хватит и для визы на поиск работы (Chancenkarte).','Для визы на поиск работы нужно 13 092 € (данные на 2026 год).']]},
+ {k:'fam',q:'Вы сейчас состоите в браке?',y:'Если ваш муж или ваша жена живёт в Германии, семейный путь может подойти лучше всего.',if:a=>a.age>=18&&a.rel!='sp',o:[
+  ['no','Нет','Выберите это и в случае развода или вдовства.'],['uz','Да, моя семья живёт на родине или в другой стране'],['de','Да, муж или жена живёт в Германии','Или скоро туда переедет.','',a=>a.goal!='fam']]},
+ {k:'perm',q:'Какой документ на проживание в Германии есть у вашего мужа или вашей жены?',y:'От этого зависит, нужен ли вам немецкий язык.',if:a=>a.fam=='de',o:PERM},
+ {k:'sdip',q:'У вашего мужа или вашей жены тоже есть диплом колледжа или университета?',n:'Если это колледж, обучение должно длиться не меньше 2 лет.',y:'Если вы подаёте заявление вместе, за это могут добавить 1 балл для Chancenkarte (виза для поиска работы).',if:a=>a.fam=='uz'&&D(a).dip&&!FULL(a)&&!TEMP.includes(a.off),o:YN()},
+ {k:'sty',q:'За последние 5 лет вы жили в Германии 6 месяцев или дольше?',n:'Без перерыва и легально, например для учёбы или работы.',y:'За это дают 1 балл для Chancenkarte (виза для поиска работы).',if:a=>D(a).dip&&!FULL(a)&&!TEMP.includes(a.off)&&a.age>=18&&a.age<60,o:YN()},
+ {k:'ref',q:'Вам отказывали в визе или вас выдворяли из Европы?',n:'О Германии и других странах Шенгена.',y:'В заявлении это нельзя скрывать. В результате мы покажем, что нужно делать.',o:[
+  ['no','Нет'],['yes','Да, в визе отказали'],['ban','Да, меня выдворили или есть запрет на въезд','','Например, если вы остались дольше срока визы и вас выдворили.']]}
+];
+const TX=(x,a)=>typeof x=='function'?x(a):x;
+const opts=(q,a)=>TX(q.o,a).filter(o=>!o[4]||o[4](a));
+
+const SOLO=['goal','age','par','rel','perm','kper','de','cert','ref'];
+
+const NOLANG=a=>a.goal=='visit'||a.age<16||a.rel=='ch'||['skl','eu'].includes(a.perm)||a.age<18&&!a.perm;
+function flow(a){const v=[];for(const q of Q){
+  if(q.if&&!q.if(a)||solo(a)&&(!SOLO.includes(q.k)||NOLANG(a)&&(q.k=='de'||q.k=='cert'))){if(!Q.some(p=>p!==q&&p.k==q.k&&p.if&&p.if(a))){delete a[q.k];delete a['_'+q.k]}continue}
+  if(q.num){v.push(q);if(a[q.k]===undefined)break;continue}
+  const o=opts(q,a);if(o.length>1&&a['_'+q.k]){delete a['_'+q.k];delete a[q.k]}
+  if(a[q.k]!==undefined&&!o.some(x=>x[0]==a[q.k]))delete a[q.k];
+  if(o.length==1){a[q.k]=o[0][0];a['_'+q.k]=1;continue}
+  v.push(q);if(a[q.k]===undefined)break}
+ return v}
+
+const UZ=false;
+const LV=['0','A1','A2','B1','B2','C1'], CW=[0,1,2,3.5,5,7], HR=[[0,0],[80,200],[200,350],[350,650],[600,800],[800,1000]];
+const LN={1:'простые фразы',2:'простой разговор',3:'бытовые темы',4:'свободная речь',5:'очень хорошо'};
+const rng=(f,t,k)=>{const x=[0,1].map(i=>Math.max(1,Math.round((HR[t][i]-HR[f][i])/(k||1)))).sort((a,b)=>a-b);return x[0]==x[1]?'примерно '+x[0]:x[0]+'–'+x[1]};
+
+const KW={med:'«Assistenzarzt» (врач-ординатор) или «Apotheker» (фармацевт)',nur:'«Pflegefachkraft» (медсестра, медбрат)',pha:'«PTA» (помощник фармацевта) или «Medizinischer Technologe» (лаборант)',tea:'«Erzieher» (воспитатель) или «Lehrer» (учитель)',it:'«Softwareentwickler» (программист) или «Systemadministrator» (специалист по сетям)',eng:'«Ingenieur» (инженер) или «Bauingenieur» (инженер-строитель)',sci:'«Chemiker» (химик) или «Biologe» (биолог)',eco:'«Buchhalter» (бухгалтер)',agr:'«Landwirt» (фермер) или «Agraringenieur» (агроном)',cra:'«Elektroniker» (электрик), «Schweißer» (сварщик) или «Maurer» (каменщик)',gas:'«Koch» (повар) или «Bäcker» (пекарь)',drv:'«Berufskraftfahrer» (водитель)',tex:'«Näher» (швея) или «Maschinenführer» (станочник)',sel:'«Buchhalter» (бухгалтер) или «Verkäufer» (продавец)'};
+const EC={};const eur=n=>EC[n]||(EC[n]=n.toLocaleString('de-DE',{minimumFractionDigits:n%1?2:0}).replace(/\./g,'\u00a0')+'\u00a0€');
+const pay=(y,m)=>eur(y)+' (2027, до налогов; в месяц примерно '+eur(m)+')';
+
+const NOT='Не обязателен', STAR='Не обязателен*', NOK='Не нужно', BYAGE='Зависит от возраста';
+function engine(a){
+ const {deg,voc,dip,uni,att,young}=D(a), age=+a.age||0, de=+a.de||0, en=+a.en||0, mid=a.off=='mid', off=mid?'no':a.off||'no', famDe=a.rel=='sp'||a.fam=='de', rec=FULL(a)?'ful':a.rec||'unk', ger=a.dde=='de';
+ const F=dip?a.dfld:'non';                         
+ const W=a.job=='same'?a.dfld:(a.wrk&&a.wrk!='wnon'?a.wrk:'non');  
+ const Y=a.yrs||'y0', has2=!['y0','yn'].includes(Y), has3=Y=='y3'||Y=='y5', own=a.job=='same', never=dip&&a.job&&!own; 
+ const DN=ger?'Немецкий диплом':a.unif=='mag'?'Диплом магистра':deg?'Диплом университета':voc?'Диплом колледжа':'', AN=a.edu=='s11'||a.att=='yes'||uni?'Школьный аттестат':DN, TN=(Y=='y5'?'5 лет':Y=='y3'?'3 года':'2 года')+' опыта работы';
+ const spon=a.mon=='k', asked=a.mon!==undefined, mon=spon?0:+a.mon||0, temp=TEMP.includes(off);
+ const y1=a.uniy=='u1',y2=a.uniy=='u2', s11=a.edu=='s11'||a.att=='yes'||uni&&a.unic!='yes', only=att&&!deg&&!s11; 
+ const kolleg=!deg&&!(uni&&(s11?y1||y2:y2));
+ const REG=['med','nur','pha','tea'], reg=REG.includes(F), acad=deg&&['med','nur','tea','it','eng','sci','agr'].includes(F);
+ const itx=W=='it'&&(!deg||F!='it'&&has3), sal=a.sal&&a.sal!='x'?+a.sal*12:0, now=a.edu=='now', g9=!att&&!now;
+ 
+ const medT=deg&&F=='med'&&['study','voc'].includes(a.goal), G=medT?'work':a.goal;
+ const goalR={work:['fach','blue','erf','aner','chan','drv','koch'],voc:['aus'],study:['stu'],year:['aup','fsj','kurs'],fam:['fam','elt','nik'],visit:['meh']}[G]||[];
+ const R=[];
+ const NM={fach:'Работа по профессии',blue:'Blue Card',erf:'Работа по опыту',aner:'Партнёрство по признанию',chan:'Виза для поиска работы',drv:'Водитель',koch:'Повар',aus:'Обучение профессии',stu:deg?'Магистра\u00adтура':'Универ\u00adситет',fsj:'Волон\u00adтёрство',aup:'Au-pair',fam:'Семья',kurs:'Языковой курс',meh:'Гостевая виза',elt:'К сыну или дочери',nik:'Вступление в брак'};
+ const mk=(id,t,d,w,c)=>{const r={id,t,d,w,n:NM[id],cost:0,have:[],need:[],chk:[],note:'',block:'',big:'',tag:'',how:null,lang:0,c:Object.assign({til:'–',off:'–',pul:NOK,min:'–',dip:'–',dur:'–'},c)};R.push(r);return r};
+ 
+ const need=(r,k,s,t,w,l)=>{r.need.push({k,s,t,l});r.cost+=w};
+ const have=(r,s,t)=>r.have.push({s,t:t||''});
+ const chk=(r,s,t,l,w)=>{r.chk.push({s,t,l});r.cost+=w==null?.4:w};
+ const L=(t,u)=>({t,u});
+ const KURS=L('Гёте-институт: бесплатные упражнения','https://www.goethe.de/ru/spr/ueb.html');
+ const JOBS=L('Официальный сайт вакансий: Jobsuche (на немецком)','https://www.arbeitsagentur.de/jobsuche/');
+ const AUSB=L('Официальный сайт: Ausbildungssuche (на немецком)','https://www.arbeitsagentur.de/jobsuche/?suchbereich=ausbildung');
+ const ANER=L('Официальный сайт: anerkennung-in-deutschland.de (на английском)','https://www.anerkennung-in-deutschland.de/en/');
+ const ANAB=L('Бесплатная база: anabin.kmk.org (на немецком)','https://anabin.kmk.org/anabin.html');
+ const ZAB=L('Сайт ZAB (на английском)','https://zab.kmk.org/en/dab');
+ const EXAM=L('Гёте-институт: экзамены (на английском)','https://www.goethe.de/en/spr/prf.html');
+ const UNIS=L('uni-assist: список университетов (на английском)','https://www.uni-assist.de/en/tools/uni-assist-universities/');
+ const UATT=L('uni-assist: достаточно ли вашего аттестата? (на английском)','https://www.uni-assist.de/en/tools/check-university-admission/');
+ const KOLL=L('Список Studienkolleg (на немецком)','https://www.studienkollegs.de/');
+ const BFD=L('Официальный сайт: bundesfreiwilligendienst.de (на немецком)','https://www.bundesfreiwilligendienst.de/');
+ const EMB=L('Посольства Германии по странам (на немецком)','https://www.auswaertiges-amt.de/av-webseiten');
+ const TIL1='Посольство чаще всего просит официальный сертификат не старше 1 года.', OFT='Для визы понадобятся подписанный трудовой договор и описание вашей работы.';
+ const haveD=r=>have(r,deg||voc?DN:AN,'Для визы понадобятся оригинал и перевод.'), haveJ=r=>have(r,'Предложение работы',OFT);
+ const zab=r=>deg?chk(r,'Есть ли ваш диплом в немецкой базе?','Проверьте, есть ли у него положительная оценка в «anabin». Это бесплатная онлайн-база Германии. Если диплома там нет, нужна оценка от ZAB (немецкое ведомство, которое оценивает дипломы).',ANAB)
+   :need(r,'zab','Заключение ZAB (это не признание диплома)','ZAB – немецкое ведомство, которое оценивает иностранные дипломы. Оно подтверждает только две вещи: ваш диплом признан в вашей стране, и учёба длилась не меньше 2 лет.',.4,ZAB);
+ const cert=(r,l)=>{ if(a.cert=='no'&&!r.crt){r.crt=l;need(r,'cert','Сертификат по немецкому '+LV[l],'Официальный сертификат по немецкому ('+(l<4?'Goethe, ÖSD или telc':'Goethe, ÖSD, telc или TestDaF')+'). Одних знаний мало: для визы нужен документ.',.5,EXAM)} };
+ const lang=(r,to,why)=>{ r.c.til=LV[to];
+  if(de>=to){have(r,'Немецкий '+LV[de],TIL1);if(r.id!='fsj')cert(r,to)}
+  else {need(r,'lang','Немецкий '+LV[to]+' ('+LN[to]+')',(de?'Нужно улучшить немецкий с '+LV[de]+' до '+LV[to]+'':'Нужно выучить немецкий с нуля до уровня '+LV[to]+'')+(why?' ('+why+')':'')+'.'+(r.id=='fsj'?'':' В конце вы сдаёте официальный экзамен: справки с курсов недостаточно.'),CW[to]-CW[de],KURS);r.lang=to} };
+ 
+ const KAF='Близкий человек в ведомстве по делам иностранцев своего города (Ausländerbehörde) официально обязуется оплатить ваши расходы. По-немецки: Verpflichtungserklärung. Оригинал прикладывают к заявлению на визу.';
+ const money=(r,sum,lvl,txt,yr,cell)=>{ r.c.pul=(cell||eur(sum))+' или поручитель';
+  if(!asked) chk(r,'Подтверждение денег: '+(cell||eur(sum)),'Для этой визы нужны деньги на специальном счёте на ваше имя: '+(cell||eur(sum))+yr+' или официальный поручитель. У вас уже есть предложение, поэтому мы об этом не спрашивали.',null,1);
+  else if(spon){ have(r,'Близкий человек, который может быть поручителем','Он должен жить в Германии, и его дохода должно хватать и на вас. Это проверяют ведомство и посольство.'); need(r,'spon','Документ о поручительстве',KAF,.6) }
+  else if(mon>=lvl) have(r,txt,'Деньги должны лежать на специальном счёте на ваше имя (Sperrkonto), и банк должен это подтвердить.');
+  else if(lvl==3&&mon==2) need(r,'money','Деньги: '+(cell||eur(sum)),'Документ о том, что на специальном счёте на ваше имя лежит '+(cell||eur(sum))+yr+'. Вам не хватает совсем немного. Подойдёт и официальный поручитель, который живёт в Германии.',1);
+  else need(r,'money','Деньги: '+(cell||eur(sum)),'Документ о том, что на специальном счёте на ваше имя (Sperrkonto) лежит '+(cell||eur(sum))+yr+'. Это не плата, деньги остаются вашими: каждый месяц вы получаете часть денег. Подойдёт и официальный поручитель, который живёт в Германии.'+(r.id=='stu'?' Стипендия тоже учитывается.':''),3) };
+ 
+ const amal=(r,f)=>{ r.c.til=f=='it'&&en?NOT:STAR; if(de<3){ if(off=='job'){r.c.til=NOT;chk(r,'Немецкий пригодится на работе',f=='it'?'По закону немецкий не нужен. В IT часто хватает английского, но в повседневной жизни немецкий понадобится.':'По закону немецкий не обязателен, но он нужен на работе и в жизни.',KURS,.4)} else chk(r,'Немецкий: чтобы найти работу',f=='it'?'По закону немецкий не обязателен. В IT можно найти работу и с английским, но немецкий увеличивает шансы.':'По закону немецкий не обязателен, но чтобы найти работу, на практике часто нужен уровень около B1.',KURS,f=='it'?(en?.4:1.2):(CW[3]-CW[de])*.75)} };
+ 
+ const S45=58410, m45=age>=45;
+ const maos=(r,min,mm,ext)=>{ const T='не меньше '+pay(min,mm);r.c.min=eur(Math.ceil(min/12));
+  if(!sal) {chk(r,'Достаточно ли зарплаты?','Зарплата в год должна быть '+T+'.'+ext);return true}
+  if(sal>=min) {have(r,'Зарплаты достаточно','Зарплата в год должна быть '+T+'. Зарплата в вашем предложении не ниже этой суммы.');return true}
+  need(r,'sal','Зарплата не меньше '+eur(Math.ceil(min/12))+' в месяц (у вас '+eur(+a.sal)+')','В предложении зарплата '+eur(sal)+' в год, а нужно '+T+'.'+ext+' Попробуйте поговорить о зарплате с работодателем.',sal/min<.75?7:3.5);r.need[r.need.length-1].v=eur(Math.ceil(min/12));return false };
+ const E45=' С 45 лет такое требование действует для первого разрешения. Если зарплата ниже, нужно доказать, что потом у вас будет достаточная пенсия.';
+ const Y45=r=>{ if(!m45||ger) return; if(off=='job') maos(r,S45,4868,E45); else { r.c.min=eur(4868);need(r,'s45','Зарплата не меньше '+eur(4868)+' в месяц (с 45 лет)','Зарплата в год должна быть не меньше '+pay(S45,4868)+'.'+E45,2)} };
+ const KASB=r=>{ 
+  r.c.til=F=='tea'?'B2–C1':'B2';if(rec=='ful'&&de>=4) chk(r,'Допуск к профессии','Есть ли у вас разрешение на работу по профессии (Berufsausübungserlaubnis) или письменное обещание его выдать? В этой профессии оно обычно обязательно.');
+  else { need(r,'rec','Допуск к профессии',(F=='med'?'Врачам, стоматологам, фармацевтам и ветеринарам нужно отдельное разрешение. Обычно требуют немецкий B2 и профессиональный языковой экзамен (C1).':F=='nur'?'Медсёстрам и медбратьям нужно отдельное разрешение. Обычно требуют немецкий B2, иногда B1.':F=='pha'?'Помощникам фармацевта и лаборантам нужен государственный допуск. Обычно требуют немецкий B2.':'Учителям и воспитателям нужно отдельное разрешение. В школе обычно требуют немецкий C1 или C2, в детском саду B2–C1.')+' По-немецки: Berufsausübungserlaubnis.',1.5+Math.max(0,CW[4]-CW[de]),ANER);r.lang=de<4?4:0; } };
+ const TENG='Проверьте в бесплатной базе «anabin»: у университета должна быть отметка «H+», а диплом должен быть указан как равный. Если его там нет, вы получаете оценку в ZAB (немецкое ведомство, которое оценивает дипломы).';
+ const DIPT='Нужен диплом о профессии после не менее чем 2 лет учёбы или высшее образование.', Y18='Этот путь открыт с 18 лет.'+(dip?'':' Для него понадобится и диплом.');
+ const OTA=r=>need(r,'ota','Письменное согласие родителей','До 18 лет нужно письменное согласие родителей. Заранее решают и то, с кем и где вы будете жить в Германии.',.3);
+ 
+ const LOW=r=>{if(off=='job'&&sal&&sal<2530*12)need(r,'low','Зарплата очень низкая: проверьте договор','В 2027 году законная минимальная зарплата за полный рабочий день – примерно '+eur(2530)+' в месяц (40 часов в неделю, до налогов). В предложении указано меньше.',4)};
+ const PSP='Pasport';
+ let r;
+
+ 
+ const old=age>=60&&!temp&&!famDe&&!solo(a);
+ if(a.goal=='visit'||a.goal=='fam'&&(a.rel=='ch'&&a.kper!='kid'||['pa','si'].includes(a.rel)||age<14&&a.par!='yes')||old){
+  r=mk('meh','Поездка в гости, путешествие или лечение','Шенгенская виза (Schengen-Visum)','Вы едете на срок до 90 дней: навестить родных, путешествовать или лечиться. Работать нельзя.',{til:NOK,off:'Приглашение или бронь',pul:'Расходы на поездку или поручитель',dip:NOK,dur:'До 90 дней'});
+  r.tag='Нужны документы ниже';
+  need(r,'dok','Документ о цели поездки','Например, приглашение от родственника, бронь гостиницы или письмо клиники.',.4);
+  need(r,'xar','Подтверждение, что расходы оплачены','Ваши деньги или официальное обязательство близкого человека в Германии (Verpflichtungserklärung).',.4);
+  need(r,'sug','Медицинская страховка для поездки','На всё время поездки, с покрытием не меньше '+eur(30000)+' расходов.',.3);
+  need(r,'qay','Подтверждение, что вы вернётесь на родину','Например, документы о работе, семье или жилье.',.4);
+  r.note='Для лечения нужны ещё письмо клиники и подтверждение оплаты. С гостевой визой нельзя потом остаться ради работы, учёбы или семьи: для этого возвращаются на родину и получают другую визу. ';
+  r.go=EMB;
+ }
+ 
+ if(a.goal=='fam'&&a.rel=='ch'){
+  const kid=a.kper=='kid';
+  r=mk('elt','Переезд к сыну или дочери',kid?'Воссоединение семьи, § 28':'Переезд родителей, § 36 Abs. 3',kid?'Вы переезжаете к ребёнку – гражданину Германии – и заботитесь о нём. С этим разрешением можно и работать.':'Вы переезжаете к сыну или дочери, которые работают в Германии специалистами.',{til:'Обычно не нужен',off:NOK,pul:kid?'Обычно нет требований':'Доход сына или дочери',dip:NOK,dur:kid?'Несколько лет, можно продлить':'Зависит от разрешения сына или дочери'});
+  if(kid){ have(r,'Ребёнок – гражданин Германии','Понадобится копия его или её немецкого паспорта или удостоверения.');chk(r,'Ваше право опеки','Право опеки (Personensorge) подтверждают документом. Вы должны жить вместе с ребёнком.');r.go=L('Официальная информация (на английском)','https://www.bamf.de/EN/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Familie/familie-node.html') }
+  else if(a.kper=='oth') r.block='Для этого пути сын или дочь должны впервые получить разрешение специалиста или Blue Card 1 марта 2024 года или позже. В других случаях родители могут переехать только в очень тяжёлой ситуации (§ 36 Abs. 2): например, нужен уход, а на родине ухаживать некому.';
+  else { if(a.kper=='new') have(r,'У сына или дочери подходящее разрешение','Понадобятся копия карты и дата первого разрешения.'); else need(r,'kper','Узнать, какой документ у сына или дочери','Этот путь открыт, только если ваш сын или дочь впервые получили разрешение специалиста или Blue Card 1 марта 2024 года или позже. Спросите, что написано на карте.',.8);
+   need(r,'xar','Оплата расходов на жизнь','Дохода сына или дочери должно хватать и на вас, без помощи государства.',.8);
+   need(r,'sug','Медицинская страховка в Германии','Для постоянного проживания нужна медицинская страховка. В старшем возрасте найти её бывает трудно и дорого: пусть сын или дочь заранее спросят в страховых компаниях.',1);
+   r.note='Ведомство решает в каждом случае отдельно, это не гарантия. '; r.go=L('Текст закона: § 36 (на немецком)','https://www.gesetze-im-internet.de/aufenthg_2004/__36.html') }
+  r.cost-=2;
+ }
+ 
+ if(a.goal=='fam'&&a.rel=='fi'){
+  r=mk('nik','Виза для заключения брака в Германии','Visum zur Eheschließung','Вы вступаете в брак в Германии и потом живёте там вместе.',{til:'A1',off:NOK,pul:'Доход жениха или невесты',dip:NOK,dur:'После брака – семейное разрешение'});
+  need(r,'ehe','Подтверждение немецкого загса','Загс в Германии (Standesamt) заранее проверяет ваши документы для брака и даёт письменное подтверждение: Anmeldung der Eheschließung. Оно действует 6 месяцев.',1.2);
+  lang(r,1);
+  chk(r,'Вам обоим уже есть 18 лет?','Визу дают, только когда вам обоим исполнилось 18 лет.');
+  r.note='Есть и второй путь: сначала вы вступаете в брак на родине, потом получаете визу для переезда к мужу или жене. Если у жениха или невесты в Германии разрешение специалиста или Blue Card, A1 обычно не нужен. Не ездите ради брака по гостевой визе: потом остаться там обычно нельзя. ';
+  r.go=EMB;r.cost-=2;
+ }
+ 
+ if(young&&a.par=='yes'&&a.goal=='fam'){
+  const easy=['neg','eu'].includes(a.perm);
+  r=mk('fam','Переезд к родителям',a.perm=='neg'?'Воссоединение семьи, § 28':a.perm=='eu'?'Член семьи гражданина Евросоюза, FreizügG/EU':'Воссоединение семьи, § 32','Вы переезжаете к родителям, которые живут в Германии.',{til:age>=16&&!easy?BYAGE:NOK,off:NOK,pul:easy?'Обычно нет требований':'Доход родителей',dip:NOK,dur:'Зависит от разрешения родителей'});
+  have(r,'Отец или мать в Германии');
+  if(age>=16){ if(easy) have(r,'Сертификат по языку обычно не нужен','Потому что мать или отец – гражданин Германии или другой страны Евросоюза.');
+   else if(a.perm=='skl') have(r,'Сертификат по языку обычно не нужен','Потому что у матери или отца разрешение специалиста или Blue Card.');
+   else if(de>=5) have(r,'Немецкий C1',TIL1);
+   else need(r,'c1','Переезд вместе или немецкий C1','С 16 лет: если вы переезжаете не вместе с родителями, обычно нужен немецкий C1 или доказательство, что вы сможете освоиться в Германии.'+(['nie','unk'].includes(a.perm)?' Если у матери или отца до постоянного разрешения была Blue Card или разрешение специалиста, этого требования обычно нет.':'')+' Точное требование узнайте в посольстве.',2,KURS);
+   chk(r,'Вы не должны состоять в браке','Этот путь только для детей, которые не состоят в браке.',null,0) }
+  chk(r,'Срок подачи','Заявление нужно подать до 18 лет.');
+  if(easy) chk(r,'Документы родителей','Понадобится копия паспорта матери или отца. Если один из родителей остаётся на родине, нужно и его письменное согласие.');
+  else chk(r,'Документы и доход родителей','Есть ли у родителей разрешение на проживание и достаточный доход? Если один из родителей остаётся на родине, нужно и его письменное согласие.');
+  r.go=L('Официальная информация (на английском)','https://www.make-it-in-germany.com/en/visa-recognition/family-reunification');r.cost-=2;
+ }
+ if(!young&&famDe){
+  r=mk('fam','Переезд к мужу или жене','Воссоединение семьи, Familiennachzug','Вы переезжаете к мужу или жене в Германию. С этим разрешением можно и работать.',{til:'A1',off:NOK,pul:a.perm=='neg'||a.perm=='eu'?'Требования обычно мягче':'Доход мужа или жены',dip:NOK,dur:['neg','eu'].includes(a.perm)?'Несколько лет, можно продлить':'Зависит от разрешения мужа или жены'});
+  have(r,'Муж или жена в Германии','Понадобится копия его или её паспорта или карты вида на жительство.');
+  if(a.perm=='unk') need(r,'perm','Узнать, какой у него или у неё документ','Не каждый документ даёт право привезти семью. Узнайте, что написано на карте. Если там «subsidiärer Schutz» (вид защиты для беженцев), переезд семьи приостановлен до 23 июля 2027 года.',.8);
+  if(a.perm=='skl'||a.perm=='eu'){ r.c.til=NOT; have(r,'Немецкий обычно не обязателен'); }
+  else if(de>=1){ have(r,'Немецкий '+LV[de],TIL1);cert(r,1) }
+  else { need(r,'lang','Немецкий A1 ('+LN[1]+')','Официальный сертификат уровня A1.'+(a.perm=='unk'||a.perm=='nie'?' Если у мужа или жены Blue Card или разрешение специалиста (или такой документ был прямо перед бессрочным разрешением), обычно сертификат не нужен.':''),1,KURS);r.lang=1; }
+  if(a.perm=='eu') chk(r,'Список документов','Для мужа или жены гражданина Евросоюза правила проще (FreizügG/EU): языковой сертификат не нужен, виза бесплатная. Но этот человек должен в Германии работать, учиться или обеспечивать себя сам. Точный список смотрите на сайте посольства.');
+  if(a.perm=='neg') chk(r,'Список документов','Ваш муж или ваша жена – гражданин Германии, поэтому требования к доходу обычно мягче. Точный список смотрите на сайте посольства.');
+  else if(a.perm=='std') need(r,'perm','Разрешение должно подходить для переезда семьи','Переехать к студенту, ученику Ausbildung или человеку с визой для поиска работы труднее. Обычно брак должен быть заключён до того, как он или она получили разрешение. Нужно доказать и достаточно денег и жильё для семьи. Поэтому семья чаще всего переезжает, когда найдена работа. Уточните в посольстве.',3);
+  if(!['neg','std','eu'].includes(a.perm)) chk(r,'Доход и страховка','Хватает ли дохода и страховки мужа или жены?'+(a.perm=='skl'?'':' Иногда проверяют и размер жилья.'));
+  r.note=a.perm=='eu'?'Брак должен быть официально зарегистрирован: одного религиозного обряда мало. ':'Вам обоим должно быть не меньше 18 лет. Брак должен быть официально зарегистрирован: одного религиозного обряда мало. ';
+  r.go=L('Официальная информация (на английском)',a.perm=='eu'?'https://www.make-it-in-germany.com/en/visa-recognition/family-reunification/spouses-joining-eu-citizens':a.perm=='neg'||a.perm=='unk'?'https://www.bamf.de/EN/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Familie/familie-node.html':'https://www.make-it-in-germany.com/en/visa-recognition/family-reunification/spouses-joining-non-eu-citizens');r.cost-=2;
+ }
+ if(!solo(a)){
+
+ 
+ const eq=deg&&!reg; 
+ r=mk('fach','Работа по профессии (виза специалиста)','Fachkraft, § 18a и § 18b',eq?'Для тех, чей университетский диплом признан равным немецкому: вы работаете по квалификации.':'Для тех, чей диплом признан в Германии: вы едете на квалифицированную работу.',{til:STAR,off:'Предложение работы',dip:ger?'Немецкий диплом':eq?'Равен немецкому диплому':'Должен быть признан',dur:'До 4 лет, можно продлить'});
+ if(young) r.block=Y18; else if(!dip) r.block=DIPT;
+ else{
+  haveD(r);if(rec=='ful'&&!ger)have(r,'Диплом признан');if(own&&has2)have(r,TN);
+  if(rec=='ful');
+  else if(rec=='par') need(r,'rec','Полное признание диплома','Недостающую часть можно закрыть курсами или практикой.',3,ANER);
+  else if(eq) chk(r,'Равен ли диплом немецкому?',TENG,ANAB);
+  else need(r,'rec','Признание диплома','Немецкое ведомство сравнивает ваш диплом с немецким (Anerkennung).',2.5,ANER);
+  if(reg) KASB(r);
+  if(off=='job') haveJ(r); else need(r,'job','Предложение работы','Письменное предложение от работодателя в Германии на работу, для которой нужна профессия.',2.5,JOBS);
+  if(!reg) amal(r,F);
+  if(never&&off!='job') r.cost+=1.5;
+  Y45(r);
+  if(ger&&off!='job') r.note='Если вы сейчас в Германии: после учёбы можно получить до 18 месяцев на поиск работы. ';
+  r.go=L('Официальные условия (на английском)','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals');
+ }
+
+ 
+ r=mk('blue','Blue Card','Blaue Karte EU, § 18g',itx?'Рабочая виза с высокой зарплатой. Обычно нужен диплом университета, но в IT может хватить и 3 лет опыта.':'Для людей с высшим образованием, которые нашли работу с высокой зарплатой. Путь к бессрочному разрешению короче, чем с другими рабочими визами.',{til:STAR,off:'Предложение работы',dip:ger?'Немецкий диплом':'Университетский, равный немецкому',dur:'До 4 лет, можно продлить'});
+ if(young) r.block='Этот путь открыт с 18 лет. Для него понадобится и высшее образование.';
+ else if(!deg&&!(itx&&has3)) r.block='Нужен диплом университета. Без диплома возможно только в IT, если за последние 7 лет есть минимум 3 года опыта.';
+ else{
+  if(itx){ r.c.dip='3 года опыта в IT'; have(r,'Опыт в IT'); chk(r,'Письма, которые подтверждают опыт','Сможете ли вы письмами работодателей подтвердить, что работали на уровне специалиста с высшим образованием?'); }
+  else if(rec=='ful') {haveD(r);if(!ger)have(r,'Диплом признан')}
+  else if(rec=='par') need(r,'rec','Диплом, равный немецкому','Сейчас ваш диплом признан частично. Для Blue Card он должен быть равен немецкому.',3,ANAB);
+  else {haveD(r);chk(r,'Равен ли диплом немецкому?',TENG,ANAB)}
+  if(reg) KASB(r);
+  const low=acad||itx||a.when=='new', sum=low?48108.6:53100, mm=low?4010:4425;r.c.min=eur(mm);
+  const ext=a.when=='new'&&!acad&&!itx?' Это пониженный порог: он действует, потому что ваш диплом новый (не старше 3 лет).':low?' Это пониженный порог: в этой сфере в Германии не хватает людей. Работа тоже должна относиться к этой сфере.':'';
+  if(off=='job'){haveJ(r);maos(r,sum,mm,ext); if(own&&sal>=sum)r.cost-=.6;if(!itx) chk(r,'Подходит ли работа к диплому?','Работа должна соответствовать вашему диплому.',null,own?.2:1.2);}
+  else need(r,'job','Предложение работы с зарплатой в месяц от '+eur(Math.ceil(sum/12)),(itx?'Предложение работы по вашему опыту':'Предложение работы по вашему диплому')+'. Зарплата в год не меньше '+pay(sum,mm)+'.'+ext,3.2+(own||itx?0:.8),JOBS);
+  if(!reg) amal(r,itx?'it':F);
+  if(m45&&!ger) r.note='Повышенное требование к зарплате после 45 лет ('+eur(4868)+') не относится к Blue Card. ';
+  r.go=L('Наш калькулятор Blue Card',HUB+'bluecard/ru/');
+ }
+
+ 
+ r=mk('erf','Виза по опыту работы','§ 19c Abs. 2','Для тех, у кого диплом в Германии не признан, но есть опыт работы: вы едете с опытом и предложением работы.',{til:STAR,off:'Предложение работы',dip:W=='it'?'В IT не обязателен':'Нужен, но без признания',dur:'До 4 лет, можно продлить'});
+ if(young) r.block=Y18;
+ else if(!dip&&W!='it') r.block=DIPT+' Одного опыта мало. Без диплома это возможно только в IT.';
+ else if(rec=='ful'&&!(W=='it'&&F!='it')) r.block='Ваш диплом признан, поэтому вам открыт более простой путь: «Работа по профессии».';
+ else if(W=='non'||!has2) r.block=Y=='yn'?'Опыт нужно подтвердить документами: трудовая книжка, договор или письмо от работодателя. Попробуйте получить письмо с прежней работы.':'Нужно не меньше 2 лет опыта за последние 5 лет.';
+ else if(REG.includes(W)||W=='car') r.block='Для таких профессий, как врач, медсестра или учитель, нужно отдельное разрешение, поэтому этот путь не подходит.';
+ else if(W=='drv') r.block='Для водителей есть отдельный путь.';
+ else{
+  if(dip)haveD(r);have(r,TN,'Не меньше 2 лет из них должны быть в последние 5 лет, и их нужно подтвердить документами.');
+  if(W!='it'&&rec=='unk') zab(r);
+  const T19=' Если работодатель платит по коллективному договору (Tarifvertrag), этого порога нет.';r.c.min=eur(m45?4868:3983);
+  if(off=='job'){haveJ(r);
+   if(m45) maos(r,S45,4868,E45); else maos(r,47790,3983,T19);
+   chk(r,'Квалифицированная ли это работа?','Работа должна быть квалифицированной и соответствовать вашему опыту. Для подсобной работы этот путь не подходит.',null,['oth','agr','sel','tex'].includes(W)?1:.3);}
+  else need(r,'job','Предложение работы с зарплатой в месяц от '+eur(m45?4868:3983),'Предложение квалифицированной работы по вашему опыту. Зарплата в год не меньше '+(m45?pay(S45,4868)+'.'+E45:pay(47790,3983)+'.'+T19),3+(m45?1:0)+(['oth','agr','sel','tex'].includes(W)?1:0),JOBS);
+  chk(r,'Документы об опыте','Минимум 2 года опыта должны быть за последние 5 лет, их нужно подтвердить документами.',null,.2);
+  amal(r,W);
+  r.go=L('Официальные условия (на английском)','https://digital.diplo.de/arbeitsaufnahme-berufserfahrung');
+ }
+
+ 
+ r=mk('aner','Партнёрство по признанию диплома (Anerkennungspartnerschaft)','Anerkennungspartnerschaft, § 16d Abs. 3','Для тех, чей диплом ещё не признан. Вы едете в Германию, работаете и в это время с помощью работодателя проходите признание диплома.',{til:F=='nur'?'A2, в клиниках B1–B2':'A2',off:'Предложение работы',dip:'Нужен, признание потом',dur:'1 год, максимум 3 года'});
+ if(young) r.block=Y18; else if(!dip) r.block=DIPT;
+ else if(rec=='ful') r.block='Ваш диплом уже признан, этот путь вам не нужен.';
+ else{
+  haveD(r);if(deg&&!reg)r.cost+=1.5;const ct=r.c.til;
+  lang(r,2,F=='nur'?'это минимум, клиники часто просят B1–B2':'это минимум');r.c.til=ct;
+  if(off=='job'){haveJ(r);chk(r,'Готов ли работодатель помочь?','Речь о помощи с признанием диплома. Об этом нужно письменное соглашение.');chk(r,'Подходит ли работа к диплому?','Работа должна соответствовать профессии в вашем дипломе.',null,own?.1:1);}
+  else need(r,'job','Работодатель, который поможет','Работодатель, который поможет с признанием диплома, и трудовой договор с ним. Работа должна соответствовать вашей профессии.',3,JOBS);
+  if(rec=='unk') zab(r);
+  if(never&&off!='job') r.cost+=1.5;
+  if(F=='med') need(r,'rec','Временный допуск к профессии','Врачам и до признания диплома нужно временное разрешение (Berufserlaubnis).',2,ANER);
+  else if(reg) chk(r,'Должность и зарплата в договоре','До получения разрешения в этой профессии обычно работают помощником. Когда получите договор, проверьте: должность и зарплата должны быть указаны точно.');
+  if(m45) chk(r,'Зарплата с 45 лет','Вначале этого требования нет. Но потом, при переходе на разрешение специалиста, с 45 лет зарплата в год должна быть не меньше '+pay(S45,4868)+', либо нужна достаточная пенсия. Заранее обсудите это с работодателем.',null,.6);
+  r.note='У работодателя должен быть опыт в обучении сотрудников: это проверяет ведомство. ';
+  if(rec=='par') r.note+='Ваш диплом признан частично, поэтому может подойти и виза для курсов или практики (§ 16d, обычно немецкий A2). ';
+  r.go=L('Официальные условия (на английском)','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/recognition-partnership');
+ }
+
+ 
+ r=mk('chan','Виза для поиска работы (Chancenkarte)','Chancenkarte, § 20a','Вы едете без предложения работы и до 1 года ищете работу на месте. В это время можно работать до 20 часов в неделю.'+(voc&&!deg&&rec!='ful'?' Подходит и диплом колледжа, если учёба длилась не меньше 2 лет и диплом признан государством.':''),{til:'A1 или английский B2',off:NOK,dip:ger?'Немецкий диплом':voc&&!deg?'Диплома колледжа достаточно':'Нужен',dur:'До 1 года'});
+ const ex=own?(Y=='y5'?3:has2?2:0):0;
+ const PT=d=>[['частично признанный диплом',rec=='par'?4:0],['опыт работы',ex],['немецкий',d>=4?3:d==3?2:d==2?1:0],['английский',en==2?1:0],['возраст',age<35?2:age<40?1:0],['дефицитная профессия',acad?1:0],['жизнь в Германии',a.sty=='yes'?1:0],['диплом мужа или жены',a.sdip=='yes'?1:0]];
+ const pts=d=>PT(d).reduce((s,x)=>s+x[1],0);
+ if(young) r.block=Y18; else if(!dip) r.block=DIPT;
+ else {haveD(r);if(rec=='ful'&&!ger)have(r,'Диплом признан','Поэтому баллы для этой визы не нужны.')}
+ if(young||!dip); else if(rec=='ful'){ r.c.til=NOT; money(r,13092,3,'Денег хватит на 1 год',' (на 2026 год)'); if(ger)r.note='С немецким дипломом баллы не нужны. '; r.go=L('Наш калькулятор Chancenkarte',HUB+'chancenkarte/ru/'); }
+ else{
+  if(temp){ chk(r,'Хватает ли баллов?','Для этой визы считают баллы, нужно не меньше 6. У вас уже есть предложение, поэтому мы задали не все вопросы о баллах: посчитайте их в нашем калькуляторе.',null,1); if(de<1&&en<1) lang(r,1,'или английский B2'); r.c.til='A1 или английский B2'; r.cost+=2 }
+  else{
+  const p=pts(de),ls=PT(de).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ');
+  r.big='Для этой визы считают баллы. Сейчас у вас примерно '+p+', а нужно не меньше 6.'+(ls?' Расчёт: '+ls+'.':'');
+  if(p>=6){ have(r,'Баллов достаточно: примерно '+p+'','Точные баллы проверьте в нашем калькуляторе.'); if(de<1&&en<1) lang(r,1,'или английский B2'); else if(de&&!(en>=1&&pts(0)>=6)){ let m=1;while(m<de&&pts(m)<6)m++;cert(r,m)} }
+  else{
+   let l=de; while(l<4&&pts(l)<6) l++;
+   if(pts(l)>=6){ need(r,'lang','Немецкий '+LV[l]+' (чтобы хватило баллов)','Немецкий '+LV[l]+': всего у вас будет баллов: '+pts(l)+'. В конце вы сдаёте официальный экзамен: справки с курсов недостаточно.',CW[l]-CW[de],KURS); r.lang=l; r.c.til=LV[l]; }
+   else { need(r,'pts','Не хватает баллов: '+(6-p),(de<4?'С немецким B2 у вас будет баллов: '+pts(4)+'. ':'')+'Недостающие баллы можно набрать так: '+[!ex?'2 года опыта по специальности (+2)':ex==2?'5 лет опыта (ещё +1)':'',en<2?'английский C1 (+1)':'',rec!='par'?'частичное признание диплома (+4)':''].filter(Boolean).join(', ')+'.',CW[4]-CW[Math.min(de,4)]+3,de<4?KURS:null); r.lang=de<4?4:0; r.c.til='B2'; if(de) cert(r,de); }
+  }
+  if(age==34||age==39) r.note+='Баллов за возраст станет меньше с '+(age==34?35:40)+' лет. ';
+  if(ex) chk(r,'Документы об опыте','Опыт должен быть получен после диплома и подтверждён документами. Для 2 баллов нужно минимум 2 года за последние 5 лет, для 3 баллов – минимум 5 лет за последние 7 лет.',null,.2);
+  if(a.sdip=='yes') chk(r,'Балл за мужа или жену','Этот балл дают, только если ваш муж или ваша жена тоже подходит под условия этой визы и вы подаёте заявление вместе.',null,.2);
+  if(en>=1&&de<1) chk(r,'Сертификат по английскому','Английский B2 тоже подтверждают официальным сертификатом, например IELTS или TOEFL.',null,.2);
+  }
+  money(r,13092,3,'Денег хватит на 1 год',' (на 2026 год)');
+  if(rec=='unk') zab(r);
+  if(reg) r.cost+=1.5;
+  if(reg) r.note+='В вашей профессии нельзя работать без допуска: начните и признание диплома заранее. ';
+  r.note+='Эта виза не для поиска места на Ausbildung или в университете. ';
+  r.go=L('Наш калькулятор Chancenkarte',HUB+'chancenkarte/ru/');
+ }
+ if(m45&&!r.block) r.note+='Позже, когда вы найдёте работу, с 45 лет требования к зарплате выше. ';
+
+ 
+ if(a.lic=='c'||W=='drv'||F=='drv'){
+  r=mk('drv','Работа водителем','Berufskraftfahrer, § 24a BeschV','Вы едете работать водителем грузовика или автобуса. Немецкие права и квалификацию получаете уже в Германии, обычно за 15 месяцев. Диплом не нужен.',{til:STAR,off:'Трудовой договор',dip:'Права C, CE или D',dur:'15 месяцев, потом можно продлить'});
+  if(young) r.block=Y18; else if(a.lic!='c') r.block='Нужна категория для грузовика или автобуса (C, CE или D).';
+  else{
+   have(r,'Права категории C, CE или D','Для визы понадобятся оригинал и перевод.');
+   if(off=='job'){r.c.til=NOT;haveJ(r);chk(r,'Есть ли в договоре обучение?','В договоре должно быть обучение для получения немецких прав и квалификации, а также работа после него.');}
+   else need(r,'job','Трудовой договор','Договор с работодателем в Германии. В нём должно быть и обучение для получения немецких прав.',2.5,JOBS);
+   if(W!='drv') chk(r,'Есть ли у вас опыт вождения?','По закону опыт не нужен, но работодатели обычно его требуют.',null,1.5);
+   Y45(r);
+   if(de<2) chk(r,'Немецкий: для экзамена','В законе уровень не указан, но для экзамена и работы язык нужен.',KURS,1.5);
+   r.note='Иногда к 15 месяцам добавляют ещё 6. ';
+   r.go=L('Текст закона (на немецком)','https://www.gesetze-im-internet.de/beschv_2013/__24a.html');
+  }
+ }
+
+ 
+ if((F=='gas'||W=='gas')&&!young){
+  r=mk('koch','Повар национальной кухни','Spezialitätenkoch, § 11 BeschV','Вы работаете в Германии поваром в ресторане национальной кухни вашей страны.',{til:NOT,off:'Предложение ресторана',dip:'Диплом повара',dur:'1 год, всего до 4 лет'});
+  if(F!='gas') r.block='Нужны диплом повара (не меньше 2 лет учёбы) и 2 года работы после него. Одного опыта обычно мало.';
+  else{
+  haveD(r);chk(r,'Это диплом именно повара?','Обучение на повара должно длиться не меньше 2 лет.');
+  if(own&&has2) have(r,TN,'Опыт работы поваром после диплома подтверждают документами.'); else need(r,'exp','2 года работы поваром','После диплома нужно не меньше 2 лет проработать поваром.',3);
+  if(off=='job'){haveJ(r);chk(r,'Подходит ли ресторан?','Это действительно ресторан национальной кухни? Фастфуд, доставка и кейтеринг не подходят.');}
+  else need(r,'job','Предложение от ресторана','От ресторана национальной кухни в Германии. Фастфуд, доставка и кейтеринг не подходят.',3,JOBS);
+  if(off!='job') r.cost+=2.5;
+  r.note='Для официантов и сотрудников гостиниц этот путь не подходит. Ресторанов национальной кухни немного, мест мало. ';
+  r.go=L('Официальные условия (на немецком, PDF)','https://www.arbeitsagentur.de/datei/dok_ba036100.pdf');}
+ }
+
+ 
+ r=mk('aus','Ausbildung: учиться профессии и получать зарплату','Профессиональное обучение, § 16a','2–3,5 года вы учитесь профессии на предприятии в Германии и каждый месяц получаете зарплату. Диплом университета не нужен.',{til:'B1',off:'Договор с предприятием',pul:'Обычно не нужно',dip:'Хватит аттестата',dur:'2–3,5 года, с работой можно продлить'});
+ if(now&&off!='aus') need(r,'school','Окончить школу','Сначала нужно окончить школу и получить аттестат.',age<16?4.5:1.5);
+ else if(g9) r.c.dip='Неполное среднее подходит редко',chk(r,'Хватит ли неполного среднего?','Для некоторых профессий может хватить неполного среднего образования, но чаще просят полное.');
+ else if(!now) have(r,deg?DN:AN,'Для визы понадобятся оригинал и перевод.');
+ lang(r,3);
+ if(off=='aus') have(r,'Место для Ausbildung (договор)','Для визы понадобится подписанный договор об обучении.'); else need(r,'aus','Договор с предприятием','Вы находите предприятие, которое будет учить вас профессии, и заключаете с ним договор.',2,AUSB);
+ if(young) OTA(r);
+ if(age>40&&off!='aus') chk(r,'В вашем возрасте найти место труднее','Закон не ограничивает возраст, но предприятия чаще берут молодых.');
+ r.note=(age>40?'':'Возраст не ограничен. ')+'Если зарплата меньше '+eur(1048)+' в месяц (до налогов, 2026), нужно подтвердить, что остальное вы оплатите сами. Если вы учитесь только в профессиональной школе, без предприятия, зарплаты нет: тогда нужно подтвердить деньги на жизнь. ';
+ if(age>=18&&age<35&&att&&off!='aus') r.note+='Есть и виза, чтобы искать место уже в Германии (до 9 месяцев). Условия: вам нет 35 лет, аттестат даёт право поступать в университет, немецкий B1 и '+eur(1091)+' в месяц или официальный поручитель. ';
+ if(W=='car') r.note+='Для помощников по уходу за больными и пожилыми есть отдельное правило: диплом помощника должен быть получен или признан в Германии. ';
+ if(off!='aus'){ r.pen=(deg?3:dip&&has2?1.5:0)+(rec=='ful'?3:0)+(F=='med'?3:0); r.cost+=r.pen; if(age>=35) r.cost+=age>40?4:2; }
+ r.go=L('Официальные условия (на английском)','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training');
+
+ 
+ const mag=a.unif=='mag', AFT=' После окончания можно остаться до 18 месяцев, чтобы искать работу.';
+ r=mk('stu',mag?'Ещё одна магистратура':deg?'Магистратура':'Учёба в университете','Studium, § 16b',mag?'Вы окончили магистратуру. При желании в Германии можно пройти ещё одну магистратуру по новой специальности.'+AFT:deg?'После бакалавриата вы поступаете в магистратуру в Германии.'+AFT:'Вы учитесь в университете Германии на бакалавра. '+(kolleg?'Часто сначала нужен подготовительный курс на 1 год (Studienkolleg).':'Благодаря годам учёбы в вузе часто можно подать документы на близкую специальность без подготовительного курса.'),{til:deg?'C1 или английский B2–C1':kolleg?'B1–B2, потом C1':'C1',off:'Письмо о зачислении',pul:eur(11904)+' или поручитель',dip:deg?'Диплом бакалавра':uni?'Аттестат и оценки из вуза':'Школьный аттестат',dur:deg?'Обычно 2 года':kolleg?'1 год подготовки, потом 3–4 года':'Обычно 3–4 года'});
+ if(g9) r.block='Сначала нужно получить полное среднее образование.';
+ else{
+  if(now&&off!='adm') need(r,'school','Окончить школу','Сначала нужно окончить школу и получить аттестат о полном среднем образовании.',age<16?4.5:1.5);
+  else if(!now) have(r,deg?DN:AN,'Для визы и поступления понадобятся оригинал и перевод.');
+  if(only&&off!='adm'&&!(uni&&(y1||y2))) need(r,'uni1','1 год учёбы в университете','Одного диплома колледжа часто мало. Может понадобиться хотя бы 1 год успешной учёбы в признанном университете вашей страны.',4);
+  if(a.unif=='unow'&&a.uniy=='u0'&&off!='adm') chk(r,'Закончите первый курс','Если вы успешно закончите первый курс, на близкую специальность можно будет поступать без подготовительного курса.',null,0);
+  if(off=='adm'){ r.c.til='Указан в письме о зачислении';chk(r,'Требование к языку и сроки в письме о зачислении','Какой язык и уровень указаны в письме о зачислении? Для визы нужно выполнить это требование. Посмотрите и дату начала учёбы и сразу подавайте заявление на визу.',null,1) }
+  else if(deg){ if(en>=1){have(r,'Английский '+(en==2?'C1':'B2'));chk(r,'Сертификат по английскому','Университет требует официальный сертификат, например IELTS или TOEFL. Нужный балл смотрите на странице программы.',null,.3);r.c.til='Английский B2–C1 или немецкий C1'} else lang(r,5,'или IELTS 6,0–6,5 для учёбы на английском');if(en<1)r.c.til='C1 или английский B2–C1' }
+  else if(!kolleg){ lang(r,5,'для учёбы на немецком в университете') }
+  else { const t=r.c.til;lang(r,3,'минимум для подготовительного курса, многие курсы требуют B2');r.c.til=t; if(de<5) r.note='Для учёбы в самом университете на немецком обычно нужен C1. ' }
+  if(!deg&&off!='adm') r.note+='Есть и бакалавриат на английском, но таких программ мало. ';
+  if(off=='adm') have(r,'Письмо о зачислении','Это письмо вы прикладываете к заявлению на визу.'); else need(r,'adm','Письмо о зачислении',deg?'Письмо о зачислении в университет.':kolleg?'Письмо о зачислении в Studienkolleg (подготовительный курс на 1 год) или в университет.':'Письмо о зачислении в университет. Ваши документы проверяет сам университет.',1.5,UNIS);
+  if(!UZ&&!deg&&off!='adm') chk(r,'Куда можно поступить с вашим аттестатом?','Это зависит от страны. Где-то можно поступать сразу, где-то сначала нужен подготовительный курс или несколько лет учёбы в вузе своей страны. Найдите свою страну и аттестат в бесплатной базе «anabin».',ANAB,0);
+  money(r,11904,2,'Денег хватит на первый год учёбы',' (на 2027 год)');
+  if(young) OTA(r);
+  if(!deg&&!kolleg&&off!='adm'&&en<1) r.cost-=CW[5]-CW[Math.max(3,de)];
+  if(age>=35) r.cost+=age>40?3.5:1.5;
+  if(deg&&has2){r.cost+=1;r.pen=1}
+  if(!deg&&a.goal!='study') r.cost+=1.5;
+  if(!UZ) r.note+='С дипломом из Индии, Китая, Вьетнама или Монголии обычно сначала нужен сертификат APS. ';
+  r.note+='В государственных университетах учёба чаще всего бесплатная, но в некоторых местах за неё платят, например в земле Баден-Вюртемберг. Во время учёбы можно работать 140 полных дней в году. ';
+  if(kolleg&&off!='adm') r.how={t:'Как найти Studienkolleg?',li:[{t:'Проверьте на сайте uni-assist, что возможно с вашим аттестатом: сразу университет или сначала Studienkolleg.',l:UATT},{t:'Откройте список Studienkolleg и выберите 3–5 подходящих.',l:KOLL},{t:'На странице каждого проверьте три вещи: какой уровень немецкого нужен, срок подачи и вступительный экзамен.'},{t:'Выберите курс для своей специальности: T – техника, M – медицина и биология, W – экономика, G и S – языки и гуманитарные науки.'},{t:'Подайте заявление так, как написано на странице: через uni-assist или напрямую. Занятия идут на немецком.'}]};
+  r.go=L('Наш калькулятор: учёба в Германии',HUB+'student/ru/');
+ }
+
+ 
+ r=mk('fsj','Год волонтёрства','FSJ – социальная сфера, FÖJ – природа, BFD – без возрастной границы','Обычно 1 год вы помогаете в больнице, детском саду или природном проекте. Зарплаты нет: дают карманные деньги, часто также жильё и питание.',{til:'Обычно A2–B1',off:'Соглашение с организацией',pul:'Часто не нужно',dip:NOK,dur:'Обычно 1 год'});
+ if(age<16) r.block='Нужно быть не младше 16 лет.'; else if(young&&off!='fsj') r.block='По закону возможно с 16 лет, но людей из-за границы организации часто берут с 18.';
+ else{
+  if(young) OTA(r);
+  lang(r,2,'в законе точного уровня нет, организации обычно просят A2–B1');r.c.til='Обычно A2–B1';
+  if(off=='fsj') have(r,'Место волонтёра','Для визы понадобится подписанное соглашение.'); else need(r,'org','Соглашение с организацией','Письменное соглашение. В нём должно быть указано, кто платит за жильё, питание и страховку.',2,BFD);
+  r.note=(age<=26?'':'FSJ и FÖJ – только для тех, кому нет 27 лет. Вам может подойти программа BFD. ')+'Это временный путь. Посольство спросит, зачем вы едете и какие у вас планы потом. ';
+  r.how={t:'Как найти место?',li:[{t:'Ищите место на официальном сайте: раздел «Platz- & Einsatzstellensuche».',l:BFD},{t:'Напишите в саму организацию и сначала спросите две вещи: берут ли людей из-за границы и дают ли жильё? Некоторые места не принимают из-за границы.'},{t:'Если место найдено, подписывают письменное соглашение (Vereinbarung). Страховку обычно оплачивает организация.'},{t:'С этим соглашением вы подаёте заявление на визу в посольство.'}]};
+  if(off!='fsj') r.cost+=(dip?4:2.6)+(age>=35?5:age>26?2:0)-(G=='year'?2.6:0);
+  r.go=BFD;
+ }
+
+ 
+ r=mk('aup','Au-pair: жизнь в семье и уход за детьми','Au-pair, § 12 BeschV','До 1 года вы живёте в семье в Германии, ухаживаете за детьми и учите язык. Дают жильё, питание и карманные деньги.',{til:'A1',off:'Договор с семьёй',dip:NOK,dur:'До 1 года'});
+ if(young||age>26) r.block='Только для тех, кому 18–26 лет.';
+ else{
+  lang(r,1);
+  if(off=='aup') have(r,'Семья найдена','Для визы понадобится подписанный с семьёй договор au-pair.'); else need(r,'fam','Семья в Германии','Договор au-pair с семьёй в Германии.',1.5);
+  chk(r,'Подходит ли семья?','В семье должны говорить по-немецки, и она не должна быть из вашей страны.',null,.1);
+  r.note='Это временный путь. Вы помогаете не больше 30 часов в неделю. Семья каждый месяц даёт '+eur(280)+' карманных денег, доплачивает за курсы языка и оплачивает страховку. Никому не отдавайте паспорт и сначала поговорите с семьёй по видеосвязи. ';
+  if(off!='aup') r.cost+=(dip?4.5:3.2)+(a.fam=='uz'?5:0)-(G=='year'?3.2:0);
+  r.go=L('Официальная информация (на немецком)','https://www.arbeitsagentur.de/unternehmen/arbeitskraefte/au-pair');
+ }
+
+ 
+ if(a.goal=='year'){
+  r=mk('kurs','Виза для языковых курсов','Intensiver Sprachkurs, § 16f','Вы учитесь в Германии на интенсивном курсе немецкого, не дольше 1 года. Можно работать до 20 часов в неделю.',{til:NOT,off:'Место на курсе',dip:NOK,dur:'До 1 года'});
+  if(young) r.block='Этот путь обычно открыт с 18 лет.';
+  else{
+   need(r,'kurs','Запись на языковой курс','Интенсивный курс в языковой школе Германии: не меньше 18 часов занятий в неделю. Школа даёт письменное подтверждение.',1.2);
+   money(r,1091,2,'Денег хватит на время курса',' на весь срок курса (данные на 2026 год)',eur(1091)+' в месяц');
+   r.note='Курс вы тоже оплачиваете сами. Посольство спросит, почему вы хотите учить язык именно в Германии. ';
+   r.go=L('Официальные условия (на английском)','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/language-acquisition');
+  }
+ }
+ 
+ if(['voc','study','year'].includes(G)&&!has2&&de<3&&off!='job') R.forEach(r=>{if(['fach','blue','aner'].includes(r.id))r.cost+=3});
+ }
+
+ R.forEach(r=>{if(!r.block&&['fach','aner','koch','drv'].includes(r.id)&&!r.need.some(n=>n.k=='sal'))LOW(r)});
+ R.forEach(r=>{r.st=r.block?'no':r.need.length==0?'ok':r.cost-(r.pen||0)<=6.5&&!(r.need.some(n=>n.k=='school')&&age<16)?'near':'far'});
+ const noWork=G=='work'&&!young&&R.every(r=>r.block||!goalR.includes(r.id));
+ R.forEach(r=>{if(!r.block&&(goalR.includes(r.id)||noWork&&r.id=='aus'))r.cost-=3.5});
+ const WORK=['fach','blue','erf','aner','drv','koch'],MT={aus:'aus',adm:'stu',fsj:'fsj',aup:'aup'}[off];
+ if(m45&&deg&&!ger) R.forEach(r=>{if(r.id=='blue'&&!r.block)r.cost-=1.5});
+ const rank=r=>old&&r.id=='meh'?-1:r.id=='fam'&&a.perm=='std'&&a.goal!='fam'?3:['fam','elt','nik'].includes(r.id)?0:r.id==MT?1:off=='job'&&WORK.includes(r.id)?(r.st=='ok'?1:2):off=='job'?3:r.id=='meh'?(solo(a)?3:4):r.st=='ok'?2:3;
+ const live=R.filter(r=>!r.block).sort((x,y)=>rank(x)-rank(y)||x.cost-y.cost);
+ 
+ const side=r=>r.id!=MT&&(['fsj','aup'].includes(r.id)&&G!='year'&&(age>=30||dip||a.fam=='uz'||famDe)||r.id=='kurs'&&G!='year'
+  ||r.id=='stu'&&G!='study'&&(['work','voc'].includes(G)||age>=35||a.unif=='mag'||!deg&&age>=27)||r.id=='chan'&&(temp||medT)||r.id=='aus'&&off=='job'&&dip
+  ||r.id=='erf'&&off!='job'&&['sel','oth','agr','tex'].includes(W)||r.id=='meh'&&!old&&!solo(a));
+ let top=live.filter(r=>!side(r)).slice(0,old?1:3);if(!top.length)top=live.slice(0,1);
+ const f=top[0],S=[],gl=R.filter(r=>goalR.includes(r.id)),gr=live.find(r=>goalR.includes(r.id)&&!side(r))||live.find(r=>goalR.includes(r.id));
+ if(f&&f.st=='ok') top=top.filter(r=>r.st!='far'||r.id==MT);
+ if(gr&&!top.includes(gr)) top=[...top.slice(0,2),gr];
+ top=[top[0],...top.slice(1).sort((x,y)=>(x.st=='far')-(y.st=='far'))].filter(Boolean);
+ 
+ const plain=!dip&&!young&&W!='it'&&!temp&&!famDe&&a.lic!='c'&&!solo(a)&&!old&&['work','any'].includes(G)&&f&&f.id=='aus';
+ const hard=plain?[de<1?'Скажем честно: без диплома и немецкого визу для простой работы обычно не дают. Опыт не заменяет диплом, исключение – только IT и водители грузовиков или автобусов.':'Скажем честно: без диплома визу для простой работы обычно не дают. Опыт не заменяет диплом, исключение – только IT и водители грузовиков или автобусов.',
+  age>=45?'В этом возрасте предприятия редко берут на обучение профессии. Поэтому хорошо подумайте и никому не платите заранее.':age>=35?'Для многих самый реальный путь – сначала немецкий, потом обучение профессии в Германии (Ausbildung). После 35 лет найти место труднее, но возможно.':de>=3?'Для многих самый реальный путь – обучение профессии в Германии (Ausbildung). Вашего уровня немецкого для этого достаточно.':'Для многих самый реальный путь – сначала немецкий, потом обучение профессии в Германии (Ausbildung).',
+  a.unif=='unow'||a.colf=='cnow'?'Ещё один путь: сначала закончить нынешнюю учёбу и получить диплом. С дипломом открываются и рабочие визы.':age<45?'Ещё один путь: окончить в своей стране колледж или техникум со сроком учёбы не меньше 2 лет. С дипломом открываются и рабочие визы.':'']
+  .filter(Boolean):null;
+ let gm='';const low=t=>t.charAt(0).toLowerCase()+t.slice(1);
+ if(old) gm='Скажем честно: в этом возрасте переехать через работу или учёбу очень трудно. Отдельной визы для пенсионеров в Германии нет. Самый реальный путь – поездка в гости. Другие пути есть в списке ниже.';
+ else if(medT) gm='Ординатура в Германии (Facharztweiterbildung) проходит не в университете, а в больнице: вы работаете врачом и получаете зарплату. Магистратура или Ausbildung не нужны. Поэтому мы показали пути для работы.';
+ else if(a.goal=='fam'&&solo(a)) gm=a.rel=='ch'&&a.kper!='kid'&&a.kper!='new'?'Путь для переезда родителей узкий: он зависит от документа сына или дочери. Поэтому мы показали и поездку в гости.':age<14&&a.par!='yes'?'Для ребёнка семейный путь открыт, только если мать или отец живут в Германии. Пока возможна поездка в гости.':'';
+ else if(a.goal=='fam') gm=young?'Семейный путь открыт, только если ваш отец или ваша мать живёт в Германии. Ниже мы показали другие пути.'
+  :a.rel=='pa'?'Дети старше 18 лет обычно не могут переехать к родителям по семейному пути. Чтобы приехать в гости, есть виза до 90 дней. Ниже мы показали другие пути.'
+  :a.rel=='si'?'Через брата, сестру или других родственников семейный путь обычно не открывается. Чтобы приехать в гости, есть виза до 90 дней. Ниже мы показали другие пути.'
+  :'Семейный путь открывается, если ваш муж или ваша жена живёт в Германии. Ниже мы показали другие пути.';
+ else if(gl.length&&gl.every(r=>r.block)){
+  if(G=='work'&&!hard) gm=(a.unif=='unow'||a.colf=='cnow')&&!young?'Для рабочей визы обычно нужен диплом. Если вы закончите учёбу и получите диплом, откроются и рабочие пути. Ниже – то, что возможно уже сейчас.':young?'Ехать на работу обычно можно с 18 лет.'+(f&&['aus','stu'].includes(f.id)?' Сейчас больше подходит обучение профессии или подготовка к университету.':''):'Для рабочей визы обычно нужен диплом колледжа (не меньше 2 лет учёбы) или университета.'+(f&&f.id=='aus'?' В такой ситуации часто сначала рассматривают обучение профессии в Германии.':' Ниже мы показали пути, которые ближе к вашей ситуации.');
+  if(a.goal=='study') gm='Вы хотите учиться в университете. Условия для этого пока выполнены не полностью: '+low(gl[0].block)+' Ниже мы показали пути, которые ближе к вашей ситуации.';
+  if(a.goal=='year') gm='Годовые программы для приезжих из-за границы обычно открыты с 18 лет. Сейчас ближе подготовка к учёбе или к обучению профессии.';
+ } else if(a.goal=='year'&&age>26) gm='Au-pair возможен только до 26 лет. Вам остаются год волонтёрства (программа BFD) или языковые курсы.';
+ else if(a.goal=='voc'&&dip&&off!='aus'&&!ger) gm=young?'У вас есть диплом. Когда вам исполнится 18 лет, с ним откроются и рабочие пути. Сейчас ближе обучение профессии (Ausbildung).':'У вас есть диплом. Если вы хотите остаться в этой профессии, признать диплом может быть быстрее, чем учиться заново.'+(top.some(r=>WORK.includes(r.id)||r.id=='chan')?' Поэтому мы показали и пути для работы.':'');
+ else if(gr&&f&&f!=gr&&!goalR.includes(f.id)&&f.id!=MT)
+  gm='Выбранный вами путь тоже возможен: «'+gr.t+'» (ниже под номером '+(top.indexOf(gr)+1)+'). Но для него пока нужно больше, поэтому сначала мы показали путь, условия которого ближе.';
+ else if(a.goal=='any'&&top.length>1&&!hard) gm='Порядок путей: первым стоит тот, который ближе всего к вашим ответам.';
+ 
+ let off2='';const mb=R.find(r=>r.id==MT);
+ if(off=='job'&&!R.some(r=>WORK.includes(r.id)&&!r.block)) off2='У вас есть предложение работы, но '+(young?'тем, кому нет 18 лет, такую визу обычно не дают.':'для такой рабочей визы обычно нужен диплом о профессии после не менее чем 2 лет учёбы или высшее образование. Исключений без диплома мало: например, IT, водители грузовиков и автобусов. Для профессиональных спортсменов, тренеров, артистов и служителей религии есть отдельные правила: спросите в посольстве. Спросите и работодателя: может ли он дать вам место на Ausbildung (обучение профессии)?');
+ else if(mb&&mb.block) off2='У вас есть предложение («'+mb.t+'»), но по вашим ответам условия этого пути пока не выполнены. '+mb.block;
+ 
+ const kd=!f?'':f.id=='drv'?KW.drv:f.id=='koch'?KW.gas:f.id=='erf'||f.id=='blue'&&itx||!dip?KW[W]:KW[F], byDip=f&&dip&&f.id!='erf';
+ const STEP=[
+  [['kper'],()=>({t:'Попросите у сына или дочери копию карты с двух сторон и дату первого разрешения.'})],
+  [['perm'],()=>({t:'Возьмите у мужа или жены копию карты вида на жительство с двух сторон и сравните запись на ней с требованиями на сайте посольства.',l:EMB})],
+  [['ehe'],()=>({t:'Пусть ваш партнёр в Германии пойдёт в загс своего города (Standesamt) и письменно спросит, какие документы нужны от вас.'})],
+  [['c1'],()=>({t:'Решите, переезжаете ли вы вместе с родителями или позже. Потом узнайте в посольстве требования к языку.',l:EMB})],
+  [['dok'],()=>({t:'Получите документ о цели поездки: приглашение, бронь гостиницы или письмо клиники.'})],
+  [['xar'],()=>({t:f.id=='elt'?'Пусть сын или дочь подготовят документы о доходе: его должно хватать на вас всех.':'Подготовьте выписку со счёта или документ о поручительстве.'})],
+  [['sug'],()=>f.id=='elt'?({t:'Пусть сын или дочь спросят в страховых компаниях Германии, на каких условиях вас могут застраховать.'}):null],
+  [['lang'],()=>({t:(de?'Продолжайте учить немецкий':'Начните курс немецкого')+': цель '+LV[f.lang]+'. Для этого нужно '+rng(de,f.lang)+' уроков (по 45 минут). При 10 уроках в неделю это '+rng(de,f.lang,43)+' мес.',l:KURS})],
+  [['cert'],()=>({t:'Запишитесь на экзамен по немецкому. На странице ниже есть виды экзаменов и информация о записи.',l:EXAM})],
+  [['zab'],()=>({t:'Найдите диплом и приложение с оценками. Потом прочитайте на сайте ZAB о проверке профессионального диплома («DAB»).',l:ZAB})],
+  [['rec'],()=>({t:'Выберите свою профессию на официальном сайте ниже: он покажет, в какое ведомство писать и какие документы нужны.',l:ANER})],
+  [['job'],()=>({t:kd?'На официальном сайте вакансий ниже введите в поиск '+kd+'. Страница на немецком, её можно перевести в браузере.':byDip?'Переведите профессию из диплома на немецкий в переводчике на телефоне и введите это слово в поиск на официальном сайте вакансий ниже.':'Переведите название своей профессии на немецкий в переводчике на телефоне и введите это слово в поиск на официальном сайте вакансий ниже.',l:JOBS})],
+  [['aus'],()=>({t:'На официальном сайте ниже найдите интересную вам профессию, например «Pflegefachmann» (медбрат, медсестра) или «Elektroniker» (электрик). Сайт можно перевести в браузере.',l:AUSB})],
+  [['sal'],n=>({t:'Спросите работодателя, можно ли поднять зарплату минимум до '+n.v+' в месяц. Без этого такую визу обычно не дают (возможные исключения описаны в пути 1).'})],
+  [['low'],()=>({t:'Письменно спросите работодателя: сколько часов в неделю вы работаете и сколько платят в час?'})],
+  [['spon'],()=>({t:'Попросите близкого человека написать в ведомство своего города (Ausländerbehörde) и узнать, какой доход и какие документы нужны для поручительства.'})],
+  [['money'],()=>({t:'Обсудите с семьёй деньги или поручителя. Счёт открывают на ваше имя, деньги вы никому не отдаёте.'})],
+  [['school'],()=>({t:age<16?'Сейчас не спешите: сначала хорошо окончите школу и начните учить немецкий. С аттестатом о полном среднем образовании откроется больше путей.':'Постарайтесь окончить школу с хорошими оценками: предприятия и университеты смотрят на аттестат.'})],
+  [['adm'],()=>kolleg?({t:'Начните искать Studienkolleg: как его найти, написано в подробностях пути 1.',l:UATT}):({t:'Выберите из списка ниже 3–5 университетов. Запишите с их страниц программу, срок подачи и требования к языку.',l:UNIS})],
+  [['pts'],()=>({t:'Посчитайте точные баллы в нашем калькуляторе.',l:L('Наш калькулятор Chancenkarte',HUB+'chancenkarte/ru/')})],
+  [['fam'],()=>({t:'Прочитайте правила au-pair на официальной странице. Когда найдёте семью, заключите письменный договор.',l:L('Федеральное агентство занятости (на немецком)','https://www.arbeitsagentur.de/unternehmen/arbeitskraefte/au-pair')})],
+  [['org'],()=>({t:'Посмотрите места на официальном сайте и напишите организациям.',l:BFD})],
+  [['kurs'],()=>({t:'Сравните 3–5 языковых школ в Германии: сколько часов в неделю, цена и дают ли подтверждение для визы.'})],
+  [['uni1'],()=>({t:'Сначала проверьте, нужен ли вам хотя бы 1 год успешной учёбы в университете вашей страны.'})]];
+ if(f){
+  const kolT=f.id=='stu'&&kolleg;
+  if(a.ref=='ban') S.push({t:'Сначала выясните, действует ли запрет на въезд: письменно спросите ведомство страны, которая его ввела.'});
+  else if(a.ref=='yes') S.push({t:'Найдите письмо с отказом и прочитайте причину: в новом заявлении нужно устранить именно её.'});
+  if(!solo(a)&&a.edu&&off!='aus'&&(g9||a.colf=='cnow'||a.colf=='left'&&young)) if(age<20) S.push({t:g9&&a.colf!='cnow'?'Подумайте о том, чтобы сначала окончить 11 классов или колледж: тогда откроется больше путей.':'Сначала окончите колледж: с дипломом откроется больше путей.'});
+  if(f.id=='fam') S.push({t:young&&['neg','eu'].includes(a.perm)?'Возьмите у матери или отца копию паспорта. Подготовьте и своё свидетельство о рождении.':young?'Возьмите у родителей копии разрешения на проживание и документов о доходе. Подготовьте и своё свидетельство о рождении.':['neg','eu'].includes(a.perm)?'Подготовьте свидетельство о браке и возьмите у мужа или жены копию паспорта.':'Подготовьте свидетельство о браке, возьмите у мужа или жены копии разрешения и документов о доходе.'});
+  if(F=='drv'&&a.lic!='c'&&f.id!='drv'&&f.id!='aus') S.push({t:'Сначала получите права категории C или CE: без них работать водителем нельзя.'});
+  if(f.id=='elt') S.push({t:'Подготовьте свидетельство о рождении сына или дочери и копию его или её паспорта или карты.'});
+  if(off=='job'&&f.id=='aner') S.push({t:'Спросите работодателя: готов ли он помочь с признанием диплома и заключить об этом письменное соглашение?'});
+  f.need.forEach(n=>{const x=STEP.find(p=>p[0].includes(n.k));if(x){const y=x[1](n);if(y&&!S.some(z=>z.t==y.t))S.push(y)}});
+  if(off=='job'&&WORK.includes(f.id)&&S.length<5) S.push({t:'Попросите у работодателя два документа: подписанный договор и официальный бланк, который заполняет он («Erklärung zum Beschäftigungsverhältnis»: ваша работа, зарплата и рабочее время). Посольство обычно их требует.'});
+  if(off=='job'&&['fach','aner','erf','blue'].includes(f.id)&&S.length<5) S.push({t:'Расскажите работодателю об ускоренной процедуре (по-немецки: «beschleunigtes Fachkräfteverfahren»). Её начинает работодатель в Германии, официальный сбор – '+eur(411)+'.',l:L('Официальное объяснение (на немецком)','https://www.make-it-in-germany.com/de/visum-anerkennung/beschleunigtes-fachkraefteverfahren')});
+  if(!solo(a)&&!now&&f.id!='meh'&&S.length<5&&!f.need.some(n=>n.k=='zab')) S.push({t:f.id=='drv'?'Найдите паспорт, водительские права и документы об опыте работы и отсканируйте их (PDF).':['aup','fsj','kurs'].includes(f.id)?'Проверьте срок действия паспорта. Отсканируйте паспорт и аттестат (PDF).':!dip&&W=='it'&&['erf','blue'].includes(f.id)?'Возьмите у работодателей письма о вашем опыте и отсканируйте их (PDF).':dip?(has2?'Найдите паспорт, диплом, приложение с оценками и трудовую книжку':'Найдите паспорт, диплом и приложение с оценками')+' и отсканируйте (PDF).':uni&&f.id=='stu'?'Отсканируйте паспорт и аттестат (PDF) и возьмите в университете академическую справку с оценками.':'Найдите паспорт, аттестат и приложение с оценками и отсканируйте их (PDF).',l:dip&&deg&&rec=='unk'&&!reg&&['fach','blue'].includes(f.id)?ANAB:null});
+  if(S.length<2&&!S.some(x=>x.t.startsWith(PSP))) S.push({t:'Проверьте срок действия паспорта. Отсканируйте паспорт и другие документы (PDF).'});
+  if(S.length<3||solo(a)&&S.length<4) S.push({t:'Найдите на сайте посольства список документов для этой визы.',l:EMB});
+  
+  if(kolT&&S.every(x=>x.l!=UATT)&&f.how&&S.length<5) S.push({t:'Начните искать Studienkolleg: как его найти, написано в подробностях пути 1.',l:UATT});
+ }
+ if(a.ref=='ban') top.forEach(r=>{r.tag='Сначала выясните, есть ли запрет на въезд';if(r.st=='ok')r.st='near'});
+ 
+ const FT={fach:'Да, обычно вместе с вами или позже. Мужу или жене сертификат по немецкому обычно не нужен. Вашего дохода и страховки должно хватать.',aner:'Возможно, но условия строже: мужу или жене нужен немецкий A1, вам – достаточный доход и жильё. Чаще всего после признания диплома становится проще.',chan:'На практике чаще всего после того, как вы найдёте работу: сначала нужен доход, которого хватит на семью.',drv:'Возможно: мужу или жене нужен немецкий A1, вам – достаточный доход и жильё.',aus:'Закон не запрещает, но на практике трудно: зарплаты должно хватать и на семью. Чаще всего семья переезжает после учёбы, когда найдена работа.',stu:'Возможно, но нужно доказать, что денег хватит и на жизнь семьи. Чаще всего семья переезжает после учёбы, когда найдена работа.',fsj:'Обычно нет: это временная программа на 1 год.'};
+ FT.blue=FT.erf=FT.fach;FT.koch=FT.drv;FT.aup=FT.kurs=FT.fsj;
+ const kin=a.fam=='uz'&&!solo(a)?top.filter(r=>FT[r.id]).map(r=>({id:r.id,s:r.n,t:FT[r.id]})):[];
+ return {top,gm,old,gl:null,off2,rest:live.filter(r=>!top.includes(r)),no:R.filter(r=>r.block&&!(solo(a)&&top.includes(r))),stud:a.unif=='unow'&&age>=18&&age<35&&(off=='hlp'||['work','any','year'].includes(a.goal)&&!temp),steps:S.slice(0,5),kin,
+  mid,farm:off=='hlp'||W=='agr'&&!dip&&!young&&a.goal=='work'&&!temp,hard,ref:a.ref=='yes',ban:a.ref=='ban',solo:solo(a),par:young&&a.par=='yes'&&a.goal!='fam',
+  lowpay:off=='job'&&a.sal&&a.sal!='x'&&+a.sal<2530};
+}
+/*END*/
+const $=i=>document.getElementById(i);let A={},i=0,editing=false,T0=0,home=true,N0=99;
+const HT={home:['Найдите свой путь в Германию','Какая виза подходит вам: для работы, учёбы или семьи? Ответьте на вопросы и узнайте. Всё бесплатно и без регистрации.'],quiz:['Какой путь в Германию мне подходит?','Для граждан стран вне ЕС. Вы увидите только вопросы, которые касаются вас: обычно 5–20, несколько минут. Это общая информация, не юридическая консультация.']};
+
+const KEY='klar-yol';const MEM={get(){try{return JSON.parse(sessionStorage.getItem(KEY))||null}catch(e){return window.KYOL||null}},set(v){window.KYOL=v;try{v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY)}catch(e){}}};
+const save=(r,go)=>MEM.set(Object.keys(A).length?{A,i,r:r?1:0,go:go?1:0}:null);
+function head(k,l){$('h1').textContent=HT[k][0];$('lead').textContent=HT[k][1];$('lead').hidden=!l}
+function start(focus){home=true;editing=false;head('home',true);$('home').hidden=false;$('quiz').hidden=$('res').hidden=true;$('sit').replaceChildren();const m=MEM.get(),b=$('resume');b.hidden=!m;if(m){MEM.set({...m,h:1});b.textContent=m.r?'Посмотреть мой результат ещё раз →':'Продолжить: вопрос '+(m.i+1)+' →'}if(focus){window.scrollTo({top:0});$('h1').focus({preventScroll:true})}}
+function resume(){const m=MEM.get();if(!m)return start();A=m.A;i=m.i;editing=false;N0=99;const v=flow(A);guard();if(m.r&&!v.some(x=>A[x.k]===undefined))return show();ask(true)}
+$('resume').onclick=resume;
+$('d1').onclick=()=>{const p=$('calc'),o=p.hidden;p.hidden=!o;$('d1').setAttribute('aria-expanded',String(o));if(o)p.scrollIntoView({block:'nearest'})};
+const fresh=()=>{home=false;A={};i=0;N0=99;editing=false;MEM.set(null);guard();ask(true)};
+$('d2').onclick=$('d4').onclick=fresh;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+const lk=(l,c)=>{const own=l.u.startsWith(HUB)&&!window.PREVIEW,a=el('a',c,l.t+(c||own?'':'\u00a0↗'));a.href=l.u;if(!own){a.target='_blank';a.rel='noopener'}return a};
+const lab=(q,v)=>q.num?(v=='x'?q.skip:v+' '+q.unit):(opts(q,A).find(o=>o[0]==v)||[])[1];
+
+const WORST={edu:'uni',colf:'fin',coly:'y2',att:'yes',unif:'bak',dde:'no',rec:'unk',job:'joth',wrk:'cra',yrs:'y2',de:'1',off:'no',fam:'uz',rel:'pa',par:'no',when:'old',lic:'b'};
+function total(){const c={...A};for(let n=0;n<60;n++){const v=flow(c),q=v[v.length-1];if(!q||c[q.k]!==undefined)return v.length;const o=q.num?null:opts(q,c);c[q.k]=q.num?(q.k=='age'?30:'x'):(o.find(x=>x[0]==WORST[q.k])||o[0])[0]}return 20}
+const SIT=[
+ ['Вы сейчас в Германии?','Эти вопросы для тех, кто живёт за пределами Германии. В Германии обращаются не в посольство, а в ведомство по делам иностранцев по месту жительства (Ausländerbehörde). После учёбы в Германии можно получить до 18 месяцев на поиск работы. Если срок разрешения заканчивается, подайте заявление до его окончания. Гостевую визу обычно нельзя поменять на разрешение для работы или учёбы.',{t:'Бесплатные консультации, BAMF (на немецком)',u:'https://bamf-navi.bamf.de/de/Themen/Beratungsstellen/'}],
+ ['Вы живёте не в своей стране?','Если вы легально живёте, например, в России, Турции или Южной Корее, заявление на визу обычно подают в посольство Германии в этой стране. Разрешение из Польши или другой страны Европы не даёт права работать в Германии.',{t:'Список посольств Германии (на немецком)',u:'https://www.auswaertiges-amt.de/de/reiseundsicherheit/deutsche-auslandsvertretungen'}],
+ ['Хотите открыть свой бизнес?','Для бизнеса и самостоятельной работы есть отдельное разрешение (§ 21). Нужны бизнес-план и источник денег, после 45 лет – ещё и достаточная пенсия.',{t:'Официальная информация (на английском)',u:'https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/self-employment'}],
+ ['Аспирантура или научная работа?','Сначала ищут научного руководителя или научный центр. На основе договора с ними дают отдельную визу (§ 18d или § 16b).',{t:'Официальная информация (на английском)',u:'https://www.make-it-in-germany.com/en/visa-recognition/visa-types/research'}],
+ ['У вас есть паспорт страны Евросоюза?','Тогда вам не нужны ни виза, ни разрешение на работу в Германии.'],
+ ['Ваша семья немецкая или еврейская?','Для немецких семей (Spätaussiedler) и еврейских семей из стран бывшего СССР есть отдельный порядок переезда. Заявление подают до переезда в Германию.',{t:'Официальная информация, BAMF (на английском)',u:'https://www.bamf.de/EN/Themen/MigrationAufenthalt/migrationaufenthalt-node.html'}],
+ ...(UZ?[]:[['Вы из Украины?','Для вас действуют отдельные правила защиты. Они объясняются и на украинском, и на русском языке.',{t:'Germany4Ukraine: официальный сайт',u:'https://www.germany4ukraine.de/'}]])];
+function sit(){const d=el('details','card sit');d.append(el('summary',null,'Вашей ситуации здесь нет?'));SIT.forEach(([a,b,l])=>{const x=el('div','oth');x.append(el('b',null,a),el('span','note',b));if(l)x.append(el('br'),lk(l));d.append(x)});return d}
+function ask(focus){
+ const v=flow(A);i=Math.max(0,Math.min(i,v.length-1));const q=v[i],n=N0=Math.max(Math.min(N0,i>1?total():99),i+1);
+ home=false;head('quiz',i==0);$('home').hidden=$('res').hidden=true;$('quiz').hidden=false;save(false);
+ $('pn').textContent='Вопрос '+(i+1)+(i==0?', обычно всего 5–20':i>1?', всего примерно '+n:'');$('pb').style.width=Math.round(100*i/(i>1?n:20))+'%';
+ $('qh').textContent=TX(q.q,A);const nt=TX(q.n,A);$('qn').textContent=nt||'';$('qn').hidden=!nt;
+ const W=$('why');W.replaceChildren();if(q.y){const b=el('button','link','Почему мы спрашиваем?'),p=el('p','itx',q.y);b.type='button';p.hidden=true;b.setAttribute('aria-expanded','false');b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};W.append(b,p)}
+ if(q.num) number(q); else $('opts').replaceChildren(...opts(q,A).map(([val,t,s,inf])=>{const w=el('div','row'+(inf?'':' one')),b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',A[q.k]===val);
+  const d=el('span',null,t);if(s)d.append(el('small',null,s));b.append(d);b.onclick=()=>pick(q,val);w.append(b);
+  if(inf){const k=el('button','inf','i'),p=el('p','itx',inf);k.type='button';k.setAttribute('aria-label','Пояснение: '+t);k.setAttribute('aria-expanded','false');p.hidden=true;k.onclick=()=>{p.hidden=!p.hidden;k.setAttribute('aria-expanded',String(!p.hidden))};w.append(k,p)}
+  return w}));
+ const o=$('sit');o.replaceChildren();if(i==0)o.append(sit());
+ $('back').hidden=false;$('back').textContent=editing&&!v.some(x=>A[x.k]===undefined)?'← К результату':'← Назад';
+ if(focus){T0=Date.now();window.scrollTo({top:$('quiz').offsetTop-12});$('qh').focus({preventScroll:true})}
+}
+
+function read(q,s){const a=q.k=='age',t=s.trim().toLowerCase();
+ if(!a&&/\d\s*[-–—]\s*\d/.test(t))return[NaN,'Напишите одну сумму, например 3500. Если точно не знаете, напишите меньшую.'];
+ const c=t.replace(/[^\d.,]/g,'').replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,''),n=/^\d+$/.test(c)?+c:NaN;
+ if(a&&n>1900&&n<2100)return[NaN,'Напишите не год рождения, а возраст.'];
+ if(!a&&n>200000)return[NaN,'Напишите сумму в евро, например 3500.'];
+ if(!a&&n>q.max)return[NaN,'Похоже, это зарплата за год. Напишите сумму за месяц: разделите годовую на 12.'];
+ return n>=TX(q.min,A)&&n<=q.max?[n,'']:[NaN,TX(q.err,A)]}
+function number(q){const f=el('div','nf'),w=el('div','num'),x=el('input'),e=el('p','err'),b=el('button','btn','Дальше');
+ x.type='text';x.inputMode='numeric';x.autocomplete='off';x.maxLength=20;x.placeholder=q.ph;x.setAttribute('aria-labelledby','qh');if(A[q.k]!==undefined&&A[q.k]!='x')x.value=A[q.k];
+ w.append(x,el('span',null,q.unit));e.hidden=true;e.setAttribute('role','alert');b.type='button';f.append(w,e,b);
+ const go=()=>{const [n,m]=read(q,x.value);if(m){e.textContent=m;e.hidden=false;x.focus();return}x.blur();pick(q,n)};b.onclick=go;x.onkeydown=v=>{if(v.key=='Enter'){v.preventDefault();go()}};
+ if(q.skip){const s=el('button','btn sec',q.skip);s.type='button';s.onclick=()=>pick(q,'x');f.append(s)}
+ $('opts').replaceChildren(f)}
+const DV=['when','dfld','dde','rec','job','wrk','yrs','lic'],DEP={edu:DV,colf:DV,coly:DV,unif:DV,unic:DV,dfld:['when','rec','job','wrk','yrs','lic'],when:['yrs'],job:['wrk','yrs','lic'],wrk:['lic','yrs'],de:['cert'],dde:['rec']};
+function pick(q,val){if(Date.now()-T0<350)return;
+ if(A[q.k]!==val)(DEP[q.k]||[]).forEach(k=>{delete A[k];delete A['_'+k]});
+ A[q.k]=val;guard();const v=flow(A),m=v.findIndex(x=>A[x.k]===undefined),j=v.findIndex(x=>x.k==q.k);
+ if(editing){if(m<0){editing=false;return show()}i=m;return ask(true)}
+ if(m<0&&j+1>=v.length)return show();
+ i=j+1;ask(true)}
+function goBack(){if(home)return;if(i==0&&!editing&&$('res').hidden)return start(true);const v=flow(A),full=!v.some(x=>A[x.k]===undefined);if(editing&&full){editing=false;return show()}editing=false;if(!$('res').hidden)i=v.length;i--;ask(true)}
+$('back').onclick=goBack;
+let G=false;function guard(){if(G)return;try{history.pushState({g:1},'');G=true}catch(e){}}
+window.onpopstate=(()=>{G=false;if(!home){goBack();if(!home)guard()}});
+
+function list(c,items){const u=el('ul','li '+c);items.forEach((x,n)=>{const l=el('li');l.dataset.n=n+1;if(x.s){l.append(el('b',null,x.s+(/[?]$/.test(x.s)?' ':'. ')),document.createTextNode(x.t))}else l.textContent=x.t;if(x.l)l.append(document.createElement('br'),lk(x.l));u.append(l)});return u}
+const chips=(c,a)=>{const u=el('ul','chips '+c);a.forEach(t=>u.append(el('li',null,t)));return u};
+const TAG=r=>r.tag||(r.st=='ok'?'Основные условия, похоже, выполнены':r.st=='far'?'Нужна более долгая подготовка':r.need.length==1?'Не хватает одного условия':'Не хватает нескольких условий');
+const DISC='Это общая информация, не юридическая консультация. Ваши ответы автоматически сравниваются с официальными условиями, вашу личную ситуацию никто не проверял.';
+const how=r=>{const f=document.createDocumentFragment();if(r.how)f.append(el('p','h4',r.how.t),list('need',r.how.li));return f};
+
+function card(r,n,many,steps){const c=el('section','card rt r'+(n+1)+' '+r.st),h=el('div','rb');h.append(el('span',null,many?'Путь '+(n+1):'Ваш путь'),el('h3',null,shy(r.t)));c.append(h,el('span','tag',TAG(r)),el('p','w',r.w));
+ if(r.big)c.append(el('p','big',r.big));
+ if(r.need.length)c.append(el('p','h4','Вам нужно:'),chips('n',r.need.map(x=>x.s)));
+ const full=n==0;
+ if(full&&r.have.length)c.append(el('p','h4','У вас есть:'),chips('h',r.have.map(x=>x.s)));
+ if(full&&r.chk.length)c.append(el('p','h4','Проверьте:'),chips('q',r.chk.map(x=>x.s)));
+ if(steps&&steps.length)c.append(el('p','h4','С чего обычно начинают?'),list('step',steps));
+ const d=el('details');d.append(el('summary',null,full?'Что это значит? Подробно':'Подробнее: что у вас есть и что проверить'));if(!r.need.length&&full)d.open=true;
+ if(r.need.length)d.append(el('p','h4','Вам нужно'),list('need',r.need));
+ const hv=full?r.have.filter(x=>x.t):r.have;if(hv.length)d.append(el('p','h4','У вас есть'),list('have',hv.map(x=>x.t?x:{t:x.s})));
+ if(r.chk.length)d.append(el('p','h4','Проверьте'),list('chk',r.chk));
+ d.append(how(r));
+ if(r.note)d.append(el('p','note',r.note.trim()));d.append(el('p','note','Официальное название: '+r.d+'.'));
+ if(r.go)d.append(lk(r.go,'btn sec'));c.append(d);return c}
+function headline(o){const f=o.top[0];if(!f)return['По вашим ответам подходящий путь не найден','Ниже для каждого пути написана причина.'];
+ if(o.ban)return['По вашим ответам ближе всего: '+f.t,'Но сначала выясните, есть ли запрет на въезд: пока он действует, визу обычно не дают.'];
+ if(f.id=='meh')return['По вашим ответам ближе всего: '+f.t,'Ниже мы написали, какие документы нужны. Решение принимает посольство.'];
+ if(f.st=='ok'&&!f.chk.length)return['По вашим ответам ближе всего: '+f.t,'Похоже, основные условия выполнены. Теперь подготовьте документы. Решение принимает посольство.'];
+ if(f.st=='ok')return['По вашим ответам ближе всего: '+f.t,'Основные условия, похоже, выполнены. Сначала посмотрите раздел «Проверьте», потом готовьте документы. Решение принимает посольство.'];
+ if(f.st=='near')return['По вашим ответам ближе всего: '+f.t,'Пока готово не всё. Ниже написано, что нужно.'];
+ return['Готового пути пока нет, но можно начать подготовку',o.top.length>1?'Условия этих путей ближе всего к вашим ответам. На подготовку нужно время.':'Условия этого пути ближе всего к вашим ответам. На подготовку нужно время.']}
+const okL=r=>+A.de&&![NOT,STAR,NOK,BYAGE].includes(r.c.til)&&!(r.id=='stu'&&A.off=='adm')?'Вашего уровня хватает':'–';
+const RW=[['Язык',r=>r.c.til],['Сколько учить язык?',r=>r.lang?rng(+A.de||0,r.lang,43)+' мес.**':okL(r)],['Что найти заранее?',r=>r.c.off],['Минимальная зарплата (в месяц, до налогов)',r=>r.c.min],['Нужны ли деньги на счёте?',r=>r.c.pul],['Диплом или другой документ',r=>r.c.dip],['На какой срок можно остаться?',r=>r.c.dur]];
+const SH=['Anerkennungs-partnerschaft','Şart-nomaga','şart-nomasi','обяза-телен','Предло-жение','доста-точная','предприя-тием','зачис-лении','Согла-шение','организа-цией','Англий-ский','англий-ский','Требо-вания','разре-шения','Универ-ситетский','organi-sation','Vo-cational','certif-icate','experi-ence','suffi-cient','recog-nition','Recog-nition','Admis-sion','admis-sion','Bache-lor','програм-мирование','recog-nised','Employ-ment','Restau-rant','поручи-тель','Подтвер-ждение','подгото-вительный','перево-дом','приглаше-ние','Пригла-шение','воло-нтёрство','Партнёр-ство','Partner-ship','partner-ship','доста-точно','кол-леджа','призна-ние','призна-ния','призна-нию','макси-мум','универ-ситета','свиде-тельство','зачис-ление','разре-шение','Подго-товка','подго-товки'].map(w=>[w.replace('-',''),w.replace('-','\u00AD')]);
+const shy=x=>SH.reduce((s,[a,b])=>s.replace(a,b),String(x));
+function compare(top){const s=el('section','card'),t=el('table','cmp'),h=el('thead'),b=el('tbody'),tr=el('tr');s.append(el('h3','ch3','Сравните пути'));
+ top.forEach((r,n)=>{const d=el('td','k'+(n+1));d.append(el('small',null,'Путь '+(n+1)),document.createTextNode(shy(r.n)));tr.append(d)});h.append(tr);
+ RW.forEach(([l,f])=>{const v=top.map(f);if(v.every(x=>x=='–'||x=='Вашего уровня хватает'))return;const a=el('tr'),th=el('th',null,l),c=el('tr');th.colSpan=top.length;a.append(th);v.forEach((x,n)=>c.append(el('td','c'+(n+1),shy(x))));b.append(a,c)});
+ t.append(h,b);s.append(t);
+ if(top.some(r=>r.c.til==STAR))s.append(el('p','note','* По закону не обязателен, но чтобы найти работу, на практике часто нужен B1.'));
+ if(top.some(r=>r.lang))s.append(el('p','note','** При 10 уроках в неделю (по 45 минут). Примерно, по расчёту Гёте-института.'));return s}
+const GL=[['Ausbildung','Обучение профессии на предприятии в Германии. Во время обучения платят зарплату.'],['Blue Card','Рабочая виза с высокой зарплатой для людей с высшим образованием.'],['Chancenkarte','Виза до 1 года, чтобы искать работу уже в Германии.'],['Anerkennungspartnerschaft (партнёрство по признанию)','Вы работаете в Германии и с помощью работодателя проходите признание диплома.'],['Au-pair','Жизнь в семье в Германии и уход за детьми. До 1 года.'],['FSJ, FÖJ, BFD','Программы волонтёрства в Германии.'],['Studienkolleg','Подготовительный курс на 1 год перед университетом.'],['uni-assist','Официальная служба, которая для многих университетов проверяет иностранные аттестаты и дипломы.'],['Anerkennung','Признание диплома в Германии.'],['anabin и ZAB','anabin – бесплатная база об иностранных дипломах. ZAB – немецкое ведомство, которое оценивает дипломы.'],['Специальный счёт (Sperrkonto)','Банковский счёт на ваше имя. Деньги остаются вашими, каждый месяц вы получаете часть.'],['Поручитель (Verpflichtungserklärung)','Человек, который живёт в Германии, подписывает в ведомстве обязательство оплачивать ваши расходы.'],['Квалифицированная работа','Работа, для которой нужна профессия или диплом. Подсобная работа сюда не относится.'],['Коллективный договор (Tarifvertrag)','Правила о зарплате, о которых договорились работодатели и профсоюз.'],['Ausländerbehörde','Ведомство по делам иностранцев в Германии. Выдаёт разрешения на проживание.'],['Визовый центр','Во многих странах заявления принимает официальный визовый центр посольства.'],['Брутто','Зарплата до налогов. На руки получают меньше.'],['A1, A2, B1, B2, C1','Уровни языка. A1 – простые фразы, A2 – простой разговор, B1 – бытовые темы, B2 – свободная речь, C1 – очень хорошо.'],['Знак §','Номер статьи в немецком законе.']];
+let sent=false;function used(){if(sent)return;sent=true;try{window.goatcounter.count({path:'yol-used',title:'Route finder used',event:true})}catch(e){}}
+function show(){used();T0=Date.now();const o=engine(A),R=$('res');home=false;head('quiz',false);$('home').hidden=$('quiz').hidden=true;$('sit').replaceChildren();R.hidden=false;R.replaceChildren();i=flow(A).length;save(true);
+ const h=headline(o),s=el('section','card sum');s.append(el('h2',null,shy(h[0])),el('p',null,h[1]));s.append(el('p','note',DISC));s.lastChild.style.marginTop='10px';s.firstChild.tabIndex=-1;const eb=el('button','link','Изменить мои ответы');eb.type='button';eb.style.paddingLeft='0';eb.onclick=()=>{if(Date.now()-T0<600)return;const e=$('edit');e.open=true;e.scrollIntoView({block:'start'})};s.append(eb);R.append(s);
+ const box=(c,t,...p)=>{const d=el('section','card '+c);if(t)d.append(el('h3',null,t));p.forEach((x,k)=>{const e=typeof x=='string'?el('p',null,x):x;if(!t&&k==0)e.style.margin='0';d.append(e)});R.append(d)};
+ if(o.ban)box('red','Сначала выясните, есть ли запрет на въезд','Если запрет на въезд действует, визу обычно не дают, даже когда выполнены все другие условия. Письменно спросите о сроке запрета ведомство той страны, которая его ввела.','Можно попросить сократить или отменить запрет, который ввела Германия. В сложном случае обратитесь к адвокату или в официальную консультацию.',lk({t:'Текст закона: § 11 (на немецком)',u:'https://www.gesetze-im-internet.de/aufenthg_2004/__11.html'}));
+ if(o.ref)box('red','Сначала прочитайте причину отказа','Новое заявление подать можно, но сначала нужно устранить причину из письма с отказом. Не скрывайте отказ: посольство видит старые заявления, а неверные сведения мешают и следующим визам.','В письме об отказе указан и срок для обращения в суд. Он может быть коротким, поэтому в сложной ситуации обратитесь к адвокату или в официальную консультационную службу.');
+ if(o.mid)box('red','Не платите посреднику заранее!','Для работы в Германии нужен письменный договор или официальное предложение. Без них нельзя подать заявление на рабочую визу. Посредник не может гарантировать визу.','Попросите у посредника название и адрес работодателя и письменный договор. Если он их не даёт, это может быть обман.');
+ if(o.lowpay)box('red','Для полного рабочего дня эта зарплата слишком низкая','В 2027 году минимальная зарплата в Германии составляет '+(14.6).toLocaleString(UZ?'de-DE':document.documentElement.lang=='en'?'en-US':'ru-RU',{minimumFractionDigits:2})+' € в час. При 40 часах в неделю это примерно '+eur(2530)+' (до налогов).','Проверьте, сколько часов в неделю указано в договоре. Меньшая зарплата за полный рабочий день незаконна, такое предложение может быть и обманом.');
+ if(o.farm){const j=A.off=='hlp';box('red',j?'Предложение простой работы: осторожно!':'О сезонной работе на ферме',(j?'Не платите заранее! Для такой подсобной работы Германия обычно не даёт визу. ':'')+'Сезонное разрешение для работы в поле сейчас есть только для граждан Грузии и Молдовы.','Редкое исключение: короткая работа до 8 месяцев. Число мест ограничено, и только на предприятиях с коллективным договором (Tarifvertrag). Сбор урожая сюда не входит.',...(j?[]:['Если за работу просят деньги заранее, не платите.']),lk({t:'Официальная информация (на немецком)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/kurzzeitige-kontingentierte-beschaeftigung'}),el('br'),lk({t:'О сезонной работе (на немецком)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/saisonarbeitskraefte-drittstaaten'}))}
+ if(o.off2)box('red','О вашем предложении',o.off2);
+ if(o.gm)box('tip',A.goal=='any'?'':'О вашей цели',o.gm);
+ if(o.hard)box('tip','',...o.hard);
+ if(o.par){const b=el('button','btn sec','Посмотреть путь для переезда к родителям');b.type='button';b.onclick=()=>{const g=A.age;A={goal:'fam',age:g,par:'yes'};N0=99;editing=false;const v=flow(A);i=v.findIndex(x=>A[x.k]===undefined);ask(true)};box('tip','Отец или мать в Германии','Вы можете переехать и к ним. Заявление нужно подать до 18 лет.',b)}
+ const many=o.top.length>1;
+ o.top.forEach((r,n)=>R.append(card(r,n,many,n==0?o.steps:null)));
+ if(many)R.append(compare(o.top));
+ const sb=el('section','card'),b=el('button','btn','Сохранить или отправить результат');b.type='button';b.id='shb';b.onclick=()=>share(o);sb.append(b);
+ if(o.solo){const z=el('button','btn sec','Хочу увидеть и другие пути: работа, учёба');z.type='button';z.onclick=()=>{const g=A.age;A={goal:'any'};if(g>=14)A.age=g;i=0;N0=99;const v=flow(A);i=v.findIndex(x=>A[x.k]===undefined);ask(true)};sb.append(z)}
+ R.append(sb);
+ if(o.kin.length){const d=el('details','card');d.append(el('summary',null,'Может ли семья поехать с вами?'));o.kin.forEach(k=>{const x=el('div','oth');x.append(el('b',null,shy(k.s).replace(/\u00AD/g,'')),el('span','note',k.t));d.append(x)});d.append(el('p','note','Дети до 18 лет тоже обычно переезжают как члены семьи. Если один из родителей остаётся на родине, нужно его письменное согласие. Для детей старше 16 лет могут быть требования к языку.'));R.append(d)}
+ if(o.stud)box('tip','Два коротких пути для студентов','Работа на каникулах: студенты зарубежных университетов до 35 лет могут работать до 90 дней, но только через Федеральное агентство занятости (Bundesagentur für Arbeit).','Практика по специальности: до 1 года, обычно после 4-го семестра и с согласия агентства. Сначала спросите в международном отделе своего университета.',lk({t:'Официальная информация (на немецком)',u:'https://www.arbeitsagentur.de/arbeiten-in-deutschland/praktika-und-ferienjobs-fuer-auslaendische-studierende'}));
+ if(o.rest.length){const d=el('details','card');d.append(el('summary',null,'Другие возможные пути ('+o.rest.length+')'));
+  o.rest.forEach(r=>{const x=el('div','oth');x.append(el('b',null,shy(r.t)),el('span',null,r.w),el('span','note','Нужно: '+(r.need.map(n=>n.s).join(', ')||'проверить условия')+'.'));x.children[1].style.display=x.children[2].style.display='block';x.append(how(r));if(r.go)x.append(lk(r.go));d.append(x)});R.append(d)}
+ if(o.no.length){const d=el('details','card');d.append(el('summary',null,'Пути, условия которых пока не подходят ('+o.no.length+')'));o.no.forEach(r=>{const x=el('div','oth'),y=el('p','ny');y.append(el('strong',null,'Почему сейчас не подходит: '),document.createTextNode(r.block));x.append(el('b',null,shy(r.t)),el('span','note',r.w),y);d.append(x)});R.append(d)}
+ R.append(sit());
+ const gl=el('details','card gl');gl.append(el('summary',null,'Что значат незнакомые слова'));GL.forEach(([a,b])=>{const x=el('div','oth');x.append(el('b',null,shy(a)),el('span','note',b));gl.append(x)});R.append(gl);
+ const n=el('section','card');n.append(el('h3','ch3','О заявлении на визу'),el('p',null,'Никто не может гарантировать визу. Не платите тем, кто говорит «даю гарантию».'));
+ const vd=el('details');vd.append(el('summary',null,'Куда подают заявление?'),el('p',null,'Где и как подать заявление, написано на сайте посольства Германии в вашей стране. Во многих странах заявления принимает официальный визовый центр, на некоторые визы заявление можно подать онлайн. Гражданам ЕС, ЕЭЗ и Швейцарии виза не нужна. Для граждан некоторых стран, например Западных Балкан, США, Канады, Великобритании или Японии, есть более простые правила (§ 26 BeschV).'),el('p',null,'Если вы легально живёте в другой стране, заявление обычно подают в посольство Германии в этой стране.'),lk({t:'Посольства по странам: auswaertiges-amt.de',u:'https://www.auswaertiges-amt.de/av-webseiten'}),el('br'),lk({t:'Онлайн-портал: digital.diplo.de',u:'https://digital.diplo.de/'}));n.append(vd);R.append(n);
+ const e=el('details','card');e.id='edit';e.append(el('summary',null,'Изменить мои ответы'));
+ flow(A).forEach((q,j)=>{const x=el('div','ans'),t=el('span'),ql=TX(q.q,A);t.append(el('small',null,ql),document.createTextNode(lab(q,A[q.k])));const c=el('button','link','Изменить');c.type='button';c.setAttribute('aria-label','Изменить: '+ql);c.onclick=()=>{editing=true;i=j;ask(true)};x.append(t,c);e.append(x)});R.append(e);
+ const end=el('section','card'),z=el('button','btn sec','Начать заново'),hm=el('button','btn sec','На главную');z.type=hm.type='button';z.style.marginTop='0';hm.onclick=()=>start(true);
+ z.onclick=()=>{const p=el('p',null,'Ваши ответы удалятся. Начать заново?'),y=el('button','btn','Да, начать'),k=el('button','btn sec','Нет, остаться в результате');p.style.marginTop='0';y.type=k.type='button';y.onclick=fresh;k.onclick=()=>end.replaceChildren(z,hm);end.replaceChildren(p,y,k)};
+ end.append(z,hm);R.append(end);
+ window.scrollTo({top:R.offsetTop-12});s.firstChild.focus({preventScroll:true});
+}
+function toast(t){const x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(x.t);x.t=setTimeout(()=>x.hidden=true,5000)}
+async function share(o){const t='Какой путь в Германию мне подходит? Мой результат:\n'+o.top.map((r,n)=>(n+1)+') '+r.t+'. '+(r.need.length?'Нужно: '+r.need.map(x=>x.s).join(', '):'Основные условия, похоже, выполнены')).join('\n')+'\n\nС чего начинают:\n'+o.steps.map((x,n)=>(n+1)+') '+x.t+(x.l?' '+x.l.u:'')).join('\n')+'\n\nПроверьте и вы, бесплатно: '+HUB+'ru/';
+ try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(t);toast('Результат скопирован. Теперь его можно отправить в любом приложении: WhatsApp, Telegram, Instagram и других.')}catch(e){let b=$('cp');if(!b){b=el('textarea');b.id='cp';b.readOnly=true;b.rows=8;b.setAttribute('aria-label','Текст результата');$('shb').after(el('p','note','Скопируйте текст и отправьте его в любом приложении:'),b)}b.value=t;b.focus();b.select()}}
+
+document.querySelectorAll('.langs a').forEach(a=>a.addEventListener('click',()=>{const m=MEM.get();if(m&&!home)MEM.set({...m,go:1})}));
+{const m=MEM.get();let rl=false;try{rl=performance.getEntriesByType('navigation')[0].type!='navigate'}catch(e){}if(m&&(m.go||rl&&!m.h&&!window.PREVIEW)){MEM.set({...m,go:0});resume()}else start(false)}
+</script>
+<script data-goatcounter="https://klargermaniya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

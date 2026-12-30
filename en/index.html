@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your way to Germany | Klar! Germany</title>
+<meta name="description" content="Which legal route to Germany is closest to you? Answer simple questions. Free calculators for the Chancenkarte, the Blue Card, studying and salary.">
+<link rel="canonical" href="https://klargermaniya.github.io/en/">
+<link rel="alternate" hreflang="uz" href="https://klargermaniya.github.io/">
+<link rel="alternate" hreflang="ru" href="https://klargermaniya.github.io/ru/">
+<link rel="alternate" hreflang="en" href="https://klargermaniya.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://klargermaniya.github.io/">
+<style>
+:root{color-scheme:dark;--bg:#0b1033;--band:#121a4d;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.16);--ink:#f4f6ff;--soft:#b9c1e6;--acc:#5aa2ff;--ok:#3ddc84;--mid:#ffd60a;--warn:#ff6b5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(160deg,#1b2a7a,#0b1033 75%);padding:18px 0 22px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:18px}.brand b{color:var(--acc)}
+.pill{background:rgba(90,162,255,.16);color:#cfe2ff;border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+h1{font-size:clamp(28px,8vw,42px);line-height:1.1;margin:18px 0 8px;font-weight:800;text-wrap:balance}
+.lead{color:var(--soft);margin:0}
+main{padding:22px 0 36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:var(--soft);font-size:15px;font-weight:600}
+.prog .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .3s}
+.qh{font-size:23px;line-height:1.25;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.qh:focus{outline:none}
+.qn{color:var(--soft);font-size:15px;margin:0 0 6px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.opt small{display:block;font-weight:400;color:var(--soft);font-size:14.5px;margin-top:2px}
+.opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:rgba(90,162,255,.18)}
+.opt[aria-pressed=true]::before{border:6px solid var(--acc)}
+@media(hover:hover){.opt:hover{border-color:var(--acc)}}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.link{background:none;border:0;color:var(--acc);font:600 16px system-ui,sans-serif;padding:12px 4px;min-height:44px;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;border:0;background:var(--acc);color:#06102f;font:800 18px system-ui,sans-serif;cursor:pointer;text-decoration:none;padding:10px 16px;text-align:center}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:700;margin-top:10px}
+.sum h2{font-size:24px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.sum p{margin:0;color:var(--soft)}
+.r{border-width:2px}
+.r.ok{border-color:var(--ok)}.r.near{border-color:var(--mid)}.r.far{border-color:var(--line)}
+.r h3{font-size:21px;line-height:1.25;margin:10px 0 4px}
+.r .de{color:var(--soft);font-size:15px;margin:0 0 8px}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:20px;padding:5px 13px 5px 6px;font-weight:700;font-size:15px}
+.tag::before{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--bg)}
+.ok .tag{background:rgba(61,220,132,.2);color:#b9f7d3}.ok .tag::before{content:"✓";background:var(--ok)}
+.near .tag{background:rgba(255,214,10,.18);color:#ffe88f}.near .tag::before{content:"!";background:var(--mid)}
+.far .tag{background:rgba(255,255,255,.1);color:var(--ink)}.far .tag::before{content:"…";background:var(--soft)}
+.r p{margin:6px 0}
+.h4{font-size:16px;font-weight:800;margin:16px 0 2px}
+.li{list-style:none;margin:0;padding:0}
+.li li{position:relative;padding:7px 0 7px 32px}
+.li li::before{position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--bg)}
+.li.have li::before{content:"✓";background:var(--ok)}
+.li.need li::before{content:attr(data-n);background:var(--mid)}
+.li.chk li::before{content:"?";background:var(--acc)}
+.li a{font-weight:700;display:inline-block;padding:4px 0}
+.note{color:var(--soft);font-size:15px}
+.r .btn{margin-top:14px}
+.tip{border:1px solid rgba(90,162,255,.5);background:rgba(90,162,255,.14)}
+.red{border:1px solid rgba(255,107,94,.6);background:rgba(255,107,94,.14)}
+.tip h3,.red h3{margin:0 0 6px;font-size:19px;line-height:1.3}.tip p,.red p{margin:6px 0 0}
+details.r>summary{list-style:none;display:block;padding:0;font-size:inherit;font-weight:400}details.r>summary::-webkit-details-marker{display:none}.more{color:var(--acc);font-weight:700;display:inline-block;padding:6px 0}
+details:not(.r)>summary{cursor:pointer;font-size:18px;font-weight:700;padding:8px 0;min-height:44px}
+.oth{border-top:1px solid var(--line);padding:12px 0}.oth b{display:block}.oth:last-child{padding-bottom:0}
+.ans{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding:4px 0}
+.ans span{flex:1;font-size:15px}.ans small{display:block;color:var(--soft)}
+footer{background:var(--band);border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:14.5px}
+footer ul{padding-left:18px;margin:0}footer li{margin:4px 0}footer li a{display:inline-block;padding:6px 0}
+.ch a{display:inline-block;margin:0 14px 0 0;font-weight:600;padding:10px 0}
+textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:#141c52;color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:12px;margin-top:8px}
+.card>a:not(.btn),.oth a{display:inline-block;padding:10px 0;font-weight:600}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;border-radius:14px;padding:12px 18px;max-width:90vw}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.row{display:grid;grid-template-columns:1fr 44px;gap:6px;align-items:center}
+.row.one{grid-template-columns:1fr}
+.inf{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--acc);font:italic 800 19px Georgia,"Times New Roman",serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.inf[aria-expanded=true]{background:var(--acc);color:#06102f;border-color:var(--acc)}
+.itx{grid-column:1/-1;margin:0 0 4px;padding:10px 14px;border-left:3px solid var(--acc);background:rgba(90,162,255,.1);border-radius:0 12px 12px 0;font-size:15.5px;color:#dbe6ff}
+.why{margin:0 0 4px}.why .link{padding:8px 0;font-size:15px}
+.num{display:flex;align-items:center;gap:12px;margin-top:14px}
+.num input{flex:1;height:60px;border-radius:16px;border:1.5px solid var(--line);background:#141c52;color:var(--ink);font:700 24px system-ui,sans-serif;padding:0 18px;width:100%}
+.num input:focus{outline:3px solid var(--acc);outline-offset:1px}
+.num span{color:var(--soft);font-size:18px;font-weight:600}
+.err{color:#ffb4ac;font-weight:600;margin:10px 0 0}
+#quiz .btn{margin-top:14px}
+.chips{display:grid;gap:6px;list-style:none;margin:4px 0 0;padding:0}
+.chips li{position:relative;padding:3px 0 3px 30px;font-weight:600}
+.chips li::before{position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--bg)}
+.chips.n li::before{content:"";background:transparent;border:2.5px solid var(--mid)}
+.chips.h li{color:var(--soft);font-weight:500}.chips.h li::before{content:"✓";background:var(--ok)}
+.r h3{font-size:22px}.r .w{font-size:17.5px;margin:4px 0 10px}
+.r details{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}.r details>summary{color:var(--acc);font-size:16.5px!important}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
+.cmp thead td{font-weight:800;vertical-align:top;padding:4px 6px 10px 0;hyphens:auto}
+.cmp th{text-align:left;color:var(--soft);font-weight:600;font-size:14px;padding:9px 0 0;border-top:1px solid var(--line)}
+.cmp tbody td{vertical-align:top;padding:2px 6px 9px 0;font-weight:600;overflow-wrap:break-word}
+.brand{white-space:nowrap}
+.chips.q li{font-weight:500}.chips.q li::before{content:"?";background:var(--acc)}
+.door{display:block;width:100%;text-align:left;border-radius:22px;border:2px solid var(--acc);background:rgba(90,162,255,.12);color:var(--ink);padding:18px 20px;margin-bottom:14px;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.door strong{display:block;font-size:23px;line-height:1.25;margin-bottom:6px;text-wrap:balance}.door span{display:block;color:var(--soft)}.door em{display:inline-block;margin-top:14px;font-style:normal;font-weight:800;color:#06102f;background:var(--acc);border-radius:12px;padding:10px 16px}
+.door{text-decoration:none}.door.c{border-color:var(--mid);background:rgba(255,214,10,.08)}.door.c em{background:var(--mid)}
+.door.b{border-color:var(--ok);background:rgba(61,220,132,.1)}.door.b em{background:var(--ok)}
+#calc{display:grid;gap:10px;margin:-4px 0 18px}.go{text-decoration:none}.go::before{content:"→";border:0!important;color:var(--acc);font-weight:800;font-size:20px;display:grid;place-items:center}
+h1:focus{outline:none}
+.gl b{color:var(--ink)}
+.opt span,.li li{overflow-wrap:anywhere}
+.langs{display:flex;gap:6px}.langs a{display:grid;place-items:center;min-height:40px;min-width:44px;padding:0 10px;border-radius:20px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.langs a[aria-current]{background:var(--ink);color:var(--bg)}
+#resume{margin-bottom:16px;text-align:center}#sit .card{margin-top:0}
+.rt{padding:0 0 18px;overflow:hidden;border:2px solid var(--rc);margin-bottom:30px}.rt>*{margin-left:20px;margin-right:20px}
+.r1{--rc:#6db1ff}.r2{--rc:#c9a2ff}.r3{--rc:#ff9fcf}
+.rb{margin:0!important;padding:14px 20px 16px;background:var(--rc);color:#06102f}.rb span{display:block;font-weight:900;letter-spacing:.07em;text-transform:uppercase;font-size:15px}.rb h3{font-size:25px;line-height:1.2;margin:2px 0 0;text-wrap:balance}
+.rt .tag{margin-top:14px;font-size:14px;padding:3px 11px 3px 4px}.rt .tag::before{width:21px;height:21px;font-size:12px}
+.rt .w{font-size:17.5px;margin-top:10px;margin-bottom:10px}.rt p{margin-top:6px;margin-bottom:6px}.rt .h4{margin-top:16px;margin-bottom:2px}.rt .big{font-weight:600}
+.rt details{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}.rt details>summary{color:var(--rc);font-size:16.5px!important}.rt .btn{margin-top:14px}
+.li.step li::before{content:attr(data-n);background:var(--rc,var(--acc))}
+.ch3{margin:0 0 10px;font-size:20px;line-height:1.3}
+.cmp{border-collapse:separate;border-spacing:4px 0}.cmp thead td{padding:8px 8px 10px;color:#06102f;border-radius:12px 12px 0 0;font-size:15px;line-height:1.25}.cmp thead small{display:block;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px;margin-bottom:2px}
+.k1{background:#6db1ff}.k2{background:#c9a2ff}.k3{background:#ff9fcf}
+.cmp tbody th{background:#070b26;color:#dbe6ff;border:0;border-radius:8px;padding:7px 10px;font-weight:700}
+.cmp td{-webkit-hyphens:auto;hyphens:auto}.cmp tbody td{padding:9px 8px 12px}.c1{background:rgba(109,177,255,.14)}.c2{background:rgba(201,162,255,.14)}.c3{background:rgba(255,159,207,.14)}
+.oth .ny{margin:6px 0 0;font-size:15.5px}.oth .h4{margin-top:12px}.oth .li li{font-size:15.5px}
+button.opt.go::before{display:none}
+@media(max-width:359px){.cmp{font-size:13.5px}.cmp thead td{font-size:13.5px;padding-left:6px;padding-right:4px}.cmp tbody td{padding-left:6px;padding-right:4px}}
+.legal a{display:inline-block;padding:10px 0;font-weight:700}
+@media(max-width:359px){.langs a{padding:0 7px;min-width:40px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a class="brand" href="https://klargermaniya.github.io/en/" data-home style="color:inherit;text-decoration:none">Klar! <b>Germany</b></a><nav class="langs" aria-label="Language"><a href="https://klargermaniya.github.io/" data-lang="uz" lang="uz" aria-label="Özbekça">UZ</a><a href="https://klargermaniya.github.io/ru/" data-lang="ru" lang="ru" aria-label="Русский">RU</a><a href="https://klargermaniya.github.io/en/" data-lang="en" lang="en" aria-label="English" aria-current="page">EN</a></nav></div>
+  <h1 id="h1" tabindex="-1">Find your way to Germany</h1>
+  <p class="lead" id="lead">Which visa fits you: work, study or family? Answer a few questions and find out. Everything is free, no sign-up.</p>
+</div></header>
+
+<main><div class="wrap">
+  <section id="home">
+    <button class="btn" id="resume" type="button" hidden></button>
+    <button class="door b" id="d2" type="button" data-goatcounter-click="hub-yol"><strong>I want to know which route fits me</strong><span>You answer simple questions. At the end you see the routes closest to your situation and what you still need.</span><em>Start →</em></button>
+    <button class="door" id="d1" type="button" aria-expanded="false" aria-controls="calc"><strong>I know my route and want to check it</strong><span>Studying at a university, the Blue Card or the job-search visa (Chancenkarte).</span><em>Choose a calculator ↓</em></button>
+    <div id="calc" hidden>
+      <a class="opt go" href="https://klargermaniya.github.io/student/en/" data-goatcounter-click="hub-student"><span>Studying at a university<small>Where can you apply with your certificate, and how much money does the visa need?</small></span></a>
+      <a class="opt go" href="https://klargermaniya.github.io/chancenkarte/en/" data-goatcounter-click="hub-chancenkarte"><span>Job-search visa (Chancenkarte)<small>Do you have enough points, and how much money do you need?</small></span></a>
+      <a class="opt go" href="https://klargermaniya.github.io/bluecard/en/" data-goatcounter-click="hub-bluecard"><span>Blue Card<small>Do your degree and salary meet the conditions?</small></span></a>
+      <button class="opt go" id="d4" type="button"><span>My route is not here<small>For example nurse, driver, Ausbildung, family. Answer the questions.</small></span></button>
+    </div>
+    <a class="door c" id="d3" href="https://klargermaniya.github.io/netto/en/" data-goatcounter-click="hub-netto"><strong>Salary calculator</strong><span>How much money do you take home in Germany after tax and insurance?</span><em>Calculate →</em></a>
+  </section>
+  <section id="quiz" class="card" hidden>
+    <div class="prog"><span id="pn"></span><span class="bar" aria-hidden="true"><i id="pb"></i></span></div>
+    <h2 class="qh" id="qh" tabindex="-1"></h2>
+    <p class="qn" id="qn"></p>
+    <div class="why" id="why"></div>
+    <div class="opts" id="opts" role="group" aria-labelledby="qh"></div>
+    <button class="link" id="back" type="button">← Back</button>
+  </section>
+  <div id="sit"></div>
+  <section id="res" hidden></section>
+</div></main>
+
+<footer><div class="wrap">
+  <details><summary>Rules and sources</summary><ul>
+    <li>Residence Act (Aufenthaltsgesetz): <a href="https://www.gesetze-im-internet.de/aufenthg_2004/" target="_blank" rel="noopener">§ 11, 16a, 16b, 16d, 16f, 17, 18, 18a, 18b, 18d, 18g, 19c, 20, 20a, 20b, 21, 28–30, 32, 36, 66–68, 81a</a></li>
+    <li>Employment Regulation (Beschäftigungsverordnung): <a href="https://www.gesetze-im-internet.de/beschv_2013/" target="_blank" rel="noopener">§ 1, 6, 11, 12, 14, 15, 15a, 15d, 22a, 24a, 26</a></li>
+    <li>Official portal about visas: <a href="https://www.make-it-in-germany.com/en/visa-recognition/visa-types" target="_blank" rel="noopener">make-it-in-germany.com</a></li>
+    <li>Visa applications, Federal Foreign Office: <a href="https://digital.diplo.de" target="_blank" rel="noopener">digital.diplo.de</a></li>
+    <li>Seasonal and short-term work, Federal Employment Agency: <a href="https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/saisonarbeitskraefte-drittstaaten" target="_blank" rel="noopener">arbeitsagentur.de</a></li>
+    <li>Database for checking certificates and degrees: <a href="https://anabin.kmk.org/" target="_blank" rel="noopener">anabin.kmk.org</a></li>
+  </ul></details>
+  <p>General information, not legal advice. The result is a rough estimate and no guarantee of a visa: the embassy or the foreigners' authority in Germany (Ausländerbehörde) decides. Everything is calculated on your phone or computer: your answers are not sent anywhere. They stay only in this browser window and are deleted when you close it. No cookies; only general statistics are collected (GoatCounter). Checked: 30 December 2026.</p>
+  <p class="ch"><a href="https://www.youtube.com/@klar.germaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-youtube">YouTube</a><a href="https://t.me/klargermaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-telegram">Telegram</a><a href="https://www.instagram.com/klargermaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-instagram">Instagram</a><a href="https://www.tiktok.com/@klargermaniya" target="_blank" rel="noopener" data-goatcounter-click="hub-tiktok">TikTok</a></p>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+/*ENGINE*/
+const HUB='https://klargermaniya.github.io/';
+
+const solo=a=>a.goal=='visit'||a.goal=='fam'&&(['sp','ch','fi'].includes(a.rel)||a.age<18&&a.par=='yes'||a.age<14);
+
+const FULL=a=>a.dde=='de'||a.rec=='ful';
+const TEMP=['job','aus','adm','fsj','aup'];
+const D=a=>{const deg=a.unif=='bak'||a.unif=='mag',voc=a.coly=='y2'||a.unic=='yes';return{deg,voc,dip:deg||voc,uni:a.edu=='uni'&&!deg,att:a.edu=='s11'||a.edu=='uni'||a.coly=='y2'||a.att=='yes',young:a.age<18}};
+const PERM=[
+  ['skl','Skilled-worker permit or Blue Card','','Works in their profession or with their degree. The card says § 18a, § 18b, § 18g, § 19c Abs. 2 or “Blaue Karte EU”. For a driver\'s or cook\'s permit, choose “I don\'t know or other”.'],
+  ['nie','Permanent residence permit','','The card says “Niederlassungserlaubnis” or “Daueraufenthalt-EU”.'],
+  ['neg','German citizen','','Has a German passport.'],
+  ['eu','Citizen of another EU country','','For example, a Polish or Italian passport.'],
+  ['std','Visa for studying, Ausbildung or job search','','A student, someone doing an Ausbildung or someone with a Chancenkarte.'],
+  ['unk','I don\'t know or other','','Ask them what is written on the card.']];
+const KPER=[
+  ['new','Skilled-worker permit or Blue Card','First issued on or after 1 March 2024','Your son or daughter is over 18 and works in their profession. The card says § 18a, § 18b, § 18g, § 19c Abs. 2 or “Blaue Karte EU”.'],
+  ['kid','Under 18 and a German citizen','','For example, a child with one German parent.'],
+  ['oth','Another document or an older permit','','For example a study visa, Ausbildung, a permanent permit or a German passport.'],
+  ['unk','I don\'t know','','Ask them what is written on the card.']];
+const YN=(y,n)=>[['yes',y||'Yes'],['no',n||'No']];
+
+const Q=[
+ {k:'goal',q:'What do you mainly want to do in Germany?',y:'The direction you choose will always appear in your result.',o:[
+  ['work','Work','','You want to work in your profession or in another job and earn a salary.'],
+  ['voc','Learn a profession and earn money','','In Germany this is called “Ausbildung”. For 2–3.5 years you learn a profession in a company and are paid every month. Examples: nurse, electrician, cook.'],
+  ['study','Study at a university','','A bachelor\'s or master\'s degree. Public universities usually charge no tuition fees, but you pay your living costs yourself.'],
+  ['year','I want to go for a year and learn the language','','For example, looking after children in a family (au pair), a volunteering year or a language course.'],
+  ['fam','I want to join my family','','If your husband, wife, son or daughter lives in Germany. Under 18: if your mother or father lives there.'],
+  ['visit','I want to visit, travel or get medical treatment','','For a stay of up to 90 days. You may not work.'],
+  ['any','I don\'t know yet','','No problem. Based on your answers, we will show the routes whose conditions are closest to your situation.']]},
+ {k:'age',num:1,min:a=>a.goal=='fam'?0:14,max:99,unit:'years',q:'How old are you?',n:'If you are filling this in for your child, enter the child\'s age.',if:a=>a.goal!='visit',ph:'For example: 23',y:'Some routes have age limits. For example, au pair (living with a family and looking after children) is only for ages 18–26.',err:a=>a.goal=='fam'?'Enter your age in numbers, for example 23.':'Enter your age in numbers, for example 23. The questions are for people aged 14 and over.'},
+ {k:'par',q:'Does your father or mother live in Germany?',n:'If they will move there soon, also choose “Yes”.',y:'If your mother or father lives in Germany, you may be able to join them.',if:a=>a.age<18,o:YN()},
+ {k:'perm',q:'What document does your mother or father have in Germany?',y:'From age 16 the language requirement depends on this.',if:a=>a.goal=='fam'&&a.par=='yes'&&a.age>=16&&a.age<18,o:PERM},
+ {k:'rel',q:'Who in your family lives in Germany?',n:'If the person will move there soon, that also counts.',y:'By law, the family route is open only to the closest relatives.',if:a=>a.goal=='fam'&&a.age>=18,o:[
+  ['sp','My husband or wife','','Your marriage is officially registered.'],
+  ['ch','My child','','Your son or daughter.'],
+  ['pa','My parents','','Your father or mother.'],
+  ['si','My brother, sister or other relatives','','Grandchildren, uncles and aunts belong here too.'],
+  ['fi','My fiancé(e): we want to marry in Germany','','If you are not married yet.'],
+  ['nb','Nobody','','If the family route is not open, we show other routes.']]},
+ {k:'kper',q:'What document does your son or daughter have in Germany?',y:'For parents the route depends on their child\'s permit.',if:a=>a.goal=='fam'&&a.rel=='ch',o:KPER},
+ {k:'perm',q:'What document does your husband or wife have in Germany?',y:'This decides whether you need German.',if:a=>a.rel=='sp',o:PERM},
+ {k:'edu',q:'Where did you last study?',n:'If you are still studying, choose that place.',y:'Many visas depend on your education. This is one of the most important questions.',o:[
+  ['now','I am still at school','','If you haven\'t finished school yet.',a=>a.age<=19],
+  ['g9','Lower secondary school only (about 9–10 years)','','For example: class 9 or 10, or O levels. Also choose this if you left school later without the final certificate.',a=>a.age>=15],
+  ['s11','Full secondary school (about 11–13 years)','','If you did not go to college or university afterwards. Language courses and driving school do not count. If full secondary school took only 10 years in your country at that time (for example in the Soviet Union), it also counts. Class 10 in India or O levels do not.',a=>a.age>=16],
+  ['col','Vocational college or trade school','A school that teaches one profession','For example: a technical, nursing, building or teacher training college, or a polytechnic. At the end you get a vocational diploma. Courses of a few months don\'t count.',a=>a.age>=15],
+  ['uni','University','','Choose this for any bachelor\'s or master\'s course, even if your institution is called a “college”. Also choose it if you are still studying or dropped out.',a=>a.age>=17]]},
+ {k:'colf',q:'Did you finish the college or trade school?',if:a=>a.edu=='col',o:[
+  ['fin','Yes, I have a diploma','','You have a state-recognised diploma. If you lost it, still choose this: you can usually get a copy from the college or an archive.',a=>a.age>=17],
+  ['cnow','I am still studying','','If you don\'t have the diploma yet.'],
+  ['left','No, I left without finishing','','If you have no diploma.']]},
+ {k:'coly',q:'How many years did you study there in total?',n:'Count full years: 1 year and 8 months = 1 year. The length is usually stated in the documents that came with your diploma.',y:'Germany usually counts a vocational diploma only if the training took at least 2 years.',if:a=>a.colf=='fin',o:[
+  ['y1','0–1 year','','For example: 10 months or 1 year.'],['y2','2 years or more','','For example: a 3-year vocational course.']]},
+ {k:'att',q:'Do you also have a full secondary school certificate (about 11–13 years of school)?',n:'If you went to a vocational college early and never got a separate school certificate, choose “No”.',y:'Universities and some professions require a full secondary education.',if:a=>a.edu=='col'&&(a.colf&&a.colf!='fin'||a.coly),o:YN()},
+ {k:'unif',q:'Did you graduate from university?',if:a=>a.edu=='uni',o:[
+  ['bak','Yes, I have a bachelor\'s or similar degree','','A bachelor\'s degree (3–5 years), a similar first degree or a medical degree (5–7 years).',a=>a.age>=20],
+  ['mag','Yes, I also have a master\'s degree','','If you finished a master\'s after your bachelor\'s.',a=>a.age>=22],
+  ['unow','I am still studying','','If you are a student now.'],
+  ['left','No, I left without finishing','','You studied at a university but didn\'t get a degree.']]},
+ {k:'uniy',q:'How many years of university have you completed?',n:'Count only years in which you passed all exams.',y:'After successful university years you can sometimes apply for a related subject without a preparatory course.',if:a=>a.unif=='unow'||a.unif=='left',o:[
+  ['u0','0 years','','If you are in your first year.'],['u1','1 year','','You passed the first-year exams.',a=>a.age>=18],['u2','2 years or more','','You completed at least two years.',a=>a.age>=19]]},
+ {k:'unic',q:'Did you also finish a vocational college before that?',n:'Choose “Yes” if you studied for at least 2 years and got a diploma.',y:'With a vocational diploma, some work visas may be possible too.',if:a=>(a.unif=='unow'||a.unif=='left')&&a.age>=18,o:YN()},
+ {k:'dfld',q:a=>a.unic=='yes'&&!D(a).deg?'What field is your vocational diploma in?':'What field is your diploma or degree in?',n:'If there is no exact match, choose the closest one.',y:'Some professions need a special licence. In others Germany lacks workers, and the conditions are easier.',if:a=>D(a).dip,o:a=>D(a).deg?[
+   ['med','Medicine: doctor, dentist, pharmacist','','Veterinary medicine belongs here too.',a=>a.age>=(a.unif=='mag'?24:22)],
+   ['nur','Nursing (university degree)','','A university nursing programme.'],
+   ['tea','Education: teacher, kindergarten teacher','','School, kindergarten or language teaching.'],
+   ['it','IT and programming','','Developer, networks, computer engineering, data analysis.'],
+   ['eng','Engineering, construction, architecture','','Technology, energy, transport, oil and gas, roads and similar.'],
+   ['sci','Maths, physics, chemistry, biology','','Natural and exact sciences.'],
+   ['eco','Economics, finance, accounting, management','','Banking, tax and marketing belong here too.'],
+   ['hum','Law, languages, history, journalism','','Also translation, arts and psychology.'],
+   ['agr','Agriculture','','Agronomy, animal science, irrigation.'],
+   ['oth','Another field','','If your field is not on the list.']]:[
+   ['nur','Nurse, midwife, medical assistant','','A nursing or medical college.'],
+   ['pha','Pharmacy, laboratory','','Pharmacy assistant, lab technician.'],
+   ['tea','Kindergarten teacher, education','','A teaching college.'],
+   ['cra','Construction, electrical work, welding, plumbing, car repair','','Technical trades, also mechanic or machine operator.'],
+   ['drv','Driving, transport','','Truck or bus driver, tractor driver.'],
+   ['gas','Cook, baker, hotel','','Service professions.'],
+   ['it','IT, computers','','Computer and network specialist.'],
+   ['eco','Accounting, sales, banking','','Office professions.'],
+   ['agr','Agriculture, livestock','','Farmer, livestock keeper, gardener.'],
+   ['oth','Another field','For example: sewing, hairdressing, beauty salon','If your field is not on the list.']]},
+ {k:'when',q:'When did you get your university degree?',y:'Recent graduates need a lower salary for the Blue Card.',if:a=>D(a).deg&&a.dfld&&!['med','nur','tea','it','eng','sci','agr'].includes(a.dfld),o:[
+  ['new','0–3 years ago','','Check the date on your degree.'],['old','More than 3 years ago','','Check the date on your degree.',a=>a.age>=(a.unif=='mag'?25:24)]]},
+ {k:'dde',q:'Where did you get your diploma or degree?',y:'A diploma from Germany does not need recognition.',if:a=>D(a).dip,o:[
+  ['no','Outside Germany','','If you studied outside Germany.'],
+  ['de','In Germany','','From a German university or after an Ausbildung.']]},
+ {k:'rec',q:'Has a German authority already checked your diploma or degree and sent you an official answer?',n:'Most people don\'t have this answer yet. That is quite usual.',y:'With such an answer, some visas are easier to get.',if:a=>D(a).dip&&a.dde=='no',o:[
+  ['unk','No, or I don\'t know','','If you haven\'t applied yet or are waiting for the answer.'],
+  ['par','Yes, partly recognised','','The letter says “teilweise Gleichwertigkeit”: a part is missing.'],
+  ['ful','Yes, fully recognised','','The letter says “volle Gleichwertigkeit”, or your degree was rated as equal to a German one.']]},
+ {k:'job',q:'Have you worked in the field of this diploma or degree?',y:'Experience in your profession gives you more options.',if:a=>D(a).dip&&a.age>=18,o:[
+  ['same','Yes, in my profession','','For example: you worked in a hospital with a nursing diploma.'],
+  ['joth','I worked, but in another field','','For example: you have a teaching degree but worked as a driver.'],
+  ['jnon','I haven\'t worked yet','','If you have no official work experience.']]},
+ {k:'wrk',q:'What job have you done the longest?',y:'There are separate routes for IT, drivers and cooks.',if:a=>a.job=='joth'||!D(a).dip&&a.age>=17&&a.edu!='now'&&a.edu&&!['study','year'].includes(a.goal),o:a=>[
+  ['wnon','I haven\'t worked yet','','',a=>!D(a).dip],
+  ['cra','Construction, repairs, electrical work, welding, car repair','','Tradesperson, mechanic, plumber, welder.'],
+  ['drv','Truck or bus driver','','Taxi drivers don\'t belong here: choose “Another job”.',a=>a.age>=18],
+  ['gas','Cook, baker, waiter','','Café, restaurant, hotel.'],
+  ['it','IT, programming','','Developer or network specialist. Designers should choose “Another job”.'],
+  ['agr','Farming, livestock','','Work in the fields, in a greenhouse or with animals.'],
+  ['car','Caring for sick people, the elderly or children','','Care assistant, nanny, kindergarten assistant.'],
+  ['tex','Factory, workshop, sewing','','Work in production.'],
+  ['sel','Sales, office, bank','','Shop assistant, cashier, accountant, administrator.'],
+  ['oth','Another job','For example: taxi, hairdressing, security, cleaning','If your field is not on the list.']].filter(o=>o[0]!=a.dfld||a.dfld=='oth')},
+ {k:'lic',q:'Do you have a truck or bus licence?',n:'Category C, CE or D. It is on the back of the licence.',y:'Germany has a separate route for drivers; no diploma is needed.',if:a=>a.age>=18&&(a.wrk=='drv'||a.dfld=='drv'||!D(a).deg&&!['nur','pha','tea','it','eco'].includes(a.dfld)&&['work','any'].includes(a.goal)&&(a.wrk||a.job)),o:[
+  ['c','Yes: C, CE or D','','C and CE: truck, D: bus. Your country may use other letters. What counts is the type of vehicle.'],['b','No, or only B','','B: car.']]},
+ {k:'yrs',q:'How many of the last 7 years did you do this job?',n:a=>'Count full years: 2 years and 8 months = 2 years. '+(a.job=='same'?'Count the work after you got your diploma. ':'')+'Later you must prove it with employment records or contracts. Official work in another country also counts.',y:'Some visas require at least 2 years of experience.',if:a=>a.job=='same'||a.wrk&&a.wrk!='wnon'&&(D(a).dip||a.wrk=='it'),o:a=>{const b=a.job=='same'?(a.dfld=='med'?22:D(a).deg?20:17):a.wrk=='drv'?18:16,nb=a.job=='same'&&a.unif=='bak'&&a.when=='new';return[
+  ['y0','0–1 year'],['yn','I worked, but have no documents','','If you have no employment record, contract or letter from the employer.'],['y2','2 years','','',a=>a.age>=b+2],['y3','3–4 years','','',a=>a.age>=b+3&&!nb],['y5','5 years or more','','',a=>a.age>=b+5&&!nb]]}},
+ {k:'de',q:'How good is your German?',n:'If you aren\'t sure, choose roughly.',y:'For many routes, German is the most important condition.',o:[
+  ['0','No German yet','','If you haven\'t started learning yet.'],['1','A1: very simple phrases','','I can greet people and introduce myself. The level after a 2–4 month course.'],['2','A2: simple conversations','','I can talk briefly in a shop, on the street or about my family.'],['3','B1: everyday topics','','I can talk about work, studies and travel. Ausbildung usually requires this level.'],['4','B2: fluent','','I speak easily at work and on the phone and understand articles.'],['5','C1 or higher','','I can study at a university in German.']]},
+ {k:'cert',q:'Do you have an official German certificate?',n:'For example: Goethe, ÖSD, telc or TestDaF. A certificate from a language course doesn\'t count.',y:'Knowing the language is not enough for a visa; you usually need a certificate.',if:a=>+a.de>0,o:YN('Yes, for this level')},
+ {k:'en',q:'And your English?',y:'In IT and at some universities, English may be enough.',if:a=>D(a).dip||a.edu=='uni'||a.wrk=='it'||(a.edu=='s11'||a.edu=='now')&&(a.goal=='study'||a.goal=='any'),o:[
+  ['0','None or basic','','Also if your IELTS is below 5.5.'],['1','B2: good','About IELTS 5.5–6.5','I speak and read comfortably.'],['2','C1 or higher: very good','About IELTS 7 and above','I can study at a university in English.']]},
+ {k:'off',q:'Do you already have a written offer from Germany?',n:'Spoken promises and an agent\'s words don\'t count.',y:'For many routes a written offer is the main condition. An offer for unskilled work usually doesn\'t help.',o:[
+  ['no','No','','Most people choose this. No problem.'],
+  ['mid','An agent promises me a job, but there is no contract','','Someone you know, an agency or someone online says they will find you a job.',a=>a.age>=17],
+  ['job','Yes, a skilled job','','A contract or official letter. The job needs a trade or degree: nurse, engineer, skilled worker, programmer. Professional athletes, artists and religious workers choose this too.',a=>a.age>=18],
+  ['hlp','Yes, an unskilled job','','Work that needs no training: warehouse, cleaning, farm work, factory helper.',a=>a.age>=18],
+  ['aus','Yes, an Ausbildung place','','A training contract with a company.',a=>a.edu!='now'||a.age>=16],
+  ['adm','Yes, a university admission letter','','A letter from a university or a Studienkolleg (preparatory course).',a=>D(a).att||a.edu=='now'&&a.age>=17],
+  ['fsj','Yes, a volunteering place','','An agreement under the FSJ, FÖJ or BFD programme.',a=>a.age>=16&&a.edu!='now'],
+  ['aup','Yes, an au pair family','','A family in Germany has agreed to take you to look after their children.',a=>a.age>=18&&a.age<=26]]},
+ {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'I don\'t know',q:'What monthly salary does the offer state?',n:'The amount before tax (gross), in euros.',ph:'For example: 3500',y:'Some visas have a minimum salary.',err:'Enter the monthly amount in numbers, for example 3500.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
+ {k:'mon',q:a=>a.age<18?'How much money can your family provide for your first year in Germany?':'How much money do you have for your first year in Germany?',n:'Help from your family counts too. Different visas need different amounts. You do not give this money to anyone: it stays in a special account in your name, and you get part of it back each month.',y:'Visas for studying and job search require proof of money for living costs. If you go for a job or an Ausbildung, you usually don\'t need it.',if:a=>!TEMP.includes(a.off)&&a.off&&a.edu!='g9'&&!(a.edu=='col'&&!D(a).dip&&a.att=='no'),o:[
+  ['0','None yet or less than €11,900','There are also routes that need no proof of money.','This is common. For example, you usually do not need it for an Ausbildung or a job.'],
+  ['k','Not enough money, but I have a sponsor in Germany','They officially commit to paying your costs.','A sponsor is a person with a good income who lives in Germany. They sign a “Verpflichtungserklärung” at the authority in their town and are legally responsible for your costs. The embassy decides whether it is enough.'],
+  ['2','At least €11,900','Enough for a visa to study at a university.','The study visa needs €11,904 (for 2027).'],
+  ['3','At least €13,100','Also enough for the job-search visa (Chancenkarte).','The job-search visa needs €13,092 (2026 figure).']]},
+ {k:'fam',q:'Are you married now?',y:'If your husband or wife lives in Germany, the family route may be the closest one.',if:a=>a.age>=18&&a.rel!='sp',o:[
+  ['no','No','Choose this too if you are divorced or widowed.'],['uz','Yes, my family lives in my home country or another country'],['de','Yes, my husband or wife lives in Germany','Or will move there soon.','',a=>a.goal!='fam']]},
+ {k:'perm',q:'What document does your husband or wife have in Germany?',y:'This decides whether you need German.',if:a=>a.fam=='de',o:PERM},
+ {k:'sdip',q:'Does your husband or wife also have a vocational diploma or a degree?',n:'For a vocational diploma, the training must have taken at least 2 years.',y:'If you apply together, you may get 1 extra point for the job-search visa.',if:a=>a.fam=='uz'&&D(a).dip&&!FULL(a)&&!TEMP.includes(a.off),o:YN()},
+ {k:'sty',q:'In the last 5 years, did you live in Germany for 6 months or longer?',n:'Without a break and legally, for example to study or work.',y:'This gives 1 point for the job-search visa.',if:a=>D(a).dip&&!FULL(a)&&!TEMP.includes(a.off)&&a.age>=18&&a.age<60,o:YN()},
+ {k:'ref',q:'Have you been refused a visa or deported from Europe?',n:'About Germany and other Schengen countries.',y:'You must not hide this in an application. The result shows what to do.',o:[
+  ['no','No'],['yes','Yes, a visa was refused'],['ban','Yes, I was deported or have an entry ban','','For example, if you overstayed your visa and were deported.']]}
+];
+const TX=(x,a)=>typeof x=='function'?x(a):x;
+const opts=(q,a)=>TX(q.o,a).filter(o=>!o[4]||o[4](a));
+
+const SOLO=['goal','age','par','rel','perm','kper','de','cert','ref'];
+
+const NOLANG=a=>a.goal=='visit'||a.age<16||a.rel=='ch'||['skl','eu'].includes(a.perm)||a.age<18&&!a.perm;
+function flow(a){const v=[];for(const q of Q){
+  if(q.if&&!q.if(a)||solo(a)&&(!SOLO.includes(q.k)||NOLANG(a)&&(q.k=='de'||q.k=='cert'))){if(!Q.some(p=>p!==q&&p.k==q.k&&p.if&&p.if(a))){delete a[q.k];delete a['_'+q.k]}continue}
+  if(q.num){v.push(q);if(a[q.k]===undefined)break;continue}
+  const o=opts(q,a);if(o.length>1&&a['_'+q.k]){delete a['_'+q.k];delete a[q.k]}
+  if(a[q.k]!==undefined&&!o.some(x=>x[0]==a[q.k]))delete a[q.k];
+  if(o.length==1){a[q.k]=o[0][0];a['_'+q.k]=1;continue}
+  v.push(q);if(a[q.k]===undefined)break}
+ return v}
+
+const UZ=false;
+const LV=['0','A1','A2','B1','B2','C1'], CW=[0,1,2,3.5,5,7], HR=[[0,0],[80,200],[200,350],[350,650],[600,800],[800,1000]];
+const LN={1:'simple phrases',2:'simple conversations',3:'everyday topics',4:'fluent',5:'very good'};
+const rng=(f,t,k)=>{const x=[0,1].map(i=>Math.max(1,Math.round((HR[t][i]-HR[f][i])/(k||1)))).sort((a,b)=>a-b);return x[0]==x[1]?'about '+x[0]:x[0]+'–'+x[1]};
+
+const KW={med:'“Assistenzarzt” (doctor in specialist training) or “Apotheker” (pharmacist)',nur:'“Pflegefachkraft” (nurse)',pha:'“PTA” (pharmacy assistant) or “Medizinischer Technologe” (lab technician)',tea:'“Erzieher” (kindergarten teacher) or “Lehrer” (teacher)',it:'“Softwareentwickler” (software developer) or “Systemadministrator” (network specialist)',eng:'“Ingenieur” (engineer) or “Bauingenieur” (civil engineer)',sci:'“Chemiker” (chemist) or “Biologe” (biologist)',eco:'“Buchhalter” (accountant)',agr:'“Landwirt” (farmer) or “Agraringenieur” (agronomist)',cra:'“Elektroniker” (electrician), “Schweißer” (welder) or “Maurer” (bricklayer)',gas:'“Koch” (cook) or “Bäcker” (baker)',drv:'“Berufskraftfahrer” (truck or bus driver)',tex:'“Näher” (sewing worker) or “Maschinenführer” (machine operator)',sel:'“Buchhalter” (accountant) or “Verkäufer” (shop assistant)'};
+const EC={};const eur=n=>EC[n]||(EC[n]='€'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0}));
+const pay=(y,m)=>eur(y)+' (2027, before tax; about '+eur(m)+' a month)';
+
+const NOT='Not required', STAR='Not required*', NOK='Not needed', BYAGE='Depends on age';
+function engine(a){
+ const {deg,voc,dip,uni,att,young}=D(a), age=+a.age||0, de=+a.de||0, en=+a.en||0, mid=a.off=='mid', off=mid?'no':a.off||'no', famDe=a.rel=='sp'||a.fam=='de', rec=FULL(a)?'ful':a.rec||'unk', ger=a.dde=='de';
+ const F=dip?a.dfld:'non';                         
+ const W=a.job=='same'?a.dfld:(a.wrk&&a.wrk!='wnon'?a.wrk:'non');  
+ const Y=a.yrs||'y0', has2=!['y0','yn'].includes(Y), has3=Y=='y3'||Y=='y5', own=a.job=='same', never=dip&&a.job&&!own; 
+ const DN=ger?'German diploma or degree':a.unif=='mag'?'Master\'s degree':deg?'University degree':voc?'Vocational diploma':'', AN=a.edu=='s11'||a.att=='yes'||uni?'School certificate':DN, TN=(Y=='y5'?'5 years':Y=='y3'?'3 years':'2 years')+' of work experience';
+ const spon=a.mon=='k', asked=a.mon!==undefined, mon=spon?0:+a.mon||0, temp=TEMP.includes(off);
+ const y1=a.uniy=='u1',y2=a.uniy=='u2', s11=a.edu=='s11'||a.att=='yes'||uni&&a.unic!='yes', only=att&&!deg&&!s11; 
+ const kolleg=!deg&&!(uni&&(s11?y1||y2:y2));
+ const REG=['med','nur','pha','tea'], reg=REG.includes(F), acad=deg&&['med','nur','tea','it','eng','sci','agr'].includes(F);
+ const itx=W=='it'&&(!deg||F!='it'&&has3), sal=a.sal&&a.sal!='x'?+a.sal*12:0, now=a.edu=='now', g9=!att&&!now;
+ 
+ const medT=deg&&F=='med'&&['study','voc'].includes(a.goal), G=medT?'work':a.goal;
+ const goalR={work:['fach','blue','erf','aner','chan','drv','koch'],voc:['aus'],study:['stu'],year:['aup','fsj','kurs'],fam:['fam','elt','nik'],visit:['meh']}[G]||[];
+ const R=[];
+ const NM={fach:'Skilled job',blue:'Blue Card',erf:'Job with experience',aner:'Recognition partnership',chan:'Job-search visa',drv:'Driver',koch:'Cook',aus:'Vocational training',stu:deg?'Master\'s':'Univer\u00adsity',fsj:'Volun\u00adteering',aup:'Au pair',fam:'Family',kurs:'Language course',meh:'Visitor visa',elt:'Joining your child',nik:'Getting married'};
+ const mk=(id,t,d,w,c)=>{const r={id,t,d,w,n:NM[id],cost:0,have:[],need:[],chk:[],note:'',block:'',big:'',tag:'',how:null,lang:0,c:Object.assign({til:'–',off:'–',pul:NOK,min:'–',dip:'–',dur:'–'},c)};R.push(r);return r};
+ 
+ const need=(r,k,s,t,w,l)=>{r.need.push({k,s,t,l});r.cost+=w};
+ const have=(r,s,t)=>r.have.push({s,t:t||''});
+ const chk=(r,s,t,l,w)=>{r.chk.push({s,t,l});r.cost+=w==null?.4:w};
+ const L=(t,u)=>({t,u});
+ const KURS=L('Goethe-Institut: free exercises','https://www.goethe.de/en/spr/ueb.html');
+ const JOBS=L('Official job portal: Jobsuche (in German)','https://www.arbeitsagentur.de/jobsuche/');
+ const AUSB=L('Official portal: Ausbildungssuche (in German)','https://www.arbeitsagentur.de/jobsuche/?suchbereich=ausbildung');
+ const ANER=L('Official website: anerkennung-in-deutschland.de','https://www.anerkennung-in-deutschland.de/en/');
+ const ANAB=L('Free database: anabin.kmk.org (in German)','https://anabin.kmk.org/anabin.html');
+ const ZAB=L('ZAB website','https://zab.kmk.org/en/dab');
+ const EXAM=L('Goethe-Institut: exams','https://www.goethe.de/en/spr/prf.html');
+ const UNIS=L('uni-assist: list of universities','https://www.uni-assist.de/en/tools/uni-assist-universities/');
+ const UATT=L('uni-assist: is your certificate enough?','https://www.uni-assist.de/en/tools/check-university-admission/');
+ const KOLL=L('List of Studienkollegs (in German)','https://www.studienkollegs.de/');
+ const BFD=L('Official website: bundesfreiwilligendienst.de (in German)','https://www.bundesfreiwilligendienst.de/');
+ const EMB=L('German embassies by country (in German)','https://www.auswaertiges-amt.de/av-webseiten');
+ const TIL1='The embassy usually asks for an official certificate that is no more than 1 year old.', OFT='For the visa you will need a signed work contract and a description of your job.';
+ const haveD=r=>have(r,deg||voc?DN:AN,'For the visa you will need the original and a translation.'), haveJ=r=>have(r,'Job offer',OFT);
+ const zab=r=>deg?chk(r,'Is your degree in the German database?','Check whether it is rated positively in “anabin”. This is Germany\'s free online database. If it isn\'t listed, you need a statement from ZAB (the German office that evaluates foreign degrees).',ANAB)
+   :need(r,'zab','ZAB statement (this is not recognition)','ZAB is the German office that evaluates foreign diplomas. It only confirms two things: your diploma is recognised in your own country, and the training took at least 2 years.',.4,ZAB);
+ const cert=(r,l)=>{ if(a.cert=='no'&&!r.crt){r.crt=l;need(r,'cert','German certificate '+LV[l],'An official German certificate ('+(l<4?'Goethe, ÖSD or telc':'Goethe, ÖSD, telc or TestDaF')+'). Knowing the language is not enough; the visa needs the document.',.5,EXAM)} };
+ const lang=(r,to,why)=>{ r.c.til=LV[to];
+  if(de>=to){have(r,'German '+LV[de],TIL1);if(r.id!='fsj')cert(r,to)}
+  else {need(r,'lang','German '+LV[to]+' ('+LN[to]+')',(de?'Improve your German from '+LV[de]+' to '+LV[to]+'':'Learn German from zero to level '+LV[to]+'')+(why?' ('+why+')':'')+'.'+(r.id=='fsj'?'':' At the end you take an official exam: a course certificate is not enough.'),CW[to]-CW[de],KURS);r.lang=to} };
+ 
+ const KAF='Your sponsor officially commits to paying your costs at the foreigners\' authority in their town (Ausländerbehörde). In German: Verpflichtungserklärung. The original goes with your visa application.';
+ const money=(r,sum,lvl,txt,yr,cell)=>{ r.c.pul=(cell||eur(sum))+' or a sponsor';
+  if(!asked) chk(r,'Proof of money: '+(cell||eur(sum)),'This visa needs money in a special account in your name: '+(cell||eur(sum))+yr+' or an official sponsor. You already have an offer, so we did not ask about this.',null,1);
+  else if(spon){ have(r,'Someone who can be your sponsor','They must live in Germany and earn enough for you too. The authority and the embassy check this.'); need(r,'spon','Sponsor\'s declaration',KAF,.6) }
+  else if(mon>=lvl) have(r,txt,'The money must be in a special account in your name (Sperrkonto), confirmed by the bank.');
+  else if(lvl==3&&mon==2) need(r,'money','Money: '+(cell||eur(sum)),'Proof that a special account in your name holds '+(cell||eur(sum))+yr+'. You are only slightly short. Instead of the money, you can also have an official sponsor who lives in Germany.',1);
+  else need(r,'money','Money: '+(cell||eur(sum)),'Proof that a special account in your name (Sperrkonto) holds '+(cell||eur(sum))+yr+'. This is not a fee: you get part of the money back every month. Instead of the money, you can also have an official sponsor who lives in Germany.'+(r.id=='stu'?' A scholarship also counts.':''),3) };
+ 
+ const amal=(r,f)=>{ r.c.til=f=='it'&&en?NOT:STAR; if(de<3){ if(off=='job'){r.c.til=NOT;chk(r,'German: useful at work',f=='it'?'German is not required by law. In IT, English is often enough, but you will need German in daily life.':'German is not required by law, but you will need it at work and in daily life.',KURS,.4)} else chk(r,'German: to find a job',f=='it'?'German is not required by law. In IT you can also find a job with English, but German improves your chances.':'German is not required by law, but in practice you often need around B1 to find a job.',KURS,f=='it'?(en?.4:1.2):(CW[3]-CW[de])*.75)} };
+ 
+ const S45=58410, m45=age>=45;
+ const maos=(r,min,mm,ext)=>{ const T='at least '+pay(min,mm);r.c.min=eur(Math.ceil(min/12));
+  if(!sal) {chk(r,'Is the salary high enough?','The yearly salary must be '+T+'.'+ext);return true}
+  if(sal>=min) {have(r,'The salary is high enough','The yearly salary must be '+T+'. Your offer is not below that.');return true}
+  need(r,'sal','Salary of at least '+eur(Math.ceil(min/12))+' a month (yours: '+eur(+a.sal)+')','The offer pays '+eur(sal)+' a year, but you need '+T+'.'+ext+' Try talking to the employer about the salary.',sal/min<.75?7:3.5);r.need[r.need.length-1].v=eur(Math.ceil(min/12));return false };
+ const E45=' This applies to a first permit from age 45. If the salary is lower, you must prove that you will have a sufficient pension later.';
+ const Y45=r=>{ if(!m45||ger) return; if(off=='job') maos(r,S45,4868,E45); else { r.c.min=eur(4868);need(r,'s45','Salary of at least '+eur(4868)+' a month (from age 45)','The yearly salary must be at least '+pay(S45,4868)+'.'+E45,2)} };
+ const KASB=r=>{ 
+  r.c.til=F=='tea'?'B2–C1':'B2';if(rec=='ful'&&de>=4) chk(r,'Licence to practise','Do you have a licence to practise (Berufsausübungserlaubnis) or a written promise of one? This profession usually requires it.');
+  else { need(r,'rec','Licence to practise',(F=='med'?'Doctors, dentists, pharmacists and vets need a special licence. It usually requires German B2 and a professional language exam (C1).':F=='nur'?'Nurses need a special licence. It usually requires German B2, in some places B1.':F=='pha'?'Pharmacy assistants and lab technicians need a state licence. German B2 is usually required.':'Teachers and kindergarten teachers need a special licence. Schools usually ask for German C1 or C2, kindergartens for B2–C1.')+' The German name is Berufsausübungserlaubnis.',1.5+Math.max(0,CW[4]-CW[de]),ANER);r.lang=de<4?4:0; } };
+ const TENG='Check the free “anabin” database: the university must be marked “H+” and the degree must be listed as equivalent. If it is not there, you get a statement from ZAB (the German office that evaluates degrees).';
+ const DIPT='You need a vocational diploma from at least 2 years of training or a university degree.', Y18='This route is open from age 18.'+(dip?'':' You will also need a diploma for it.');
+ const OTA=r=>need(r,'ota','Written consent of your parents','Under 18 you need your parents\' written consent. It must also be settled in advance where and with whom you will live in Germany.',.3);
+ 
+ const LOW=r=>{if(off=='job'&&sal&&sal<2530*12)need(r,'low','Very low salary: check the contract','In 2027 the legal minimum for a full-time job is about '+eur(2530)+' a month (40 hours a week, before tax). Your offer states less.',4)};
+ const PSP='Pasport';
+ let r;
+
+ 
+ const old=age>=60&&!temp&&!famDe&&!solo(a);
+ if(a.goal=='visit'||a.goal=='fam'&&(a.rel=='ch'&&a.kper!='kid'||['pa','si'].includes(a.rel)||age<14&&a.par!='yes')||old){
+  r=mk('meh','Visit, travel or medical treatment','Schengen visa (Schengen-Visum)','You go for up to 90 days: to visit relatives, travel or get medical treatment. You may not work.',{til:NOK,off:'Invitation or booking',pul:'Travel costs or a sponsor',dip:NOK,dur:'Up to 90 days'});
+  r.tag='You need the documents below';
+  need(r,'dok','Proof of the purpose of your trip','For example, an invitation from a relative, a hotel booking or a letter from a clinic.',.4);
+  need(r,'xar','Proof that your costs are covered','Your own money or an official commitment by someone in Germany (Verpflichtungserklärung).',.4);
+  need(r,'sug','Travel health insurance','For the whole trip, covering at least '+eur(30000)+'.',.3);
+  need(r,'qay','Proof that you will return home','For example, documents about your job, family or home.',.4);
+  r.note='For medical treatment you also need a letter from the clinic and proof of payment. With a visitor visa you cannot stay on for work, study or family: for that you go home and get a different visa. ';
+  r.go=EMB;
+ }
+ 
+ if(a.goal=='fam'&&a.rel=='ch'){
+  const kid=a.kper=='kid';
+  r=mk('elt','Joining your son or daughter',kid?'Family reunification, § 28':'Parents joining their child, § 36 Abs. 3',kid?'You move to your young child, who is a German citizen, and take care of them. You may also work with this permit.':'You move to your son or daughter, who works as a skilled worker in Germany.',{til:'Usually not required',off:NOK,pul:kid?'Usually no requirement':'Your child\'s income',dip:NOK,dur:kid?'Several years, can be extended':'Depends on your child\'s permit'});
+  if(kid){ have(r,'Your child is a German citizen','You will need a copy of their German passport or ID card.');chk(r,'Your custody right','You prove your custody right (Personensorge) with a document. You must live together with your child.');r.go=L('Official information','https://www.bamf.de/EN/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Familie/familie-node.html') }
+  else if(a.kper=='oth') r.block='For this route your son or daughter must have first got a skilled-worker permit or Blue Card on or after 1 March 2024. Otherwise parents can only move in a very serious situation (§ 36 Abs. 2): for example, you need care and nobody at home can give it.';
+  else { if(a.kper=='new') have(r,'Your child has a suitable permit','You will need a copy of the card and the date of the first permit.'); else need(r,'kper','Find out your child\'s permit','This route is only open if your son or daughter first got a skilled-worker permit or Blue Card on or after 1 March 2024. Ask what is written on the card.',.8);
+   need(r,'xar','Living costs covered','Your child\'s income must be enough for you too, without state support.',.8);
+   need(r,'sug','Health insurance in Germany','To live there permanently you need health insurance. At an older age it can be hard to find and expensive: your son or daughter should ask insurance companies in advance.',1);
+   r.note='The authority decides case by case; this is no guarantee. '; r.go=L('Text of the law: § 36 (in German)','https://www.gesetze-im-internet.de/aufenthg_2004/__36.html') }
+  r.cost-=2;
+ }
+ 
+ if(a.goal=='fam'&&a.rel=='fi'){
+  r=mk('nik','Visa to get married in Germany','Visum zur Eheschließung','You get married in Germany and then live there together.',{til:'A1',off:NOK,pul:'Your partner\'s income',dip:NOK,dur:'After the marriage, a family permit'});
+  need(r,'ehe','Confirmation from the German registry office','The registry office in Germany (Standesamt) checks your documents for the marriage in advance and confirms this in writing: Anmeldung der Eheschließung. It is valid for 6 months.',1.2);
+  lang(r,1);
+  chk(r,'Are you both at least 18?','The visa is only issued once you are both 18.');
+  r.note='There is a second way: you marry in your home country first and then get a visa to join your husband or wife. If your partner in Germany has a skilled-worker permit or Blue Card, A1 is usually not needed. Do not go on a visitor visa to get married: you usually cannot stay afterwards. ';
+  r.go=EMB;r.cost-=2;
+ }
+ 
+ if(young&&a.par=='yes'&&a.goal=='fam'){
+  const easy=['neg','eu'].includes(a.perm);
+  r=mk('fam','Joining your parents',a.perm=='neg'?'Family reunification, § 28':a.perm=='eu'?'Family member of an EU citizen, FreizügG/EU':'Family reunification, § 32','You move to your parents who live in Germany.',{til:age>=16&&!easy?BYAGE:NOK,off:NOK,pul:easy?'Usually no requirement':'Parents\' income',dip:NOK,dur:'Depends on the parents\' permit'});
+  have(r,'Your father or mother is in Germany');
+  if(age>=16){ if(easy) have(r,'A language certificate is usually not needed','Because your mother or father is a citizen of Germany or another EU country.');
+   else if(a.perm=='skl') have(r,'A language certificate is usually not needed','Because your mother or father has a skilled-worker permit or Blue Card.');
+   else if(de>=5) have(r,'German C1',TIL1);
+   else need(r,'c1','Moving together or German C1','From age 16: if you do not move together with your parents, you usually need German C1 or proof that you can settle in well in Germany.'+(['nie','unk'].includes(a.perm)?' If your mother or father had a Blue Card or skilled-worker permit before the permanent permit, this usually does not apply.':'')+' Ask the embassy for the exact requirement.',2,KURS);
+   chk(r,'You must not be married','This route is only for children who are not married.',null,0) }
+  chk(r,'When to apply','You must apply before you turn 18.');
+  if(easy) chk(r,'Your parents\' documents','You will need a copy of your mother\'s or father\'s passport. If one parent stays in your home country, their written consent is needed too.');
+  else chk(r,'Your parents\' documents and income','Do your parents have a residence permit and enough income? If one parent stays in your home country, their written consent is needed too.');
+  r.go=L('Official information','https://www.make-it-in-germany.com/en/visa-recognition/family-reunification');r.cost-=2;
+ }
+ if(!young&&famDe){
+  r=mk('fam','Joining your husband or wife','Family reunification, Familiennachzug','You move to your husband or wife in Germany. This permit also allows you to work.',{til:'A1',off:NOK,pul:a.perm=='neg'||a.perm=='eu'?'Usually less strict':'Husband\'s or wife\'s income',dip:NOK,dur:['neg','eu'].includes(a.perm)?'Several years, can be extended':'Depends on their permit'});
+  have(r,'Your husband or wife is in Germany','You will need a copy of their passport or permit card.');
+  if(a.perm=='unk') need(r,'perm','Find out what permit they have','Not every permit gives the right to bring family. Ask what is written on the card. If it says “subsidiärer Schutz” (a form of protection for refugees), family reunification is suspended until 23 July 2027.',.8);
+  if(a.perm=='skl'||a.perm=='eu'){ r.c.til=NOT; have(r,'German is usually not required'); }
+  else if(de>=1){ have(r,'German '+LV[de],TIL1);cert(r,1) }
+  else { need(r,'lang','German A1 ('+LN[1]+')','An official A1 certificate.'+(a.perm=='unk'||a.perm=='nie'?' If your husband or wife has a Blue Card or a skilled-worker permit (or had one directly before the permanent permit), you usually don\'t need it.':''),1,KURS);r.lang=1; }
+  if(a.perm=='eu') chk(r,'List of documents','For the husband or wife of an EU citizen, the rules are easier (FreizügG/EU): no language certificate, and the visa is free. But that person must work, study or support themselves in Germany. Get the exact list from the embassy website.');
+  if(a.perm=='neg') chk(r,'List of documents','Your husband or wife is a German citizen, so the income rules are usually less strict. Get the exact list from the embassy website.');
+  else if(a.perm=='std') need(r,'perm','Their permit must allow family to join','Joining a student, a trainee or someone with a job-search visa is harder. Usually the marriage must have taken place before they got the permit. They must also prove enough money and housing for the family. That is why families mostly move once there is a job. Check with the embassy.',3);
+  if(!['neg','std','eu'].includes(a.perm)) chk(r,'Income and insurance','Does your husband or wife have enough income and insurance?'+(a.perm=='skl'?'':' Sometimes the size of the home is checked too.'));
+  r.note=a.perm=='eu'?'The marriage must be officially registered: a religious ceremony alone is not enough. ':'You must both be at least 18. The marriage must be officially registered: a religious ceremony alone is not enough. ';
+  r.go=L('Official information',a.perm=='eu'?'https://www.make-it-in-germany.com/en/visa-recognition/family-reunification/spouses-joining-eu-citizens':a.perm=='neg'||a.perm=='unk'?'https://www.bamf.de/EN/Themen/MigrationAufenthalt/ZuwandererDrittstaaten/Familie/familie-node.html':'https://www.make-it-in-germany.com/en/visa-recognition/family-reunification/spouses-joining-non-eu-citizens');r.cost-=2;
+ }
+ if(!solo(a)){
+
+ 
+ const eq=deg&&!reg; 
+ r=mk('fach','Job in your profession (skilled-worker visa)','Fachkraft, § 18a and § 18b',eq?'For people whose degree is rated equal to a German one: you do skilled work.':'For people whose diploma or degree is recognised in Germany: you work in a skilled job.',{til:STAR,off:'Job offer',dip:ger?'German diploma or degree':eq?'Equal to a German degree':'Must be recognised',dur:'Up to 4 years, can be extended'});
+ if(young) r.block=Y18; else if(!dip) r.block=DIPT;
+ else{
+  haveD(r);if(rec=='ful'&&!ger)have(r,'Recognised diploma');if(own&&has2)have(r,TN);
+  if(rec=='ful');
+  else if(rec=='par') need(r,'rec','Full recognition of your diploma or degree','You make up the missing part with a course or practical training.',3,ANER);
+  else if(eq) chk(r,'Is your degree equal to a German one?',TENG,ANAB);
+  else need(r,'rec','Recognition of your diploma or degree','A German authority compares your diploma or degree with a German one (Anerkennung).',2.5,ANER);
+  if(reg) KASB(r);
+  if(off=='job') haveJ(r); else need(r,'job','Job offer','A written offer from an employer in Germany for a job that requires vocational training or a degree.',2.5,JOBS);
+  if(!reg) amal(r,F);
+  if(never&&off!='job') r.cost+=1.5;
+  Y45(r);
+  if(ger&&off!='job') r.note='If you are in Germany now: after graduating you can get up to 18 months to look for a job. ';
+  r.go=L('Official conditions','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/qualified-professionals');
+ }
+
+ 
+ r=mk('blue','Blue Card','Blaue Karte EU, § 18g',itx?'A work visa for jobs with a high salary. It usually requires a university degree, but in IT 3 years of experience may be enough.':'For graduates who have found a well-paid job. The way to a permanent permit is shorter than with other work visas.',{til:STAR,off:'Job offer',dip:ger?'German diploma or degree':'Degree equal to a German one',dur:'Up to 4 years, can be extended'});
+ if(young) r.block='This route is open from age 18. You will also need a university degree.';
+ else if(!deg&&!(itx&&has3)) r.block='Requires a university degree. Without one it is only possible in IT, with at least 3 years of experience in the last 7 years.';
+ else{
+  if(itx){ r.c.dip='3 years of IT experience'; have(r,'IT experience'); chk(r,'Letters that prove your experience','Can letters from your employers prove that you worked at graduate level?'); }
+  else if(rec=='ful') {haveD(r);if(!ger)have(r,'Recognised diploma')}
+  else if(rec=='par') need(r,'rec','Degree equal to a German one','Your degree is only partly recognised so far. The Blue Card requires it to be equal to a German one.',3,ANAB);
+  else {haveD(r);chk(r,'Is your degree equal to a German one?',TENG,ANAB)}
+  if(reg) KASB(r);
+  const low=acad||itx||a.when=='new', sum=low?48108.6:53100, mm=low?4010:4425;r.c.min=eur(mm);
+  const ext=a.when=='new'&&!acad&&!itx?' This is the lower limit. It applies because your degree is recent (no more than 3 years old).':low?' This is the lower limit: Germany lacks workers in this field. The job must be in this field too.':'';
+  if(off=='job'){haveJ(r);maos(r,sum,mm,ext); if(own&&sal>=sum)r.cost-=.6;if(!itx) chk(r,'Does the job match your diploma or degree?','The job must match your degree.',null,own?.2:1.2);}
+  else need(r,'job','Job offer with a monthly salary of at least '+eur(Math.ceil(sum/12)),(itx?'A job offer that matches your experience':'A job offer that matches your degree')+'. Yearly salary of at least '+pay(sum,mm)+'.'+ext,3.2+(own||itx?0:.8),JOBS);
+  if(!reg) amal(r,itx?'it':F);
+  if(m45&&!ger) r.note='The higher salary limit from age 45 ('+eur(4868)+') does not apply to the Blue Card. ';
+  r.go=L('Our Blue Card calculator',HUB+'bluecard/en/');
+ }
+
+ 
+ r=mk('erf','Visa based on work experience','§ 19c Abs. 2','For people whose diploma is not recognised in Germany but who have work experience: you go with your experience and a job offer.',{til:STAR,off:'Job offer',dip:W=='it'?'Not required in IT':'Needed, but recognition in Germany is not required',dur:'Up to 4 years, can be extended'});
+ if(young) r.block=Y18;
+ else if(!dip&&W!='it') r.block=DIPT+' Experience alone is not enough. Without a diploma this is only possible in IT.';
+ else if(rec=='ful'&&!(W=='it'&&F!='it')) r.block='Your diploma is recognised, so an easier route is open to you: “Job in your profession (skilled-worker visa)”.';
+ else if(W=='non'||!has2) r.block=Y=='yn'?'Experience must be proven with documents: employment records, a contract or a letter from the employer. Try to get a letter from your former job.':'Requires at least 2 years of experience in the last 5 years.';
+ else if(REG.includes(W)||W=='car') r.block='Professions such as doctor, nurse or teacher need a special licence, so this route doesn\'t fit.';
+ else if(W=='drv') r.block='There is a separate route for drivers.';
+ else{
+  if(dip)haveD(r);have(r,TN,'At least 2 of these years must be within the last 5 years and proven with documents.');
+  if(W!='it'&&rec=='unk') zab(r);
+  const T19=' If the employer pays under a collective agreement (Tarifvertrag), this limit doesn\'t apply.';r.c.min=eur(m45?4868:3983);
+  if(off=='job'){haveJ(r);
+   if(m45) maos(r,S45,4868,E45); else maos(r,47790,3983,T19);
+   chk(r,'Is it a skilled job?','The job must be skilled and match your experience. This route is not for unskilled work.',null,['oth','agr','sel','tex'].includes(W)?1:.3);}
+  else need(r,'job','Job offer with a monthly salary of at least '+eur(m45?4868:3983),'An offer for a skilled job that matches your experience. Yearly salary of at least '+(m45?pay(S45,4868)+'.'+E45:pay(47790,3983)+'.'+T19),3+(m45?1:0)+(['oth','agr','sel','tex'].includes(W)?1:0),JOBS);
+  chk(r,'Proof of your experience','At least 2 years of the experience must be in the last 5 years and proven with documents.',null,.2);
+  amal(r,W);
+  r.go=L('Official conditions','https://digital.diplo.de/arbeitsaufnahme-berufserfahrung');
+ }
+
+ 
+ r=mk('aner','Recognition partnership (Anerkennungspartnerschaft)','Anerkennungspartnerschaft, § 16d Abs. 3','For people whose diploma is not recognised yet. You go to Germany, work, and get your diploma recognised during that time with your employer\'s help.',{til:F=='nur'?'A2, clinics want B1–B2':'A2',off:'Job offer',dip:'Needed, recognised later',dur:'1 year, up to 3 years in total'});
+ if(young) r.block=Y18; else if(!dip) r.block=DIPT;
+ else if(rec=='ful') r.block='Your diploma is already recognised, so you do not need this route.';
+ else{
+  haveD(r);if(deg&&!reg)r.cost+=1.5;const ct=r.c.til;
+  lang(r,2,F=='nur'?'this is the minimum; hospitals often ask for B1–B2':'this is the minimum');r.c.til=ct;
+  if(off=='job'){haveJ(r);chk(r,'Will the employer help?','This is about help with the recognition of your diploma or degree. You need a written agreement about this.');chk(r,'Does the job match your diploma or degree?','The job must match your diploma or degree.',null,own?.1:1);}
+  else need(r,'job','An employer who will help','An employer who helps with the recognition, and an employment contract with them. The job must match your diploma or degree.',3,JOBS);
+  if(rec=='unk') zab(r);
+  if(never&&off!='job') r.cost+=1.5;
+  if(F=='med') need(r,'rec','Temporary licence to practise','Doctors need a temporary licence (Berufserlaubnis) even before their degree is recognised.',2,ANER);
+  else if(reg) chk(r,'Job title and salary in the contract','Until you have the licence, you usually work as an assistant in this profession. When you get the contract, check that the job title and salary are stated clearly.');
+  if(m45) chk(r,'Salary rule from age 45','At first this does not apply. But later, when you change to the skilled-worker permit, from age 45 the yearly salary must be at least '+pay(S45,4868)+', or you need a sufficient pension. Talk to the employer about this in advance.',null,.6);
+  r.note='The employer must have experience in training staff; the authorities check this. ';
+  if(rec=='par') r.note+='Your diploma or degree is partly recognised, so a visa for courses or practical training may also fit (§ 16d, usually German A2). ';
+  r.go=L('Official conditions','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/recognition-partnership');
+ }
+
+ 
+ r=mk('chan','Job-search visa (Chancenkarte)','Chancenkarte, § 20a','You go without a job offer and look for work in Germany for up to 1 year. During this time you may work up to 20 hours a week.'+(voc&&!deg&&rec!='ful'?' A vocational diploma is enough too, if the training took at least 2 years and is recognised by the state.':''),{til:'A1 or English B2',off:NOK,dip:ger?'German diploma or degree':voc&&!deg?'A vocational diploma is enough':'Needed',dur:'Up to 1 year'});
+ const ex=own?(Y=='y5'?3:has2?2:0):0;
+ const PT=d=>[['partly recognised diploma',rec=='par'?4:0],['work experience',ex],['German',d>=4?3:d==3?2:d==2?1:0],['English',en==2?1:0],['age',age<35?2:age<40?1:0],['shortage occupation',acad?1:0],['earlier stay in Germany',a.sty=='yes'?1:0],['spouse\'s diploma',a.sdip=='yes'?1:0]];
+ const pts=d=>PT(d).reduce((s,x)=>s+x[1],0);
+ if(young) r.block=Y18; else if(!dip) r.block=DIPT;
+ else {haveD(r);if(rec=='ful'&&!ger)have(r,'Recognised diploma','That is why you need no points for this visa.')}
+ if(young||!dip); else if(rec=='ful'){ r.c.til=NOT; money(r,13092,3,'Money: enough for 1 year',' (2026 amount)'); if(ger)r.note='With a German diploma or degree you do not need points. '; r.go=L('Our Chancenkarte calculator',HUB+'chancenkarte/en/'); }
+ else{
+  if(temp){ chk(r,'Do you have enough points?','This visa uses points; you need at least 6. You already have an offer, so we did not ask everything about points: count them in our calculator.',null,1); if(de<1&&en<1) lang(r,1,'or English B2'); r.c.til='A1 or English B2'; r.cost+=2 }
+  else{
+  const p=pts(de),ls=PT(de).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ');
+  r.big='This visa uses points. You now have about '+p+' points; you need at least 6.'+(ls?' Breakdown: '+ls+'.':'');
+  if(p>=6){ have(r,'Enough points: about '+p+'','Check your exact points in our calculator.'); if(de<1&&en<1) lang(r,1,'or English B2'); else if(de&&!(en>=1&&pts(0)>=6)){ let m=1;while(m<de&&pts(m)<6)m++;cert(r,m)} }
+  else{
+   let l=de; while(l<4&&pts(l)<6) l++;
+   if(pts(l)>=6){ need(r,'lang','German '+LV[l]+' (to get enough points)','German '+LV[l]+': your total would be '+pts(l)+' points. At the end you take an official exam: a course certificate is not enough.',CW[l]-CW[de],KURS); r.lang=l; r.c.til=LV[l]; }
+   else { need(r,'pts',(6-p)+' more point'+(6-p>1?'s':''),(de<4?'With German B2 you would have '+pts(4)+' points. ':'')+'These can give you the missing points: '+[!ex?'2 years of experience in your field (+2)':ex==2?'5 years of experience (+1 more)':'',en<2?'English C1 (+1)':'',rec!='par'?'partial recognition of your diploma or degree (+4)':''].filter(Boolean).join(', ')+'.',CW[4]-CW[Math.min(de,4)]+3,de<4?KURS:null); r.lang=de<4?4:0; r.c.til='B2'; if(de) cert(r,de); }
+  }
+  if(age==34||age==39) r.note+='You will get fewer points for your age once you turn '+(age==34?35:40)+'. ';
+  if(ex) chk(r,'Proof of your experience','You must have gained the experience after your diploma or degree and must prove it with documents. For 2 points you need at least 2 years in the last 5 years; for 3 points, at least 5 years in the last 7 years.',null,.2);
+  if(a.sdip=='yes') chk(r,'Point for your husband or wife','You get this point only if your husband or wife also meets the conditions of this visa and you apply together.',null,.2);
+  if(en>=1&&de<1) chk(r,'English certificate','English B2 must also be proven with an official certificate, for example IELTS or TOEFL.',null,.2);
+  }
+  money(r,13092,3,'Money: enough for 1 year',' (2026 amount)');
+  if(rec=='unk') zab(r);
+  if(reg) r.cost+=1.5;
+  if(reg) r.note+='You cannot work in your profession without a licence: start the recognition of your diploma early too. ';
+  r.note+='This visa is not for finding an Ausbildung or a university place. ';
+  r.go=L('Our Chancenkarte calculator',HUB+'chancenkarte/en/');
+ }
+ if(m45&&!r.block) r.note+='Later, when you find a job, the salary rule from age 45 is stricter. ';
+
+ 
+ if(a.lic=='c'||W=='drv'||F=='drv'){
+  r=mk('drv','Working as a driver','Berufskraftfahrer, § 24a BeschV','You go to work as a truck or bus driver. You get the German licence and qualification in Germany, usually within 15 months. No diploma is needed.',{til:STAR,off:'Employment contract',dip:'Truck or bus licence (C, CE or D)',dur:'15 months, then can be extended'});
+  if(young) r.block=Y18; else if(a.lic!='c') r.block='Requires a truck or bus category (C, CE or D).';
+  else{
+   have(r,'Truck or bus licence (C, CE or D)','For the visa you will need the original and a translation.');
+   if(off=='job'){r.c.til=NOT;haveJ(r);chk(r,'Does the contract include training?','The contract must include training for the German licence and qualification, and the job afterwards.');}
+   else need(r,'job','Employment contract','A contract with an employer in Germany. It must also include training for the German licence.',2.5,JOBS);
+   if(W!='drv') chk(r,'Do you have driving experience?','The law does not require experience, but employers usually ask for it.',null,1.5);
+   Y45(r);
+   if(de<2) chk(r,'German: for the exam','The law sets no level, but you need German for the exam and the job.',KURS,1.5);
+   r.note='In some cases, 6 more months are added to the 15. ';
+   r.go=L('Text of the law (in German)','https://www.gesetze-im-internet.de/beschv_2013/__24a.html');
+  }
+ }
+
+ 
+ if((F=='gas'||W=='gas')&&!young){
+  r=mk('koch','Speciality cook (your country\'s cuisine)','Spezialitätenkoch, § 11 BeschV','You work as a cook in a restaurant in Germany that serves your country\'s cuisine.',{til:NOT,off:'Restaurant offer',dip:'Cook\'s diploma',dur:'1 year, up to 4 years in total'});
+  if(F!='gas') r.block='Requires a cook\'s diploma (at least 2 years of training) and 2 years of work after it. Experience alone is usually not enough.';
+  else{
+  haveD(r);chk(r,'Is it a cook\'s diploma?','The training must have taken at least 2 years.');
+  if(own&&has2) have(r,TN,'Work as a cook after your diploma must be proven with documents.'); else need(r,'exp','2 years of work as a cook','You must have worked as a cook for at least 2 years after your diploma.',3);
+  if(off=='job'){haveJ(r);chk(r,'Does the restaurant qualify?','Does the restaurant really serve your country\'s cuisine? Fast food, delivery and catering don\'t qualify.');}
+  else need(r,'job','Offer from a restaurant','From a restaurant in Germany that serves your country\'s cuisine. Fast food, delivery and catering don\'t qualify.',3,JOBS);
+  if(off!='job') r.cost+=2.5;
+  r.note='This route does not fit waiters or hotel staff. There are few speciality restaurants and few places. ';
+  r.go=L('Official conditions (in German, PDF)','https://www.arbeitsagentur.de/datei/dok_ba036100.pdf');}
+ }
+
+ 
+ r=mk('aus','Ausbildung: learn a profession and get paid','Vocational training, § 16a','For 2–3.5 years you learn a profession in a company in Germany and are paid every month. You don\'t need a university degree.',{til:'B1',off:'Contract with a company',pul:'Usually not needed',dip:'School certificate is enough',dur:'2–3.5 years, can be extended if you find a job'});
+ if(now&&off!='aus') need(r,'school','Finish school','First finish school and get your certificate.',age<16?4.5:1.5);
+ else if(g9) r.c.dip='Lower secondary is rarely enough',chk(r,'Is lower secondary school enough?','Lower secondary education may be enough for some professions, but most ask for a full school certificate.');
+ else if(!now) have(r,deg?DN:AN,'For the visa you will need the original and a translation.');
+ lang(r,3);
+ if(off=='aus') have(r,'Ausbildung place (contract)','For the visa you will need a signed training contract.'); else need(r,'aus','Contract with a company','You find a company that will train you and sign a contract with it.',2,AUSB);
+ if(young) OTA(r);
+ if(age>40&&off!='aus') chk(r,'Finding a place is harder at your age','The law sets no age limit, but companies often prefer younger people.');
+ r.note=(age>40?'':'There is no age limit. ')+'If you earn less than '+eur(1048)+' a month (before tax, 2026), you must show that you can cover the rest yourself. If you train only at a vocational school, without a company, there is no pay: then you must prove that you have enough money to live on. ';
+ if(age>=18&&age<35&&att&&off!='aus') r.note+='There is also a visa that lets you look for an Ausbildung place while you are in Germany (up to 9 months). Conditions: you are under 35, your school certificate allows university entry, you have German B1, and you have '+eur(1091)+' a month or an official sponsor. ';
+ if(W=='car') r.note+='There is a separate rule for care assistants: the assistant diploma must be German or recognised in Germany. ';
+ if(off!='aus'){ r.pen=(deg?3:dip&&has2?1.5:0)+(rec=='ful'?3:0)+(F=='med'?3:0); r.cost+=r.pen; if(age>=35) r.cost+=age>40?4:2; }
+ r.go=L('Official conditions','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training');
+
+ 
+ const mag=a.unif=='mag', AFT=' After graduating you can stay for up to 18 months to look for a job.';
+ r=mk('stu',mag?'Another master\'s degree':deg?'Master\'s degree':'Studying at a university','Studium, § 16b',mag?'You already have a master\'s degree. If you like, you can do another master\'s in a new subject in Germany.'+AFT:deg?'After your bachelor\'s degree you do a master\'s in Germany.'+AFT:'You study for a bachelor\'s degree at a university in Germany. '+(kolleg?'Often you first need a 1-year preparatory course (Studienkolleg).':'Thanks to your university years, you can often apply for a related subject without a preparatory course.'),{til:deg?'German C1 or English B2–C1':kolleg?'B1–B2, then C1':'C1',off:'Admission letter',pul:eur(11904)+' or a sponsor',dip:deg?'Bachelor\'s degree':uni?'School certificate and university grades':'School certificate',dur:deg?'Usually 2 years':kolleg?'1 year preparation, then 3–4 years':'Usually 3–4 years'});
+ if(g9) r.block='First you need a full secondary school certificate.';
+ else{
+  if(now&&off!='adm') need(r,'school','Finish school','First finish school and get a full secondary school certificate.',age<16?4.5:1.5);
+  else if(!now) have(r,deg?DN:AN,'For the visa and admission you will need the original and a translation.');
+  if(only&&off!='adm'&&!(uni&&(y1||y2))) need(r,'uni1','1 year at a university','A vocational diploma alone is often not enough. You may need at least 1 successful year at a recognised university in your country.',4);
+  if(a.unif=='unow'&&a.uniy=='u0'&&off!='adm') chk(r,'Finish your first year','If you complete your first year successfully, you can apply for a similar subject without the preparatory course.',null,0);
+  if(off=='adm'){ r.c.til='Stated in the admission letter';chk(r,'Language requirement and dates in the letter','Which language and level does your admission letter state? You must meet this for the visa. Also check when the course starts and apply for the visa right away.',null,1) }
+  else if(deg){ if(en>=1){have(r,'English '+(en==2?'C1':'B2'));chk(r,'English certificate','The university asks for an official certificate, for example IELTS or TOEFL. Check the required score on the programme page.',null,.3);r.c.til='English B2–C1 or German C1'} else lang(r,5,'or IELTS 6.0–6.5 to study in English');if(en<1)r.c.til='German C1 or English B2–C1' }
+  else if(!kolleg){ lang(r,5,'to study in German at a university') }
+  else { const t=r.c.til;lang(r,3,'the minimum for the preparatory course; many courses ask for B2');r.c.til=t; if(de<5) r.note='Studying at the university itself in German usually requires C1. ' }
+  if(!deg&&off!='adm') r.note+='There are also bachelor\'s programmes in English, but only a few. ';
+  if(off=='adm') have(r,'Admission letter','You add this letter to your visa application.'); else need(r,'adm','Admission letter',deg?'An admission letter from a university.':kolleg?'An admission letter from a Studienkolleg (1-year preparatory course) or a university.':'An admission letter from a university. The university checks your documents itself.',1.5,UNIS);
+  if(!UZ&&!deg&&off!='adm') chk(r,'Where can you study with your certificate?','This depends on your country: direct entry, a preparatory course first, or university years at home first. Find your country and certificate in the free “anabin” database.',ANAB,0);
+  money(r,11904,2,'Money: enough for the first year of study',' (2027 amount)');
+  if(young) OTA(r);
+  if(!deg&&!kolleg&&off!='adm'&&en<1) r.cost-=CW[5]-CW[Math.max(3,de)];
+  if(age>=35) r.cost+=age>40?3.5:1.5;
+  if(deg&&has2){r.cost+=1;r.pen=1}
+  if(!deg&&a.goal!='study') r.cost+=1.5;
+  if(!UZ) r.note+='With a diploma from India, China, Vietnam or Mongolia you usually need an APS certificate first. ';
+  r.note+='Public universities usually charge no tuition fees, but some places do, for example the state of Baden-Württemberg. While studying you can work 140 full days a year. ';
+  if(kolleg&&off!='adm') r.how={t:'How do you find a Studienkolleg?',li:[{t:'Check on the uni-assist website what your certificate allows: university directly or a Studienkolleg first.',l:UATT},{t:'Open the list of Studienkollegs and choose 3–5 that you like.',l:KOLL},{t:'Check three things on each page: the German level, the application deadline and the entrance exam.'},{t:'Choose the course for your subject: T – technology, M – medicine and biology, W – economics, G and S – languages and humanities.'},{t:'Apply as the page says: through uni-assist or directly. The classes are in German.'}]};
+  r.go=L('Our study calculator',HUB+'student/en/');
+ }
+
+ 
+ r=mk('fsj','Volunteering year','FSJ: social work, FÖJ: nature, BFD: no age limit','Usually for 1 year you help in a hospital, a kindergarten or a nature project. There is no salary: you get pocket money, often also housing and meals.',{til:'Usually A2–B1',off:'Agreement with an organisation',pul:'Often not needed',dip:NOK,dur:'Usually 1 year'});
+ if(age<16) r.block='You must be at least 16.'; else if(young&&off!='fsj') r.block='The law allows it from age 16, but organisations often accept people from abroad only from 18.';
+ else{
+  if(young) OTA(r);
+  lang(r,2,'the law sets no exact level; organisations usually ask for A2–B1');r.c.til='Usually A2–B1';
+  if(off=='fsj') have(r,'Volunteering place','For the visa you will need a signed agreement.'); else need(r,'org','Agreement with an organisation','A written agreement. It must say who pays for housing, meals and insurance.',2,BFD);
+  r.note=(age<=26?'':'FSJ and FÖJ are only for people under 27. The BFD programme may fit you. ')+'This is a temporary route. The embassy will ask why you are going and what you plan afterwards. ';
+  r.how={t:'How do you find a place?',li:[{t:'Search for a place on the official website: “Platz- & Einsatzstellensuche”.',l:BFD},{t:'Write to the organisation itself and first ask two things: do they take people from abroad, and do they provide a room? Some places do not accept applicants from abroad.'},{t:'Once you have a place, you sign a written agreement (Vereinbarung). The organisation usually pays the insurance.'},{t:'With this agreement you apply for the visa at the embassy.'}]};
+  if(off!='fsj') r.cost+=(dip?4:2.6)+(age>=35?5:age>26?2:0)-(G=='year'?2.6:0);
+  r.go=BFD;
+ }
+
+ 
+ r=mk('aup','Au pair: live with a family and look after children','Au pair, § 12 BeschV','For up to 1 year you live with a family in Germany, look after the children and learn the language. You get housing, meals and pocket money.',{til:'A1',off:'Contract with a family',dip:NOK,dur:'Up to 1 year'});
+ if(young||age>26) r.block='Only for ages 18–26.';
+ else{
+  lang(r,1);
+  if(off=='aup') have(r,'Family found','For the visa you will need an au pair contract signed by the family.'); else need(r,'fam','A family in Germany','An au pair contract with a family in Germany.',1.5);
+  chk(r,'Does the family meet the rules?','The family must speak German at home and must not come from your country.',null,.1);
+  r.note='This is a temporary route. You help for at most 30 hours a week. Each month the family gives you '+eur(280)+' pocket money, adds to the cost of a language course and pays the insurance. Never hand over your passport, and first talk to the family in a video call. ';
+  if(off!='aup') r.cost+=(dip?4.5:3.2)+(a.fam=='uz'?5:0)-(G=='year'?3.2:0);
+  r.go=L('Official information (in German)','https://www.arbeitsagentur.de/unternehmen/arbeitskraefte/au-pair');
+ }
+
+ 
+ if(a.goal=='year'){
+  r=mk('kurs','Language course visa','Intensiver Sprachkurs, § 16f','You take an intensive German course in Germany, for up to 1 year. You can work up to 20 hours a week.',{til:NOT,off:'A place on a course',dip:NOK,dur:'Up to 1 year'});
+  if(young) r.block='This route is usually open from age 18.';
+  else{
+   need(r,'kurs','Enrolment in a language course','An intensive course at a language school in Germany: at least 18 hours of lessons a week. The school confirms this in writing.',1.2);
+   money(r,1091,2,'Money: enough for the course',' for the whole length of the course (2026 figure)',eur(1091)+' a month');
+   r.note='You also pay for the course yourself. The embassy will ask why you want to learn the language in Germany. ';
+   r.go=L('Official conditions','https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/language-acquisition');
+  }
+ }
+ 
+ if(['voc','study','year'].includes(G)&&!has2&&de<3&&off!='job') R.forEach(r=>{if(['fach','blue','aner'].includes(r.id))r.cost+=3});
+ }
+
+ R.forEach(r=>{if(!r.block&&['fach','aner','koch','drv'].includes(r.id)&&!r.need.some(n=>n.k=='sal'))LOW(r)});
+ R.forEach(r=>{r.st=r.block?'no':r.need.length==0?'ok':r.cost-(r.pen||0)<=6.5&&!(r.need.some(n=>n.k=='school')&&age<16)?'near':'far'});
+ const noWork=G=='work'&&!young&&R.every(r=>r.block||!goalR.includes(r.id));
+ R.forEach(r=>{if(!r.block&&(goalR.includes(r.id)||noWork&&r.id=='aus'))r.cost-=3.5});
+ const WORK=['fach','blue','erf','aner','drv','koch'],MT={aus:'aus',adm:'stu',fsj:'fsj',aup:'aup'}[off];
+ if(m45&&deg&&!ger) R.forEach(r=>{if(r.id=='blue'&&!r.block)r.cost-=1.5});
+ const rank=r=>old&&r.id=='meh'?-1:r.id=='fam'&&a.perm=='std'&&a.goal!='fam'?3:['fam','elt','nik'].includes(r.id)?0:r.id==MT?1:off=='job'&&WORK.includes(r.id)?(r.st=='ok'?1:2):off=='job'?3:r.id=='meh'?(solo(a)?3:4):r.st=='ok'?2:3;
+ const live=R.filter(r=>!r.block).sort((x,y)=>rank(x)-rank(y)||x.cost-y.cost);
+ 
+ const side=r=>r.id!=MT&&(['fsj','aup'].includes(r.id)&&G!='year'&&(age>=30||dip||a.fam=='uz'||famDe)||r.id=='kurs'&&G!='year'
+  ||r.id=='stu'&&G!='study'&&(['work','voc'].includes(G)||age>=35||a.unif=='mag'||!deg&&age>=27)||r.id=='chan'&&(temp||medT)||r.id=='aus'&&off=='job'&&dip
+  ||r.id=='erf'&&off!='job'&&['sel','oth','agr','tex'].includes(W)||r.id=='meh'&&!old&&!solo(a));
+ let top=live.filter(r=>!side(r)).slice(0,old?1:3);if(!top.length)top=live.slice(0,1);
+ const f=top[0],S=[],gl=R.filter(r=>goalR.includes(r.id)),gr=live.find(r=>goalR.includes(r.id)&&!side(r))||live.find(r=>goalR.includes(r.id));
+ if(f&&f.st=='ok') top=top.filter(r=>r.st!='far'||r.id==MT);
+ if(gr&&!top.includes(gr)) top=[...top.slice(0,2),gr];
+ top=[top[0],...top.slice(1).sort((x,y)=>(x.st=='far')-(y.st=='far'))].filter(Boolean);
+ 
+ const plain=!dip&&!young&&W!='it'&&!temp&&!famDe&&a.lic!='c'&&!solo(a)&&!old&&['work','any'].includes(G)&&f&&f.id=='aus';
+ const hard=plain?[de<1?'To be honest: without a diploma and German you usually get no visa for unskilled work. Experience does not replace a diploma; the only exceptions are IT and truck or bus drivers.':'To be honest: without a diploma you usually get no visa for unskilled work. Experience does not replace a diploma; the only exceptions are IT and truck or bus drivers.',
+  age>=45?'At this age, few companies take people for training. So think it over carefully and never pay anyone in advance.':age>=35?'For most people the most practical route is German first, then vocational training in Germany (Ausbildung). After 35 it is harder to find a place, but possible.':de>=3?'For most people the most practical route is vocational training in Germany (Ausbildung). Your level of German is enough for it.':'For most people the most practical route is German first, then vocational training in Germany (Ausbildung).',
+  a.unif=='unow'||a.colf=='cnow'?'Another way: finish your current studies first and get your diploma. With a diploma, work visas open up too.':age<45?'Another way: finish a vocational college of at least 2 years in your own country. With a diploma, work visas open up too.':'']
+  .filter(Boolean):null;
+ let gm='';const low=t=>t.charAt(0).toLowerCase()+t.slice(1);
+ if(old) gm='To be honest: at this age it is very hard to move for work or study. Germany has no separate visa for retired people. The most realistic route is a visit. Other routes are in the list below.';
+ else if(medT) gm='Specialist training for doctors in Germany (Facharztweiterbildung) takes place in a hospital, not at a university: you work as a doctor and get a salary. You do not need a master\'s or an Ausbildung. That is why we show the work routes.';
+ else if(a.goal=='fam'&&solo(a)) gm=a.rel=='ch'&&a.kper!='kid'&&a.kper!='new'?'The route for parents is narrow: it depends on your child\'s permit. That is why we also show a visit.':age<14&&a.par!='yes'?'For a child, the family route is only open if the mother or father lives in Germany. For now, a visit is possible.':'';
+ else if(a.goal=='fam') gm=young?'The family route is open only if your father or mother lives in Germany. We show other routes below.'
+  :a.rel=='pa'?'Children over 18 usually can\'t join their parents through the family route. For a visit there is a visa for up to 90 days. We show other routes below.'
+  :a.rel=='si'?'The family route is usually not open through brothers, sisters or other relatives. For a visit there is a visa for up to 90 days. We show other routes below.'
+  :'The family route is open if your husband or wife lives in Germany. We show other routes below.';
+ else if(gl.length&&gl.every(r=>r.block)){
+  if(G=='work'&&!hard) gm=(a.unif=='unow'||a.colf=='cnow')&&!young?'A work visa usually requires a diploma or degree. If you finish your studies and get your diploma or degree, work routes may open too. Below is what may be possible now.':young?'You can usually go for work only from age 18.'+(f&&['aus','stu'].includes(f.id)?' For now, vocational training or preparing for university is closer.':''):'A work visa usually requires a vocational diploma (at least 2 years of training) or a university degree.'+(f&&f.id=='aus'?' In this situation, people often look at vocational training in Germany first.':' Below we show routes whose conditions are closer.');
+  if(a.goal=='study') gm='You want to study at a university. The conditions are not fully met yet: '+low(gl[0].block)+' Below we show routes whose conditions are closer.';
+  if(a.goal=='year') gm='One-year programmes for people from abroad are usually open from age 18. For now, preparing for study or vocational training is closer.';
+ } else if(a.goal=='year'&&age>26) gm='Au pair is only possible up to age 26. For you, a volunteering year (the BFD programme) or a language course remain.';
+ else if(a.goal=='voc'&&dip&&off!='aus'&&!ger) gm=young?'You have a diploma. Once you turn 18, it also opens work routes. For now, vocational training (Ausbildung) is closer.':'You have a diploma. If you want to stay in this profession, getting it recognised can be faster than training again.'+(top.some(r=>WORK.includes(r.id)||r.id=='chan')?' That is why we also show work routes.':'');
+ else if(gr&&f&&f!=gr&&!goalR.includes(f.id)&&f.id!=MT)
+  gm='The route you chose is also possible: “'+gr.t+'” (number '+(top.indexOf(gr)+1)+'). But it needs more for now, so we show the closer route first.';
+ else if(a.goal=='any'&&top.length>1&&!hard) gm='Order of the routes: the one closest to your answers comes first.';
+ 
+ let off2='';const mb=R.find(r=>r.id==MT);
+ if(off=='job'&&!R.some(r=>WORK.includes(r.id)&&!r.block)) off2='You have a job offer, but '+(young?'this visa is usually not given to people under 18.':'this kind of work visa usually needs a vocational diploma from at least 2 years of training or a university degree. There are few exceptions without a diploma: for example IT, truck and bus drivers. Separate rules apply to professional athletes, coaches, artists and religious workers: ask the embassy. Also ask your employer: can they offer you an Ausbildung (vocational training) place?');
+ else if(mb&&mb.block) off2='You have an offer (“'+mb.t+'”), but based on your answers the conditions of this route are not met yet. '+mb.block;
+ 
+ const kd=!f?'':f.id=='drv'?KW.drv:f.id=='koch'?KW.gas:f.id=='erf'||f.id=='blue'&&itx||!dip?KW[W]:KW[F], byDip=f&&dip&&f.id!='erf';
+ const STEP=[
+  [['kper'],()=>({t:'Ask your son or daughter for a copy of both sides of the card and the date of the first permit.'})],
+  [['perm'],()=>({t:'Get a copy of both sides of your husband\'s or wife\'s permit card and compare what it says with the requirements on the embassy website.',l:EMB})],
+  [['ehe'],()=>({t:'Your partner in Germany should go to the local registry office (Standesamt) and ask in writing which documents they need from you.'})],
+  [['c1'],()=>({t:'Decide whether you move together with your parents or later. Then ask the embassy about the language requirement.',l:EMB})],
+  [['dok'],()=>({t:'Get proof of the purpose: an invitation, a hotel booking or a letter from a clinic.'})],
+  [['xar'],()=>({t:f.id=='elt'?'Your son or daughter should prepare proof of income: it must be enough for all of you.':'Prepare a bank statement or the sponsor\'s declaration.'})],
+  [['sug'],()=>f.id=='elt'?({t:'Your son or daughter should ask German insurance companies on what terms they can insure you.'}):null],
+  [['lang'],()=>({t:(de?'Keep learning German':'Start a German course')+': your goal is '+LV[f.lang]+'. This usually takes '+rng(de,f.lang)+' lessons (45 minutes each). With 10 lessons a week, that is '+rng(de,f.lang,43)+' months.',l:KURS})],
+  [['cert'],()=>({t:'Register for a German exam. The page below shows the exams and how to register.',l:EXAM})],
+  [['zab'],()=>({t:'Find your diploma and the list of grades. Then read about the vocational diploma check (“DAB”) on the ZAB website.',l:ZAB})],
+  [['rec'],()=>({t:'Choose your profession on the official website below: it shows which authority to contact and which documents you need.',l:ANER})],
+  [['job'],()=>({t:kd?'On the official job portal below, search for '+kd+'. The page is in German; your browser can translate it.':byDip?'Translate the profession on your diploma into German with a translator on your phone and search for that word on the official job portal below.':'Translate the name of your job into German with a translator on your phone and search for that word on the official job portal below.',l:JOBS})],
+  [['aus'],()=>({t:'On the official portal below, search for a profession you like, for example “Pflegefachmann” (nurse) or “Elektroniker” (electrician). Your browser can translate the page.',l:AUSB})],
+  [['sal'],n=>({t:'Ask the employer whether the salary can be raised to at least '+n.v+' a month. Without that, this visa is usually not granted.'})],
+  [['low'],()=>({t:'Ask the employer in writing: how many hours a week will you work, and what is the hourly pay?'})],
+  [['spon'],()=>({t:'Ask your sponsor to write to the authority in their town (Ausländerbehörde) and find out what income and documents a sponsor needs.'})],
+  [['money'],()=>({t:'Talk to your family about the money or a sponsor. The account is opened in your name; you don\'t give the money to anyone.'})],
+  [['school'],()=>({t:age<16?'No rush for now: first finish school with good grades and start learning German. A full school-leaving certificate opens more routes.':'Try to finish school with good grades: companies and universities look at your certificate.'})],
+  [['adm'],()=>kolleg?({t:'Start looking for a Studienkolleg: the details of route 1 explain how to find one.',l:UATT}):({t:'Choose 3–5 universities from the list below. Note the programme, the deadline and the language requirement from their pages.',l:UNIS})],
+  [['pts'],()=>({t:'Work out your exact points in our calculator.',l:L('Our Chancenkarte calculator',HUB+'chancenkarte/en/')})],
+  [['fam'],()=>({t:'Read the au pair rules on the official page. When you find a family, sign a written contract.',l:L('Federal Employment Agency (in German)','https://www.arbeitsagentur.de/unternehmen/arbeitskraefte/au-pair')})],
+  [['org'],()=>({t:'Look at the places on the official website and write to the organisations.',l:BFD})],
+  [['kurs'],()=>({t:'Compare 3–5 language schools in Germany: hours per week, price and whether they give a confirmation for the visa.'})],
+  [['uni1'],()=>({t:'First check whether you need at least 1 successful year at a university in your country.'})]];
+ if(f){
+  const kolT=f.id=='stu'&&kolleg;
+  if(a.ref=='ban') S.push({t:'First find out whether an entry ban is in force: ask the authority of the country that issued it, in writing.'});
+  else if(a.ref=='yes') S.push({t:'Find the refusal letter and read the reason: your new application must solve exactly that.'});
+  if(!solo(a)&&a.edu&&off!='aus'&&(g9||a.colf=='cnow'||a.colf=='left'&&young)) if(age<20) S.push({t:g9&&a.colf!='cnow'?'Think about finishing upper secondary school or college first: that opens more routes.':'Finish your vocational college first: a diploma opens more routes.'});
+  if(f.id=='fam') S.push({t:young&&['neg','eu'].includes(a.perm)?'Get a copy of your mother\'s or father\'s passport. Prepare your birth certificate too.':young?'Get copies of your parents\' residence permit and proof of income. Prepare your birth certificate too.':['neg','eu'].includes(a.perm)?'Prepare your marriage certificate and get a copy of your husband\'s or wife\'s passport.':'Prepare your marriage certificate and get copies of your husband\'s or wife\'s permit and proof of income.'});
+  if(F=='drv'&&a.lic!='c'&&f.id!='drv'&&f.id!='aus') S.push({t:'First get a category C or CE licence: you cannot work as a driver without it.'});
+  if(f.id=='elt') S.push({t:'Prepare your child\'s birth certificate and a copy of their passport or permit card.'});
+  if(off=='job'&&f.id=='aner') S.push({t:'Ask your employer: will they help with the recognition of your diploma and sign an agreement about it?'});
+  f.need.forEach(n=>{const x=STEP.find(p=>p[0].includes(n.k));if(x){const y=x[1](n);if(y&&!S.some(z=>z.t==y.t))S.push(y)}});
+  if(off=='job'&&WORK.includes(f.id)&&S.length<5) S.push({t:'Ask your employer for two documents: the signed contract and an official form that they fill in (“Erklärung zum Beschäftigungsverhältnis”: your job, pay and working hours). The embassy usually asks for them.'});
+  if(off=='job'&&['fach','aner','erf','blue'].includes(f.id)&&S.length<5) S.push({t:'Tell your employer about the fast-track procedure (in German: “beschleunigtes Fachkräfteverfahren”). The employer starts it in Germany; the official fee is '+eur(411)+'.',l:L('Official explanation (in German)','https://www.make-it-in-germany.com/de/visum-anerkennung/beschleunigtes-fachkraefteverfahren')});
+  if(!solo(a)&&!now&&f.id!='meh'&&S.length<5&&!f.need.some(n=>n.k=='zab')) S.push({t:f.id=='drv'?'Find your passport, driving licence and proof of work experience and scan them (PDF).':['aup','fsj','kurs'].includes(f.id)?'Check how long your passport is valid. Scan your passport and school certificate (PDF).':!dip&&W=='it'&&['erf','blue'].includes(f.id)?'Get letters about your experience from your employers and scan them (PDF).':dip?(has2?'Find your passport, diploma, grades and proof of work experience':'Find your passport, diploma and grades')+' and scan them (PDF).':uni&&f.id=='stu'?'Scan your passport and school certificate (PDF) and get a transcript of grades from your university.':'Find your passport, school certificate and grades and scan them (PDF).',l:dip&&deg&&rec=='unk'&&!reg&&['fach','blue'].includes(f.id)?ANAB:null});
+  if(S.length<2&&!S.some(x=>x.t.startsWith(PSP))) S.push({t:'Check how long your passport is valid. Scan your passport and other documents (PDF).'});
+  if(S.length<3||solo(a)&&S.length<4) S.push({t:'Get the list of documents for this visa from the embassy website.',l:EMB});
+  
+  if(kolT&&S.every(x=>x.l!=UATT)&&f.how&&S.length<5) S.push({t:'Start looking for a Studienkolleg: the details of route 1 explain how to find one.',l:UATT});
+ }
+ if(a.ref=='ban') top.forEach(r=>{r.tag='First check for an entry ban';if(r.st=='ok')r.st='near'});
+ 
+ const FT={fach:'Yes, usually together with you or later. Your husband or wife usually needs no German certificate. Your income and insurance must be sufficient.',aner:'Possible, but the conditions are stricter: your husband or wife needs German A1, and you need enough income and housing. It mostly gets easier once your diploma is recognised.',chan:'In practice mostly after you have found a job: you first need enough income for the family.',drv:'Possible: your husband or wife needs German A1, and you need enough income and housing.',aus:'The law does not forbid it, but it is hard in practice: your pay must be enough for the family too. Families mostly move after the training, once there is a job.',stu:'Possible, but you must also prove enough money for the family\'s living costs. Families mostly move after graduation, once there is a job.',fsj:'Usually not: this is a temporary one-year programme.'};
+ FT.blue=FT.erf=FT.fach;FT.koch=FT.drv;FT.aup=FT.kurs=FT.fsj;
+ const kin=a.fam=='uz'&&!solo(a)?top.filter(r=>FT[r.id]).map(r=>({id:r.id,s:r.n,t:FT[r.id]})):[];
+ return {top,gm,old,gl:null,off2,rest:live.filter(r=>!top.includes(r)),no:R.filter(r=>r.block&&!(solo(a)&&top.includes(r))),stud:a.unif=='unow'&&age>=18&&age<35&&(off=='hlp'||['work','any','year'].includes(a.goal)&&!temp),steps:S.slice(0,5),kin,
+  mid,farm:off=='hlp'||W=='agr'&&!dip&&!young&&a.goal=='work'&&!temp,hard,ref:a.ref=='yes',ban:a.ref=='ban',solo:solo(a),par:young&&a.par=='yes'&&a.goal!='fam',
+  lowpay:off=='job'&&a.sal&&a.sal!='x'&&+a.sal<2530};
+}
+/*END*/
+const $=i=>document.getElementById(i);let A={},i=0,editing=false,T0=0,home=true,N0=99;
+const HT={home:['Find your way to Germany','Which visa fits you: work, study or family? Answer a few questions and find out. Everything is free, no sign-up.'],quiz:['Which route to Germany fits me?','For citizens of non-EU countries. You only see questions that concern you: usually 5–20, a few minutes. This is general information, not legal advice.']};
+
+const KEY='klar-yol';const MEM={get(){try{return JSON.parse(sessionStorage.getItem(KEY))||null}catch(e){return window.KYOL||null}},set(v){window.KYOL=v;try{v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY)}catch(e){}}};
+const save=(r,go)=>MEM.set(Object.keys(A).length?{A,i,r:r?1:0,go:go?1:0}:null);
+function head(k,l){$('h1').textContent=HT[k][0];$('lead').textContent=HT[k][1];$('lead').hidden=!l}
+function start(focus){home=true;editing=false;head('home',true);$('home').hidden=false;$('quiz').hidden=$('res').hidden=true;$('sit').replaceChildren();const m=MEM.get(),b=$('resume');b.hidden=!m;if(m){MEM.set({...m,h:1});b.textContent=m.r?'See my result again →':'Continue: question '+(m.i+1)+' →'}if(focus){window.scrollTo({top:0});$('h1').focus({preventScroll:true})}}
+function resume(){const m=MEM.get();if(!m)return start();A=m.A;i=m.i;editing=false;N0=99;const v=flow(A);guard();if(m.r&&!v.some(x=>A[x.k]===undefined))return show();ask(true)}
+$('resume').onclick=resume;
+$('d1').onclick=()=>{const p=$('calc'),o=p.hidden;p.hidden=!o;$('d1').setAttribute('aria-expanded',String(o));if(o)p.scrollIntoView({block:'nearest'})};
+const fresh=()=>{home=false;A={};i=0;N0=99;editing=false;MEM.set(null);guard();ask(true)};
+$('d2').onclick=$('d4').onclick=fresh;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+const lk=(l,c)=>{const own=l.u.startsWith(HUB)&&!window.PREVIEW,a=el('a',c,l.t+(c||own?'':'\u00a0↗'));a.href=l.u;if(!own){a.target='_blank';a.rel='noopener'}return a};
+const lab=(q,v)=>q.num?(v=='x'?q.skip:v+' '+q.unit):(opts(q,A).find(o=>o[0]==v)||[])[1];
+
+const WORST={edu:'uni',colf:'fin',coly:'y2',att:'yes',unif:'bak',dde:'no',rec:'unk',job:'joth',wrk:'cra',yrs:'y2',de:'1',off:'no',fam:'uz',rel:'pa',par:'no',when:'old',lic:'b'};
+function total(){const c={...A};for(let n=0;n<60;n++){const v=flow(c),q=v[v.length-1];if(!q||c[q.k]!==undefined)return v.length;const o=q.num?null:opts(q,c);c[q.k]=q.num?(q.k=='age'?30:'x'):(o.find(x=>x[0]==WORST[q.k])||o[0])[0]}return 20}
+const SIT=[
+ ['Are you in Germany now?','These questions are for people who live outside Germany. In Germany you do not go to the embassy but to the foreigners\' authority where you live (Ausländerbehörde). After studying in Germany you can get up to 18 months to look for a job. If your permit is about to expire, apply before it ends. A visitor visa usually cannot be changed into a work or study permit.',{t:'Free advice centres, BAMF (in German)',u:'https://bamf-navi.bamf.de/de/Themen/Beratungsstellen/'}],
+ ['Do you live outside your home country?','If you live legally in the United Arab Emirates, Turkey or Russia, for example, you usually apply at the German embassy there. A permit from Poland or another European country does not let you work in Germany.',{t:'List of German embassies (in German)',u:'https://www.auswaertiges-amt.de/de/reiseundsicherheit/deutsche-auslandsvertretungen'}],
+ ['Do you want to open your own business?','There is a separate permit for running a business or working for yourself (§ 21). You need a business plan and funding, and from age 45 also a sufficient pension.',{t:'Official information',u:'https://www.make-it-in-germany.com/en/visa-recognition/visa-types/other/self-employment'}],
+ ['A PhD or research?','First you find a supervisor or a research institute. With their agreement you get a separate visa (§ 18d or § 16b).',{t:'Official information',u:'https://www.make-it-in-germany.com/en/visa-recognition/visa-types/research'}],
+ ['Do you have an EU passport?','Then you need neither a visa nor a work permit for Germany.'],
+ ['Is your family ethnic German or Jewish?','There is a separate procedure for ethnic German families (Spätaussiedler) and for Jewish families from the former Soviet Union. You apply before moving to Germany.',{t:'Official information, BAMF',u:'https://www.bamf.de/EN/Themen/MigrationAufenthalt/migrationaufenthalt-node.html'}],
+ ...(UZ?[]:[['Are you from Ukraine?','Special protection rules apply to you. They are explained in Ukrainian and Russian too.',{t:'Germany4Ukraine: official website',u:'https://www.germany4ukraine.de/'}]])];
+function sit(){const d=el('details','card sit');d.append(el('summary',null,'Can\'t find your situation here?'));SIT.forEach(([a,b,l])=>{const x=el('div','oth');x.append(el('b',null,a),el('span','note',b));if(l)x.append(el('br'),lk(l));d.append(x)});return d}
+function ask(focus){
+ const v=flow(A);i=Math.max(0,Math.min(i,v.length-1));const q=v[i],n=N0=Math.max(Math.min(N0,i>1?total():99),i+1);
+ home=false;head('quiz',i==0);$('home').hidden=$('res').hidden=true;$('quiz').hidden=false;save(false);
+ $('pn').textContent='Question '+(i+1)+(i==0?' (usually 5–20 in total)':i>1?' of about '+n:'');$('pb').style.width=Math.round(100*i/(i>1?n:20))+'%';
+ $('qh').textContent=TX(q.q,A);const nt=TX(q.n,A);$('qn').textContent=nt||'';$('qn').hidden=!nt;
+ const W=$('why');W.replaceChildren();if(q.y){const b=el('button','link','Why do we ask?'),p=el('p','itx',q.y);b.type='button';p.hidden=true;b.setAttribute('aria-expanded','false');b.onclick=()=>{p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden))};W.append(b,p)}
+ if(q.num) number(q); else $('opts').replaceChildren(...opts(q,A).map(([val,t,s,inf])=>{const w=el('div','row'+(inf?'':' one')),b=el('button','opt');b.type='button';b.setAttribute('aria-pressed',A[q.k]===val);
+  const d=el('span',null,t);if(s)d.append(el('small',null,s));b.append(d);b.onclick=()=>pick(q,val);w.append(b);
+  if(inf){const k=el('button','inf','i'),p=el('p','itx',inf);k.type='button';k.setAttribute('aria-label','Explanation: '+t);k.setAttribute('aria-expanded','false');p.hidden=true;k.onclick=()=>{p.hidden=!p.hidden;k.setAttribute('aria-expanded',String(!p.hidden))};w.append(k,p)}
+  return w}));
+ const o=$('sit');o.replaceChildren();if(i==0)o.append(sit());
+ $('back').hidden=false;$('back').textContent=editing&&!v.some(x=>A[x.k]===undefined)?'← Back to the result':'← Back';
+ if(focus){T0=Date.now();window.scrollTo({top:$('quiz').offsetTop-12});$('qh').focus({preventScroll:true})}
+}
+
+function read(q,s){const a=q.k=='age',t=s.trim().toLowerCase();
+ if(!a&&/\d\s*[-–—]\s*\d/.test(t))return[NaN,'Enter one amount, for example 3500. If you are not sure, enter the lower one.'];
+ const c=t.replace(/[^\d.,]/g,'').replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,''),n=/^\d+$/.test(c)?+c:NaN;
+ if(a&&n>1900&&n<2100)return[NaN,'Enter your age, not your year of birth.'];
+ if(!a&&n>200000)return[NaN,'Enter the amount in euros, for example 3500.'];
+ if(!a&&n>q.max)return[NaN,'This looks like a yearly salary. Enter the monthly amount: divide the yearly one by 12.'];
+ return n>=TX(q.min,A)&&n<=q.max?[n,'']:[NaN,TX(q.err,A)]}
+function number(q){const f=el('div','nf'),w=el('div','num'),x=el('input'),e=el('p','err'),b=el('button','btn','Continue');
+ x.type='text';x.inputMode='numeric';x.autocomplete='off';x.maxLength=20;x.placeholder=q.ph;x.setAttribute('aria-labelledby','qh');if(A[q.k]!==undefined&&A[q.k]!='x')x.value=A[q.k];
+ w.append(x,el('span',null,q.unit));e.hidden=true;e.setAttribute('role','alert');b.type='button';f.append(w,e,b);
+ const go=()=>{const [n,m]=read(q,x.value);if(m){e.textContent=m;e.hidden=false;x.focus();return}x.blur();pick(q,n)};b.onclick=go;x.onkeydown=v=>{if(v.key=='Enter'){v.preventDefault();go()}};
+ if(q.skip){const s=el('button','btn sec',q.skip);s.type='button';s.onclick=()=>pick(q,'x');f.append(s)}
+ $('opts').replaceChildren(f)}
+const DV=['when','dfld','dde','rec','job','wrk','yrs','lic'],DEP={edu:DV,colf:DV,coly:DV,unif:DV,unic:DV,dfld:['when','rec','job','wrk','yrs','lic'],when:['yrs'],job:['wrk','yrs','lic'],wrk:['lic','yrs'],de:['cert'],dde:['rec']};
+function pick(q,val){if(Date.now()-T0<350)return;
+ if(A[q.k]!==val)(DEP[q.k]||[]).forEach(k=>{delete A[k];delete A['_'+k]});
+ A[q.k]=val;guard();const v=flow(A),m=v.findIndex(x=>A[x.k]===undefined),j=v.findIndex(x=>x.k==q.k);
+ if(editing){if(m<0){editing=false;return show()}i=m;return ask(true)}
+ if(m<0&&j+1>=v.length)return show();
+ i=j+1;ask(true)}
+function goBack(){if(home)return;if(i==0&&!editing&&$('res').hidden)return start(true);const v=flow(A),full=!v.some(x=>A[x.k]===undefined);if(editing&&full){editing=false;return show()}editing=false;if(!$('res').hidden)i=v.length;i--;ask(true)}
+$('back').onclick=goBack;
+let G=false;function guard(){if(G)return;try{history.pushState({g:1},'');G=true}catch(e){}}
+window.onpopstate=(()=>{G=false;if(!home){goBack();if(!home)guard()}});
+
+function list(c,items){const u=el('ul','li '+c);items.forEach((x,n)=>{const l=el('li');l.dataset.n=n+1;if(x.s){l.append(el('b',null,x.s+(/[?]$/.test(x.s)?' ':'. ')),document.createTextNode(x.t))}else l.textContent=x.t;if(x.l)l.append(document.createElement('br'),lk(x.l));u.append(l)});return u}
+const chips=(c,a)=>{const u=el('ul','chips '+c);a.forEach(t=>u.append(el('li',null,t)));return u};
+const TAG=r=>r.tag||(r.st=='ok'?'Main conditions seem to be met':r.st=='far'?'Needs longer preparation':r.need.length==1?'One condition is missing':'Some conditions are missing');
+const DISC='This is general information, not legal advice. Your answers are compared automatically with the official conditions; nobody has checked your personal situation.';
+const how=r=>{const f=document.createDocumentFragment();if(r.how)f.append(el('p','h4',r.how.t),list('need',r.how.li));return f};
+
+function card(r,n,many,steps){const c=el('section','card rt r'+(n+1)+' '+r.st),h=el('div','rb');h.append(el('span',null,many?'Route '+(n+1):'Your route'),el('h3',null,shy(r.t)));c.append(h,el('span','tag',TAG(r)),el('p','w',r.w));
+ if(r.big)c.append(el('p','big',r.big));
+ if(r.need.length)c.append(el('p','h4','You need:'),chips('n',r.need.map(x=>x.s)));
+ const full=n==0;
+ if(full&&r.have.length)c.append(el('p','h4','You have:'),chips('h',r.have.map(x=>x.s)));
+ if(full&&r.chk.length)c.append(el('p','h4','Please check:'),chips('q',r.chk.map(x=>x.s)));
+ if(steps&&steps.length)c.append(el('p','h4','How do people usually start?'),list('step',steps));
+ const d=el('details');d.append(el('summary',null,full?'What does this mean? Details':'Details: what you have and what to check'));if(!r.need.length&&full)d.open=true;
+ if(r.need.length)d.append(el('p','h4','You need'),list('need',r.need));
+ const hv=full?r.have.filter(x=>x.t):r.have;if(hv.length)d.append(el('p','h4','You have'),list('have',hv.map(x=>x.t?x:{t:x.s})));
+ if(r.chk.length)d.append(el('p','h4','Please check'),list('chk',r.chk));
+ d.append(how(r));
+ if(r.note)d.append(el('p','note',r.note.trim()));d.append(el('p','note','Official name: '+r.d+'.'));
+ if(r.go)d.append(lk(r.go,'btn sec'));c.append(d);return c}
+function headline(o){const f=o.top[0];if(!f)return['No matching route found for your answers','Below you see the reason for each route.'];
+ if(o.ban)return['Closest to your answers: '+f.t,'But first check for an entry ban: while it is in force, you usually get no visa.'];
+ if(f.id=='meh')return['Closest to your answers: '+f.t,'Below you see which documents you need. The embassy decides.'];
+ if(f.st=='ok'&&!f.chk.length)return['Closest to your answers: '+f.t,'The main conditions seem to fit. Now prepare the documents. The embassy decides.'];
+ if(f.st=='ok')return['Closest to your answers: '+f.t,'The main conditions seem to be met. First go through “Please check”, then prepare your documents. The embassy decides.'];
+ if(f.st=='near')return['Closest to your answers: '+f.t,'Not everything is ready yet. Below you see what you need.'];
+ return['No route is ready yet, but you can start preparing',o.top.length>1?'The conditions of these routes are closest to your answers. Preparing for them takes time.':'The conditions of this route are closest to your answers. Preparing for it takes time.']}
+const okL=r=>+A.de&&![NOT,STAR,NOK,BYAGE].includes(r.c.til)&&!(r.id=='stu'&&A.off=='adm')?'Your level is enough':'–';
+const RW=[['Language',r=>r.c.til],['Time to learn the language',r=>r.lang?rng(+A.de||0,r.lang,43)+' months**':okL(r)],['What do you need to find first?',r=>r.c.off],['Lowest salary (per month, before tax)',r=>r.c.min],['Do you need money in an account?',r=>r.c.pul],['Diploma or other document',r=>r.c.dip],['How long can you stay?',r=>r.c.dur]];
+const SH=['Anerkennungs-partnerschaft','Şart-nomaga','şart-nomasi','обяза-телен','Предло-жение','доста-точная','предприя-тием','зачис-лении','Согла-шение','организа-цией','Англий-ский','англий-ский','Требо-вания','разре-шения','Универ-ситетский','organi-sation','Vo-cational','certif-icate','experi-ence','suffi-cient','recog-nition','Recog-nition','Admis-sion','admis-sion','Bache-lor','програм-мирование','recog-nised','Employ-ment','Restau-rant','поручи-тель','Подтвер-ждение','подгото-вительный','перево-дом','приглаше-ние','Пригла-шение','воло-нтёрство','Партнёр-ство','Partner-ship','partner-ship','доста-точно','кол-леджа','призна-ние','призна-ния','призна-нию','макси-мум','универ-ситета','свиде-тельство','зачис-ление','разре-шение','Подго-товка','подго-товки'].map(w=>[w.replace('-',''),w.replace('-','\u00AD')]);
+const shy=x=>SH.reduce((s,[a,b])=>s.replace(a,b),String(x));
+function compare(top){const s=el('section','card'),t=el('table','cmp'),h=el('thead'),b=el('tbody'),tr=el('tr');s.append(el('h3','ch3','Compare the routes'));
+ top.forEach((r,n)=>{const d=el('td','k'+(n+1));d.append(el('small',null,'Route '+(n+1)),document.createTextNode(shy(r.n)));tr.append(d)});h.append(tr);
+ RW.forEach(([l,f])=>{const v=top.map(f);if(v.every(x=>x=='–'||x=='Your level is enough'))return;const a=el('tr'),th=el('th',null,l),c=el('tr');th.colSpan=top.length;a.append(th);v.forEach((x,n)=>c.append(el('td','c'+(n+1),shy(x))));b.append(a,c)});
+ t.append(h,b);s.append(t);
+ if(top.some(r=>r.c.til==STAR))s.append(el('p','note','* Not required by law, but in practice you often need B1 to find a job.'));
+ if(top.some(r=>r.lang))s.append(el('p','note','** With 10 lessons a week (45 minutes each). Rough estimate based on Goethe-Institut figures.'));return s}
+const GL=[['Ausbildung','Learning a profession in a company in Germany. You are paid during the training.'],['Blue Card','A work visa for graduates with a well-paid job.'],['Chancenkarte','A visa for up to 1 year to look for a job in Germany.'],['Anerkennungspartnerschaft (recognition partnership)','You work in Germany and get your diploma recognised with your employer\'s help.'],['Au pair','Living with a family in Germany and looking after children. Up to 1 year.'],['FSJ, FÖJ, BFD','Volunteering programmes in Germany.'],['Studienkolleg','A 1-year preparatory course before university.'],['uni-assist','An official service that checks foreign certificates and degrees for many universities.'],['Anerkennung','Recognition of a foreign diploma or degree in Germany.'],['anabin and ZAB','anabin is a free database about foreign diplomas and degrees. ZAB is the German office that evaluates them.'],['Special account (Sperrkonto)','A bank account in your name. The money stays yours; you get part of it every month.'],['Sponsor (Verpflichtungserklärung)','Someone who lives in Germany promises the authorities in writing to cover your costs.'],['Skilled job','A job that requires vocational training or a degree. Unskilled work doesn\'t count.'],['Collective agreement (Tarifvertrag)','Pay rules agreed between employers and a trade union.'],['Ausländerbehörde','The foreigners\' authority in Germany. It issues residence permits.'],['Visa centre','In many countries, the embassy\'s official visa centre accepts applications.'],['Gross','Salary before tax. You receive less than this.'],['A1, A2, B1, B2, C1','Language levels. A1: simple phrases, A2: simple conversations, B1: everyday topics, B2: fluent, C1: very good.'],['The § sign','The section number in a German law.']];
+let sent=false;function used(){if(sent)return;sent=true;try{window.goatcounter.count({path:'yol-used',title:'Route finder used',event:true})}catch(e){}}
+function show(){used();T0=Date.now();const o=engine(A),R=$('res');home=false;head('quiz',false);$('home').hidden=$('quiz').hidden=true;$('sit').replaceChildren();R.hidden=false;R.replaceChildren();i=flow(A).length;save(true);
+ const h=headline(o),s=el('section','card sum');s.append(el('h2',null,shy(h[0])),el('p',null,h[1]));s.append(el('p','note',DISC));s.lastChild.style.marginTop='10px';s.firstChild.tabIndex=-1;const eb=el('button','link','Change my answers');eb.type='button';eb.style.paddingLeft='0';eb.onclick=()=>{if(Date.now()-T0<600)return;const e=$('edit');e.open=true;e.scrollIntoView({block:'start'})};s.append(eb);R.append(s);
+ const box=(c,t,...p)=>{const d=el('section','card '+c);if(t)d.append(el('h3',null,t));p.forEach((x,k)=>{const e=typeof x=='string'?el('p',null,x):x;if(!t&&k==0)e.style.margin='0';d.append(e)});R.append(d)};
+ if(o.ban)box('red','First check for an entry ban','While an entry ban is in force, you usually get no visa, even if you meet all other conditions. Ask the authority of the country that issued it, in writing, how long it lasts.','You can ask for a ban issued by Germany to be shortened or lifted. In a difficult case, contact a lawyer or an official advice centre.',lk({t:'Text of the law: § 11 (in German)',u:'https://www.gesetze-im-internet.de/aufenthg_2004/__11.html'}));
+ if(o.ref)box('red','First read the reason for the refusal','You can apply again, but first solve the reason given in the refusal letter. Do not hide the refusal: the embassy sees earlier applications, and false information harms future visas too.','The refusal letter also states the deadline for going to court. It can be short, so in a difficult case contact a lawyer or an official advice centre.');
+ if(o.mid)box('red','Don\'t pay an agent in advance!','For a job in Germany you need a written contract or an official offer. Without it, you can\'t apply for a visa for that job. An agent can\'t guarantee a visa.','Ask the agent for the employer\'s name and address and a written contract. If they refuse, it may be a scam.');
+ if(o.lowpay)box('red','This salary is too low for a full-time job','In 2027 the minimum wage in Germany is €'+(14.6).toLocaleString(UZ?'de-DE':document.documentElement.lang=='en'?'en-US':'ru-RU',{minimumFractionDigits:2})+' an hour. For 40 hours a week that is about '+eur(2530)+' (before tax).','Check how many hours a week the contract states. Less than this for full-time work is illegal, and such an offer may be a scam.');
+ if(o.farm){const j=A.off=='hlp';box('red',j?'Offer for an unskilled job: be careful!':'About seasonal farm work',(j?'Don\'t pay in advance! Germany usually gives no visa for this kind of unskilled work. ':'')+'Seasonal farm-work permits are currently only available to citizens of Georgia and Moldova.','A rare exception: short-term jobs of up to 8 months. Places are limited and only in companies with a collective agreement (Tarifvertrag). Harvest work is not included.',...(j?[]:['If someone asks for money in advance for a job, don\'t pay.']),lk({t:'Official information (in German)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/kurzzeitige-kontingentierte-beschaeftigung'}),el('br'),lk({t:'About seasonal work (in German)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/saisonarbeitskraefte-drittstaaten'}))}
+ if(o.off2)box('red','About your offer',o.off2);
+ if(o.gm)box('tip',A.goal=='any'?'':'About your goal',o.gm);
+ if(o.hard)box('tip','',...o.hard);
+ if(o.par){const b=el('button','btn sec','See the route for joining my parents');b.type='button';b.onclick=()=>{const g=A.age;A={goal:'fam',age:g,par:'yes'};N0=99;editing=false;const v=flow(A);i=v.findIndex(x=>A[x.k]===undefined);ask(true)};box('tip','Your father or mother is in Germany','You may be able to join them. You must apply before you turn 18.',b)}
+ const many=o.top.length>1;
+ o.top.forEach((r,n)=>R.append(card(r,n,many,n==0?o.steps:null)));
+ if(many)R.append(compare(o.top));
+ const sb=el('section','card'),b=el('button','btn','Save or send the result');b.type='button';b.id='shb';b.onclick=()=>share(o);sb.append(b);
+ if(o.solo){const z=el('button','btn sec','I also want to see other routes: work, study');z.type='button';z.onclick=()=>{const g=A.age;A={goal:'any'};if(g>=14)A.age=g;i=0;N0=99;const v=flow(A);i=v.findIndex(x=>A[x.k]===undefined);ask(true)};sb.append(z)}
+ R.append(sb);
+ if(o.kin.length){const d=el('details','card');d.append(el('summary',null,'Can your family come with you?'));o.kin.forEach(k=>{const x=el('div','oth');x.append(el('b',null,shy(k.s).replace(/\u00AD/g,'')),el('span','note',k.t));d.append(x)});d.append(el('p','note','Children under 18 usually move as family members too. If one parent stays in your home country, their written consent is needed. For children over 16 there can be a language requirement.'));R.append(d)}
+ if(o.stud)box('tip','Two short routes for students','Holiday job: students at universities abroad, up to age 35, can work for up to 90 days, but only through the Federal Employment Agency (Bundesagentur für Arbeit).','Internship in your field: up to 1 year, usually after the 4th semester and with the agency\'s approval. First ask the international office of your university.',lk({t:'Official information (in German)',u:'https://www.arbeitsagentur.de/arbeiten-in-deutschland/praktika-und-ferienjobs-fuer-auslaendische-studierende'}));
+ if(o.rest.length){const d=el('details','card');d.append(el('summary',null,'Other possible routes ('+o.rest.length+')'));
+  o.rest.forEach(r=>{const x=el('div','oth');x.append(el('b',null,shy(r.t)),el('span',null,r.w),el('span','note','You need: '+(r.need.map(n=>n.s).join(', ')||'check the conditions')+'.'));x.children[1].style.display=x.children[2].style.display='block';x.append(how(r));if(r.go)x.append(lk(r.go));d.append(x)});R.append(d)}
+ if(o.no.length){const d=el('details','card');d.append(el('summary',null,'Routes whose conditions you don\'t meet ('+o.no.length+')'));o.no.forEach(r=>{const x=el('div','oth'),y=el('p','ny');y.append(el('strong',null,'Why it does not fit now: '),document.createTextNode(r.block));x.append(el('b',null,shy(r.t)),el('span','note',r.w),y);d.append(x)});R.append(d)}
+ R.append(sit());
+ const gl=el('details','card gl');gl.append(el('summary',null,'Unfamiliar words explained'));GL.forEach(([a,b])=>{const x=el('div','oth');x.append(el('b',null,shy(a)),el('span','note',b));gl.append(x)});R.append(gl);
+ const n=el('section','card');n.append(el('h3','ch3','About the visa application'),el('p',null,'Nobody can guarantee a visa. Don\'t pay anyone who says “I guarantee it”.'));
+ const vd=el('details');vd.append(el('summary',null,'Where do you apply?'),el('p',null,'The website of the German embassy in your country explains where and how to apply. In many countries an official visa centre accepts applications, and some visas can be applied for online. Citizens of the EU, the EEA and Switzerland don\'t need a visa. For citizens of some countries, such as the Western Balkan countries, the USA, Canada, the UK or Japan, easier rules exist (§ 26 BeschV).'),el('p',null,'If you live legally in another country, you usually apply at the German embassy there.'),lk({t:'Embassies by country: auswaertiges-amt.de',u:'https://www.auswaertiges-amt.de/av-webseiten'}),el('br'),lk({t:'Online portal: digital.diplo.de',u:'https://digital.diplo.de/'}));n.append(vd);R.append(n);
+ const e=el('details','card');e.id='edit';e.append(el('summary',null,'Change my answers'));
+ flow(A).forEach((q,j)=>{const x=el('div','ans'),t=el('span'),ql=TX(q.q,A);t.append(el('small',null,ql),document.createTextNode(lab(q,A[q.k])));const c=el('button','link','Change');c.type='button';c.setAttribute('aria-label','Change: '+ql);c.onclick=()=>{editing=true;i=j;ask(true)};x.append(t,c);e.append(x)});R.append(e);
+ const end=el('section','card'),z=el('button','btn sec','Start again'),hm=el('button','btn sec','Start page');z.type=hm.type='button';z.style.marginTop='0';hm.onclick=()=>start(true);
+ z.onclick=()=>{const p=el('p',null,'Your answers will be deleted. Start again?'),y=el('button','btn','Yes, start again'),k=el('button','btn sec','No, stay with my result');p.style.marginTop='0';y.type=k.type='button';y.onclick=fresh;k.onclick=()=>end.replaceChildren(z,hm);end.replaceChildren(p,y,k)};
+ end.append(z,hm);R.append(end);
+ window.scrollTo({top:R.offsetTop-12});s.firstChild.focus({preventScroll:true});
+}
+function toast(t){const x=$('toast');x.textContent=t;x.hidden=false;clearTimeout(x.t);x.t=setTimeout(()=>x.hidden=true,5000)}
+async function share(o){const t='Which route to Germany fits me? My result:\n'+o.top.map((r,n)=>(n+1)+') '+r.t+'. '+(r.need.length?'You need: '+r.need.map(x=>x.s).join(', '):'Main conditions seem to be met')).join('\n')+'\n\nFirst steps:\n'+o.steps.map((x,n)=>(n+1)+') '+x.t+(x.l?' '+x.l.u:'')).join('\n')+'\n\nCheck yours for free: '+HUB+'en/';
+ try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e.name=='AbortError')return}
+ try{await navigator.clipboard.writeText(t);toast('Result copied. You can now send it in any app: WhatsApp, Telegram, Instagram and others.')}catch(e){let b=$('cp');if(!b){b=el('textarea');b.id='cp';b.readOnly=true;b.rows=8;b.setAttribute('aria-label','Text of the result');$('shb').after(el('p','note','Copy the text and send it in any app:'),b)}b.value=t;b.focus();b.select()}}
+
+document.querySelectorAll('.langs a').forEach(a=>a.addEventListener('click',()=>{const m=MEM.get();if(m&&!home)MEM.set({...m,go:1})}));
+{const m=MEM.get();let rl=false;try{rl=performance.getEntriesByType('navigation')[0].type!='navigate'}catch(e){}if(m&&(m.go||rl&&!m.h&&!window.PREVIEW)){MEM.set({...m,go:0});resume()}else start(false)}
+</script>
+<script data-goatcounter="https://klargermaniya.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
