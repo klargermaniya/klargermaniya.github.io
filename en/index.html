@@ -378,7 +378,7 @@ function engine(a){
  const EXAM=L('Goethe-Institut: exams','https://www.goethe.de/en/spr/prf.html');
  const UNIS=L('uni-assist: list of universities','https://www.uni-assist.de/en/tools/uni-assist-universities/');
  const UATT=L('uni-assist: is your certificate enough?','https://www.uni-assist.de/en/tools/check-university-admission/');
- const KOLL=L('List of Studienkollegs (in German)','https://www.studienkollegs.de/');
+ const KOLL=L('uni-assist: about the Studienkolleg','https://www.uni-assist.de/en/how-to-apply/get-information/studienkolleg-preparatory-course/');
  const BFD=L('Official website: bundesfreiwilligendienst.de (in German)','https://www.bundesfreiwilligendienst.de/');
  const EMB=L('German embassies by country (in German)','https://www.auswaertiges-amt.de/av-webseiten');
  const TIL1='The embassy usually asks for an official certificate that is no more than 1 year old.', OFT='For the visa you will need a signed work contract and a description of your job.';
@@ -662,7 +662,7 @@ function engine(a){
   if(!deg&&a.goal!='study') r.cost+=1.5;
   if(!UZ) r.note+='With a diploma from India, China, Vietnam or Mongolia you usually need an APS certificate first. ';
   r.note+='Public universities usually charge no tuition fees, but some places do, for example the state of Baden-Württemberg. While studying you can work 140 full days a year. ';
-  if(kolleg&&off!='adm') r.how={t:'How do you find a Studienkolleg?',li:[{t:'Check on the uni-assist website what your certificate allows: university directly or a Studienkolleg first.',l:UATT},{t:'Open the list of Studienkollegs and choose 3–5 that you like.',l:KOLL},{t:'Check three things on each page: the German level, the application deadline and the entrance exam.'},{t:'Choose the course for your subject: T – technology, M – medicine and biology, W – economics, G and S – languages and humanities.'},{t:'Apply as the page says: through uni-assist or directly. The classes are in German.'}]};
+  if(kolleg&&off!='adm') r.how={t:'How do you find a Studienkolleg?',li:[{t:'Check on the uni-assist website what your certificate allows: university directly or a Studienkolleg first.',l:UATT},{t:'Choose 3–5 universities you like from the list. Write to them and ask which Studienkolleg you can attend: not every university has one.',l:UNIS},{t:'Find out three more things: which German level you need, when the application deadline is and whether there is an entrance test.',l:KOLL},{t:'Choose the course for your subject: T – technology, M – medicine and biology, W – economics, G and S – languages and humanities.'},{t:'Apply the way the university tells you: through uni-assist or directly. Lessons are in German.'}]};
   r.go=L('Our study calculator',HUB+'student/en/');
  }
 

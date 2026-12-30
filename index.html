@@ -379,7 +379,7 @@ function engine(a){
  const EXAM=L('Goethe-Institut Özbekiston: imtihonlar (özbek tilida)','https://www.goethe.de/ins/uz/uz/spr/prf.html');
  const UNIS=L('uni-assist: universitetlar röyxati (ingliz tilida)','https://www.uni-assist.de/en/tools/uni-assist-universities/');
  const UATT=L('uni-assist: attestatingiz yetadimi? (ingliz tilida)','https://www.uni-assist.de/en/tools/check-university-admission/');
- const KOLL=L('Studienkolleglar röyxati (nemis tilida)','https://www.studienkollegs.de/');
+ const KOLL=L('uni-assist: Studienkolleg haqida (ingliz tilida)','https://www.uni-assist.de/en/how-to-apply/get-information/studienkolleg-preparatory-course/');
  const BFD=L('Rasmiy sayt: bundesfreiwilligendienst.de (nemis tilida)','https://www.bundesfreiwilligendienst.de/');
  const EMB=L('Elçixona sayti','https://taschkent.diplo.de/uz-de/service/05-visaeinreise');
  const TIL1='Elçixona köpinça 1 yildan eski bölmagan rasmiy sertifikatni söraydi.', OFT='Viza uçun imzolangan iş şartnomasi va işingiz tavsifi kerak böladi.';
@@ -663,7 +663,7 @@ function engine(a){
   if(!deg&&a.goal!='study') r.cost+=1.5;
   if(!UZ) r.note+='Hindiston, Xitoy, Vyetnam yoki Moğuliston diplomi bilan odatda avval APS sertifikati kerak. ';
   r.note+='Davlat universitetlarida kontrakt puli köpinça yöq, lekin ayrim yerlarda bor, masalan Baden-Württemberg yerida. Öqiş paytida yiliga 140 töliq kun işlaş mumkin. ';
-  if(kolleg&&off!='adm') r.how={t:'Studienkollegni qanday topasiz?',li:[{t:'uni-assist saytida attestatingiz bilan nima mumkinligini tekşiring: bevosita universitetmi yoki avval Studienkollegmi.',l:UATT},{t:'Studienkolleglar röyxatini oçing va sizga yoqqan 3–5 tasini tanlang.',l:KOLL},{t:'Har birining sahifasidan uç narsani qarang: qaysi nemis tili darajasi, ariza muddati va kirişdagi imtihon.'},{t:'Yönalişingizga mos kursni tanlang: T – texnika, M – tibbiyot va biologiya, W – iqtisod, G va S – tillar va ijtimoiy fanlar.'},{t:'Sahifada aytilganidek, uni-assist orqali yoki töğridan-töğri ariza bering. Darslar nemis tilida böladi.'}]};
+  if(kolleg&&off!='adm') r.how={t:'Studienkollegni qanday topasiz?',li:[{t:'uni-assist saytida attestatingiz bilan nima mumkinligini tekşiring: bevosita universitetmi yoki avval Studienkollegmi.',l:UATT},{t:'Universitetlar röyxatidan sizga yoqqan 3–5 tasini tanlang. Ularga yozib, qaysi Studienkollegga borişingiz mumkinligini söraşing: hamma universitetda ham Studienkolleg yöq.',l:UNIS},{t:'Yana uç narsani aniqlang: qaysi nemis tili darajasi kerak, ariza muddati qaçon va kirişda imtihon bormi.',l:KOLL},{t:'Yönalişingizga mos kursni tanlang: T – texnika, M – tibbiyot va biologiya, W – iqtisod, G va S – tillar va ijtimoiy fanlar.'},{t:'Universitet aytganidek, uni-assist orqali yoki töğridan-töğri ariza bering. Darslar nemis tilida böladi.'}]};
   r.go=L('Öqiş kalkulyatorimiz',HUB+'student/');
  }
 
