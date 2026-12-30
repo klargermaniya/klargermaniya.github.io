@@ -126,7 +126,8 @@ h1:focus{outline:none}
 .cmp{border-collapse:separate;border-spacing:4px 0}.cmp thead td{padding:8px 8px 10px;color:#06102f;border-radius:12px 12px 0 0;font-size:15px;line-height:1.25}.cmp thead small{display:block;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px;margin-bottom:2px}
 .k1{background:#6db1ff}.k2{background:#c9a2ff}.k3{background:#ff9fcf}
 .cmp tbody th{background:#070b26;color:#dbe6ff;border:0;border-radius:8px;padding:7px 10px;font-weight:700}
-.cmp td{-webkit-hyphens:auto;hyphens:auto}.cmp tbody td{padding:9px 8px 12px}.c1{background:rgba(109,177,255,.14)}.c2{background:rgba(201,162,255,.14)}.c3{background:rgba(255,159,207,.14)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.seg button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 17px system-ui,sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:#0b1033;border-color:var(--ink)}
+.cmp td{-webkit-hyphens:auto;hyphens:auto;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;hyphenate-limit-chars:9 4 4}.cmp tbody td{padding:9px 8px 12px}.c1{background:rgba(109,177,255,.14)}.c2{background:rgba(201,162,255,.14)}.c3{background:rgba(255,159,207,.14)}
 .oth .ny{margin:6px 0 0;font-size:15.5px}.oth .h4{margin-top:12px}.oth .li li{font-size:15.5px}
 button.opt.go::before{display:none}
 @media(max-width:359px){.cmp{font-size:13.5px}.cmp thead td{font-size:13.5px;padding-left:6px;padding-right:4px}.cmp tbody td{padding-left:6px;padding-right:4px}}
@@ -308,7 +309,7 @@ const Q=[
   ['adm','Yes, a university admission letter','','A letter from a university or a Studienkolleg (preparatory course).',a=>D(a).att||a.edu=='now'&&a.age>=17],
   ['fsj','Yes, a volunteering place','','An agreement under the FSJ, FÖJ or BFD programme.',a=>a.age>=16&&a.edu!='now'],
   ['aup','Yes, an au pair family','','A family in Germany has agreed to take you to look after their children.',a=>a.age>=18&&a.age<=26]]},
- {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'I don\'t know',q:'What monthly salary does the offer state?',n:'The amount before tax (gross), in euros.',ph:'For example: 3500',y:'Some visas have a minimum salary.',err:'Enter the monthly amount in numbers, for example 3500.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
+ {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'I don\'t know',q:'What salary does the offer state?',n:'The amount before tax (gross), in euros. First choose: per year or per month.',ph:'For example: 50000',ph2:'For example: 3500',y:'Some visas have a minimum salary.',err:'Enter the amount in numbers.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
  {k:'mon',q:a=>a.age<18?'How much money can your family provide for your first year in Germany?':'How much money do you have for your first year in Germany?',n:'Help from your family counts too. Different visas need different amounts. You do not give this money to anyone: it stays in a special account in your name, and you get part of it back each month.',y:'Visas for studying and job search require proof of money for living costs. If you go for a job or an Ausbildung, you usually don\'t need it.',if:a=>!TEMP.includes(a.off)&&a.off&&a.edu!='g9'&&!(a.edu=='col'&&!D(a).dip&&a.att=='no'),o:[
   ['0','None yet or less than €11,900','There are also routes that need no proof of money.','This is common. For example, you usually do not need it for an Ausbildung or a job.'],
   ['k','Not enough money, but I have a sponsor in Germany','They officially commit to paying your costs.','A sponsor is a person with a good income who lives in Germany. They sign a “Verpflichtungserklärung” at the authority in their town and are legally responsible for your costs. The embassy decides whether it is enough.'],
@@ -344,6 +345,7 @@ const rng=(f,t,k)=>{const x=[0,1].map(i=>Math.max(1,Math.round((HR[t][i]-HR[f][i
 
 const KW={med:'“Assistenzarzt” (doctor in specialist training) or “Apotheker” (pharmacist)',nur:'“Pflegefachkraft” (nurse)',pha:'“PTA” (pharmacy assistant) or “Medizinischer Technologe” (lab technician)',tea:'“Erzieher” (kindergarten teacher) or “Lehrer” (teacher)',it:'“Softwareentwickler” (software developer) or “Systemadministrator” (network specialist)',eng:'“Ingenieur” (engineer) or “Bauingenieur” (civil engineer)',sci:'“Chemiker” (chemist) or “Biologe” (biologist)',eco:'“Buchhalter” (accountant)',agr:'“Landwirt” (farmer) or “Agraringenieur” (agronomist)',cra:'“Elektroniker” (electrician), “Schweißer” (welder) or “Maurer” (bricklayer)',gas:'“Koch” (cook) or “Bäcker” (baker)',drv:'“Berufskraftfahrer” (truck or bus driver)',tex:'“Näher” (sewing worker) or “Maschinenführer” (machine operator)',sel:'“Buchhalter” (accountant) or “Verkäufer” (shop assistant)'};
 const EC={};const eur=n=>EC[n]||(EC[n]='€'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0}));
+const both=(y,m)=>eur(y)+' (monthly '+eur(m)+')';
 const pay=(y,m)=>eur(y)+' (2027, before tax; about '+eur(m)+' a month)';
 
 const NOT='Not required', STAR='Not required*', NOK='Not needed', BYAGE='Depends on age';
@@ -357,7 +359,7 @@ function engine(a){
  const y1=a.uniy=='u1',y2=a.uniy=='u2', s11=a.edu=='s11'||a.att=='yes'||uni&&a.unic!='yes', only=att&&!deg&&!s11; 
  const kolleg=!deg&&!(uni&&(s11?y1||y2:y2));
  const REG=['med','nur','pha','tea'], reg=REG.includes(F), acad=deg&&['med','nur','tea','it','eng','sci','agr'].includes(F);
- const itx=W=='it'&&(!deg||F!='it'&&has3), sal=a.sal&&a.sal!='x'?+a.sal*12:0, now=a.edu=='now', g9=!att&&!now;
+ const itx=W=='it'&&(!deg||F!='it'&&has3), sal=a.sal&&a.sal!='x'?Math.round(a.sal*1200)/100:0, now=a.edu=='now', g9=!att&&!now;
  
  const medT=deg&&F=='med'&&['study','voc'].includes(a.goal), G=medT?'work':a.goal;
  const goalR={work:['fach','blue','erf','aner','chan','drv','koch'],voc:['aus'],study:['stu'],year:['aup','fsj','kurs'],fam:['fam','elt','nik'],visit:['meh']}[G]||[];
@@ -401,12 +403,12 @@ function engine(a){
  const amal=(r,f)=>{ r.c.til=f=='it'&&en?NOT:STAR; if(de<3){ if(off=='job'){r.c.til=NOT;chk(r,'German: useful at work',f=='it'?'German is not required by law. In IT, English is often enough, but you will need German in daily life.':'German is not required by law, but you will need it at work and in daily life.',KURS,.4)} else chk(r,'German: to find a job',f=='it'?'German is not required by law. In IT you can also find a job with English, but German improves your chances.':'German is not required by law, but in practice you often need around B1 to find a job.',KURS,f=='it'?(en?.4:1.2):(CW[3]-CW[de])*.75)} };
  
  const S45=58410, m45=age>=45;
- const maos=(r,min,mm,ext)=>{ const T='at least '+pay(min,mm);r.c.min=eur(Math.ceil(min/12));
+ const maos=(r,min,mm,ext)=>{ const T='at least '+pay(min,mm);r.c.min=both(min,mm);
   if(!sal) {chk(r,'Is the salary high enough?','The yearly salary must be '+T+'.'+ext);return true}
   if(sal>=min) {have(r,'The salary is high enough','The yearly salary must be '+T+'. Your offer is not below that.');return true}
-  need(r,'sal','Salary of at least '+eur(Math.ceil(min/12))+' a month (yours: '+eur(+a.sal)+')','The offer pays '+eur(sal)+' a year, but you need '+T+'.'+ext+' Try talking to the employer about the salary.',sal/min<.75?7:3.5);r.need[r.need.length-1].v=eur(Math.ceil(min/12));return false };
+  need(r,'sal','Salary of at least '+eur(min)+' a year (yours: '+eur(sal)+')','The offer pays '+eur(sal)+' a year, but you need '+T+'.'+ext+' Try talking to the employer about the salary.',sal/min<.75?7:3.5);r.need[r.need.length-1].v=eur(min);return false };
  const E45=' This applies to a first permit from age 45. If the salary is lower, you must prove that you will have a sufficient pension later.';
- const Y45=r=>{ if(!m45||ger) return; if(off=='job') maos(r,S45,4868,E45); else { r.c.min=eur(4868);need(r,'s45','Salary of at least '+eur(4868)+' a month (from age 45)','The yearly salary must be at least '+pay(S45,4868)+'.'+E45,2)} };
+ const Y45=r=>{ if(!m45||ger) return; if(off=='job') maos(r,S45,4868,E45); else { r.c.min=both(S45,4868);need(r,'s45','Salary of at least '+eur(S45)+' a year (from age 45)','The yearly salary must be at least '+pay(S45,4868)+'.'+E45,2)} };
  const KASB=r=>{ 
   r.c.til=F=='tea'?'B2–C1':'B2';if(rec=='ful'&&de>=4) chk(r,'Licence to practise','Do you have a licence to practise (Berufsausübungserlaubnis) or a written promise of one? This profession usually requires it.');
   else { need(r,'rec','Licence to practise',(F=='med'?'Doctors, dentists, pharmacists and vets need a special licence. It usually requires German B2 and a professional language exam (C1).':F=='nur'?'Nurses need a special licence. It usually requires German B2, in some places B1.':F=='pha'?'Pharmacy assistants and lab technicians need a state licence. German B2 is usually required.':'Teachers and kindergarten teachers need a special licence. Schools usually ask for German C1 or C2, kindergartens for B2–C1.')+' The German name is Berufsausübungserlaubnis.',1.5+Math.max(0,CW[4]-CW[de]),ANER);r.lang=de<4?4:0; } };
@@ -414,7 +416,7 @@ function engine(a){
  const DIPT='You need a vocational diploma from at least 2 years of training or a university degree.', Y18='This route is open from age 18.'+(dip?'':' You will also need a diploma for it.');
  const OTA=r=>need(r,'ota','Written consent of your parents','Under 18 you need your parents\' written consent. It must also be settled in advance where and with whom you will live in Germany.',.3);
  
- const LOW=r=>{if(off=='job'&&sal&&sal<2530*12)need(r,'low','Very low salary: check the contract','In 2027 the legal minimum for a full-time job is about '+eur(2530)+' a month (40 hours a week, before tax). Your offer states less.',4)};
+ const LOW=r=>{if(off=='job'&&sal&&sal<2530*12)need(r,'low','Very low salary: check the contract','In 2027 the legal minimum wage for a full-time job is about '+eur(30370)+', or per month '+eur(2530)+' a month (40 hours a week, before tax). Your offer states less.',4)};
  const PSP='Pasport';
  let r;
 
@@ -484,7 +486,7 @@ function engine(a){
 
  
  const eq=deg&&!reg; 
- r=mk('fach','Job in your profession (skilled-worker visa)','Fachkraft, § 18a and § 18b',eq?'For people whose degree is rated equal to a German one: you do skilled work.':'For people whose diploma or degree is recognised in Germany: you work in a skilled job.',{til:STAR,off:'Job offer',dip:ger?'German diploma or degree':eq?'Equal to a German degree':'Must be recognised',dur:'Up to 4 years, can be extended'});
+ r=mk('fach','Job in your profession (skilled-worker visa)','Fachkraft, § 18a and § 18b',eq?'For people whose degree is rated equal to a German one: you do skilled work.':'For people whose diploma or degree is recognised in Germany: you work in a skilled job.',{til:STAR,off:'Job offer',dip:ger?'German diploma or degree':eq?'Degree equal to a German one':'Must be recognised',dur:'Up to 4 years, can be extended'});
  if(young) r.block=Y18; else if(!dip) r.block=DIPT;
  else{
   haveD(r);if(rec=='ful'&&!ger)have(r,'Recognised diploma');if(own&&has2)have(r,TN);
@@ -511,12 +513,12 @@ function engine(a){
   else if(rec=='par') need(r,'rec','Degree equal to a German one','Your degree is only partly recognised so far. The Blue Card requires it to be equal to a German one.',3,ANAB);
   else {haveD(r);chk(r,'Is your degree equal to a German one?',TENG,ANAB)}
   if(reg) KASB(r);
-  const low=acad||itx||a.when=='new', sum=low?48108.6:53100, mm=low?4010:4425;r.c.min=eur(mm);
+  const low=acad||itx||a.when=='new', sum=low?48108.6:53100, mm=low?4010:4425;r.c.min=both(sum,mm);
   const ext=a.when=='new'&&!acad&&!itx?' This is the lower limit. It applies because your degree is recent (no more than 3 years old).':low?' This is the lower limit: Germany lacks workers in this field. The job must be in this field too.':'';
   if(off=='job'){haveJ(r);maos(r,sum,mm,ext); if(own&&sal>=sum)r.cost-=.6;if(!itx) chk(r,'Does the job match your diploma or degree?','The job must match your degree.',null,own?.2:1.2);}
-  else need(r,'job','Job offer with a monthly salary of at least '+eur(Math.ceil(sum/12)),(itx?'A job offer that matches your experience':'A job offer that matches your degree')+'. Yearly salary of at least '+pay(sum,mm)+'.'+ext,3.2+(own||itx?0:.8),JOBS);
+  else need(r,'job','Job offer with a yearly salary of at least '+eur(sum),(itx?'A job offer that matches your experience':'A job offer that matches your degree')+'. Yearly salary of at least '+pay(sum,mm)+'.'+ext,3.2+(own||itx?0:.8),JOBS);
   if(!reg) amal(r,itx?'it':F);
-  if(m45&&!ger) r.note='The higher salary limit from age 45 ('+eur(4868)+') does not apply to the Blue Card. ';
+  if(m45&&!ger) r.note='The higher salary limit from age 45 (per year '+eur(S45)+') does not apply to the Blue Card. ';
   r.go=L('Our Blue Card calculator',HUB+'bluecard/en/');
  }
 
@@ -531,11 +533,11 @@ function engine(a){
  else{
   if(dip)haveD(r);have(r,TN,'At least 2 of these years must be within the last 5 years and proven with documents.');
   if(W!='it'&&rec=='unk') zab(r);
-  const T19=' If the employer pays under a collective agreement (Tarifvertrag), this limit doesn\'t apply.';r.c.min=eur(m45?4868:3983);
+  const T19=' If the employer pays under a collective agreement (Tarifvertrag), this limit doesn\'t apply.';r.c.min=m45?both(S45,4868):both(47790,3983);
   if(off=='job'){haveJ(r);
    if(m45) maos(r,S45,4868,E45); else maos(r,47790,3983,T19);
    chk(r,'Is it a skilled job?','The job must be skilled and match your experience. This route is not for unskilled work.',null,['oth','agr','sel','tex'].includes(W)?1:.3);}
-  else need(r,'job','Job offer with a monthly salary of at least '+eur(m45?4868:3983),'An offer for a skilled job that matches your experience. Yearly salary of at least '+(m45?pay(S45,4868)+'.'+E45:pay(47790,3983)+'.'+T19),3+(m45?1:0)+(['oth','agr','sel','tex'].includes(W)?1:0),JOBS);
+  else need(r,'job','Job offer with a yearly salary of at least '+eur(m45?S45:47790),'An offer for a skilled job that matches your experience. Yearly salary of at least '+(m45?pay(S45,4868)+'.'+E45:pay(47790,3983)+'.'+T19),3+(m45?1:0)+(['oth','agr','sel','tex'].includes(W)?1:0),JOBS);
   chk(r,'Proof of your experience','At least 2 years of the experience must be in the last 5 years and proven with documents.',null,.2);
   amal(r,W);
   r.go=L('Official conditions','https://digital.diplo.de/arbeitsaufnahme-berufserfahrung');
@@ -766,7 +768,7 @@ function engine(a){
   [['rec'],()=>({t:'Choose your profession on the official website below: it shows which authority to contact and which documents you need.',l:ANER})],
   [['job'],()=>({t:kd?'On the official job portal below, search for '+kd+'. The page is in German; your browser can translate it.':byDip?'Translate the profession on your diploma into German with a translator on your phone and search for that word on the official job portal below.':'Translate the name of your job into German with a translator on your phone and search for that word on the official job portal below.',l:JOBS})],
   [['aus'],()=>({t:'On the official portal below, search for a profession you like, for example “Pflegefachmann” (nurse) or “Elektroniker” (electrician). Your browser can translate the page.',l:AUSB})],
-  [['sal'],n=>({t:'Ask the employer whether the salary can be raised to at least '+n.v+' a month. Without that, this visa is usually not granted.'})],
+  [['sal'],n=>({t:'Ask the employer whether the salary can be raised to at least '+n.v+' a year. Without that, this visa is usually not granted.'})],
   [['low'],()=>({t:'Ask the employer in writing: how many hours a week will you work, and what is the hourly pay?'})],
   [['spon'],()=>({t:'Ask your sponsor to write to the authority in their town (Ausländerbehörde) and find out what income and documents a sponsor needs.'})],
   [['money'],()=>({t:'Talk to your family about the money or a sponsor. The account is opened in your name; you don\'t give the money to anyone.'})],
@@ -820,7 +822,7 @@ $('d2').onclick=$('d4').onclick=fresh;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 
 const lk=(l,c)=>{const own=l.u.startsWith(HUB)&&!window.PREVIEW,a=el('a',c,l.t+(c||own?'':'\u00a0↗'));a.href=l.u;if(!own){a.target='_blank';a.rel='noopener'}return a};
-const lab=(q,v)=>q.num?(v=='x'?q.skip:v+' '+q.unit):(opts(q,A).find(o=>o[0]==v)||[])[1];
+const lab=(q,v)=>q.num?(v=='x'?q.skip:q.k=='sal'?(A.salp=='m'?eur(+v)+' a month':eur(Math.round(v*1200)/100)+' a year'):v+' '+q.unit):(opts(q,A).find(o=>o[0]==v)||[])[1];
 
 const WORST={edu:'uni',colf:'fin',coly:'y2',att:'yes',unif:'bak',dde:'no',rec:'unk',job:'joth',wrk:'cra',yrs:'y2',de:'1',off:'no',fam:'uz',rel:'pa',par:'no',when:'old',lic:'b'};
 function total(){const c={...A};for(let n=0;n<60;n++){const v=flow(c),q=v[v.length-1];if(!q||c[q.k]!==undefined)return v.length;const o=q.num?null:opts(q,c);c[q.k]=q.num?(q.k=='age'?30:'x'):(o.find(x=>x[0]==WORST[q.k])||o[0])[0]}return 20}
@@ -848,15 +850,18 @@ function ask(focus){
  if(focus){T0=Date.now();window.scrollTo({top:$('quiz').offsetTop-12});$('qh').focus({preventScroll:true})}
 }
 
-function read(q,s){const a=q.k=='age',t=s.trim().toLowerCase();
- if(!a&&/\d\s*[-–—]\s*\d/.test(t))return[NaN,'Enter one amount, for example 3500. If you are not sure, enter the lower one.'];
- const c=t.replace(/[^\d.,]/g,'').replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,''),n=/^\d+$/.test(c)?+c:NaN;
- if(a&&n>1900&&n<2100)return[NaN,'Enter your age, not your year of birth.'];
- if(!a&&n>200000)return[NaN,'Enter the amount in euros, for example 3500.'];
- if(!a&&n>q.max)return[NaN,'This looks like a yearly salary. Enter the monthly amount: divide the yearly one by 12.'];
- return n>=TX(q.min,A)&&n<=q.max?[n,'']:[NaN,TX(q.err,A)]}
+function read(q,s){const a=q.k=='age',t=s.trim().toLowerCase(),y=A.salp!='m';
+ if(!a&&/\d\s*[-–—]\s*\d/.test(t))return[NaN,'Enter one amount. If you are not sure, enter the lower one.'];
+ const z=t.replace(/[^\d.,]/g,''),d=z.match(/[.,](\d{1,2})$/),c=z.replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,''),n=/^\d+$/.test(c)?+c+(!a&&d?+('0.'+d[1]):0):NaN;
+ if(a){if(n>1900&&n<2100)return[NaN,'Enter your age, not your year of birth.'];return n>=TX(q.min,A)&&n<=q.max?[n,'']:[NaN,TX(q.err,A)]}
+ if(n>400000)return[NaN,'Enter the amount in euros.'];
+ if(!(n>=q.min))return[NaN,q.err];
+ if(!y&&n>q.max)return[NaN,'This looks like a yearly salary. Press the “Per year” button.'];
+ if(y&&n<10000)return[NaN,'This looks like a monthly salary. Press the “Per month” button.'];
+ return[y?n/12:n,'']}
 function number(q){const f=el('div','nf'),w=el('div','num'),x=el('input'),e=el('p','err'),b=el('button','btn','Continue');
- x.type='text';x.inputMode='numeric';x.autocomplete='off';x.maxLength=20;x.placeholder=q.ph;x.setAttribute('aria-labelledby','qh');if(A[q.k]!==undefined&&A[q.k]!='x')x.value=A[q.k];
+ x.type='text';x.inputMode='numeric';x.autocomplete='off';x.maxLength=20;x.placeholder=q.ph;x.setAttribute('aria-labelledby','qh');if(A[q.k]!==undefined&&A[q.k]!='x')x.value=q.k!='sal'||A.salp=='m'?A[q.k]:Math.round(A.sal*1200)/100;
+ if(q.k=='sal'){const g=el('div','seg');g.setAttribute('role','group');g.setAttribute('aria-labelledby','qh');const set=p=>{A.salp=p;x.placeholder=p=='m'?q.ph2:q.ph;e.hidden=true;[...g.children].forEach((k,n)=>k.setAttribute('aria-pressed',String((n?'m':'y')==p)))};[['y','Per year'],['m','Per month']].forEach(([p,t])=>{const k=el('button',null,t);k.type='button';k.onclick=()=>{set(p);x.focus()};g.append(k)});f.append(g);set(A.salp||'y')}
  w.append(x,el('span',null,q.unit));e.hidden=true;e.setAttribute('role','alert');b.type='button';f.append(w,e,b);
  const go=()=>{const [n,m]=read(q,x.value);if(m){e.textContent=m;e.hidden=false;x.focus();return}x.blur();pick(q,n)};b.onclick=go;x.onkeydown=v=>{if(v.key=='Enter'){v.preventDefault();go()}};
  if(q.skip){const s=el('button','btn sec',q.skip);s.type='button';s.onclick=()=>pick(q,'x');f.append(s)}
@@ -901,8 +906,8 @@ function headline(o){const f=o.top[0];if(!f)return['No matching route found for 
  if(f.st=='near')return['Closest to your answers: '+f.t,'Not everything is ready yet. Below you see what you need.'];
  return['No route is ready yet, but you can start preparing',o.top.length>1?'The conditions of these routes are closest to your answers. Preparing for them takes time.':'The conditions of this route are closest to your answers. Preparing for it takes time.']}
 const okL=r=>+A.de&&![NOT,STAR,NOK,BYAGE].includes(r.c.til)&&!(r.id=='stu'&&A.off=='adm')?'Your level is enough':'–';
-const RW=[['Language',r=>r.c.til],['Time to learn the language',r=>r.lang?rng(+A.de||0,r.lang,43)+' months**':okL(r)],['What do you need to find first?',r=>r.c.off],['Lowest salary (per month, before tax)',r=>r.c.min],['Do you need money in an account?',r=>r.c.pul],['Diploma or other document',r=>r.c.dip],['How long can you stay?',r=>r.c.dur]];
-const SH=['Anerkennungs-partnerschaft','Şart-nomaga','şart-nomasi','обяза-телен','Предло-жение','доста-точная','предприя-тием','зачис-лении','Согла-шение','организа-цией','Англий-ский','англий-ский','Требо-вания','разре-шения','Универ-ситетский','organi-sation','Vo-cational','certif-icate','experi-ence','suffi-cient','recog-nition','Recog-nition','Admis-sion','admis-sion','Bache-lor','програм-мирование','recog-nised','Employ-ment','Restau-rant','поручи-тель','Подтвер-ждение','подгото-вительный','перево-дом','приглаше-ние','Пригла-шение','воло-нтёрство','Партнёр-ство','Partner-ship','partner-ship','доста-точно','кол-леджа','призна-ние','призна-ния','призна-нию','макси-мум','универ-ситета','свиде-тельство','зачис-ление','разре-шение','Подго-товка','подго-товки'].map(w=>[w.replace('-',''),w.replace('-','\u00AD')]);
+const RW=[['Language',r=>r.c.til],['Time to learn the language',r=>r.lang?rng(+A.de||0,r.lang,43)+' months**':okL(r)],['What do you need to find first?',r=>r.c.off],['Lowest salary (per year, before tax)',r=>r.c.min],['Do you need money in an account?',r=>r.c.pul],['Diploma or other document',r=>r.c.dip],['How long can you stay?',r=>r.c.dur]];
+const SH=['Anerkennungs-partnerschaft','Şart-nomaga','şart-nomasi','обяза-телен','Предло-жение','доста-точная','предприя-тием','зачис-лении','Согла-шение','организа-цией','Англий-ский','англий-ский','Требо-вания','разре-шения','Универ-ситетский','organi-sation','Vo-cational','certif-icate','experi-ence','suffi-cient','recog-nition','Recog-nition','Admis-sion','admis-sion','Bache-lor','програм-мирование','профес-сии','recog-nised','Employ-ment','Restau-rant','поручи-тель','Подтвер-ждение','подгото-вительный','перево-дом','приглаше-ние','Пригла-шение','воло-нтёрство','Партнёр-ство','Partner-ship','partner-ship','доста-точно','кол-леджа','призна-ние','призна-ния','призна-нию','макси-мум','универ-ситета','свиде-тельство','зачис-ление','разре-шение','Подго-товка','подго-товки'].map(w=>[w.replace('-',''),w.replace('-','\u00AD')]);
 const shy=x=>SH.reduce((s,[a,b])=>s.replace(a,b),String(x));
 function compare(top){const s=el('section','card'),t=el('table','cmp'),h=el('thead'),b=el('tbody'),tr=el('tr');s.append(el('h3','ch3','Compare the routes'));
  top.forEach((r,n)=>{const d=el('td','k'+(n+1));d.append(el('small',null,'Route '+(n+1)),document.createTextNode(shy(r.n)));tr.append(d)});h.append(tr);
@@ -918,7 +923,7 @@ function show(){used();T0=Date.now();const o=engine(A),R=$('res');home=false;hea
  if(o.ban)box('red','First check for an entry ban','While an entry ban is in force, you usually get no visa, even if you meet all other conditions. Ask the authority of the country that issued it, in writing, how long it lasts.','You can ask for a ban issued by Germany to be shortened or lifted. In a difficult case, contact a lawyer or an official advice centre.',lk({t:'Text of the law: § 11 (in German)',u:'https://www.gesetze-im-internet.de/aufenthg_2004/__11.html'}));
  if(o.ref)box('red','First read the reason for the refusal','You can apply again, but first solve the reason given in the refusal letter. Do not hide the refusal: the embassy sees earlier applications, and false information harms future visas too.','The refusal letter also states the deadline for going to court. It can be short, so in a difficult case contact a lawyer or an official advice centre.');
  if(o.mid)box('red','Don\'t pay an agent in advance!','For a job in Germany you need a written contract or an official offer. Without it, you can\'t apply for a visa for that job. An agent can\'t guarantee a visa.','Ask the agent for the employer\'s name and address and a written contract. If they refuse, it may be a scam.');
- if(o.lowpay)box('red','This salary is too low for a full-time job','In 2027 the minimum wage in Germany is €'+(14.6).toLocaleString(UZ?'de-DE':document.documentElement.lang=='en'?'en-US':'ru-RU',{minimumFractionDigits:2})+' an hour. For 40 hours a week that is about '+eur(2530)+' (before tax).','Check how many hours a week the contract states. Less than this for full-time work is illegal, and such an offer may be a scam.');
+ if(o.lowpay)box('red','This salary is too low for a full-time job','In 2027 the minimum wage in Germany is €'+(14.6).toLocaleString(UZ?'de-DE':document.documentElement.lang=='en'?'en-US':'ru-RU',{minimumFractionDigits:2})+' an hour. At 40 hours a week that is about '+eur(30370)+', or per month '+eur(2530)+' (before tax).','Check how many hours a week the contract states. Less than this for full-time work is illegal, and such an offer may be a scam.');
  if(o.farm){const j=A.off=='hlp';box('red',j?'Offer for an unskilled job: be careful!':'About seasonal farm work',(j?'Don\'t pay in advance! Germany usually gives no visa for this kind of unskilled work. ':'')+'Seasonal farm-work permits are currently only available to citizens of Georgia and Moldova.','A rare exception: short-term jobs of up to 8 months. Places are limited and only in companies with a collective agreement (Tarifvertrag). Harvest work is not included.',...(j?[]:['If someone asks for money in advance for a job, don\'t pay.']),lk({t:'Official information (in German)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/kurzzeitige-kontingentierte-beschaeftigung'}),el('br'),lk({t:'About seasonal work (in German)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/saisonarbeitskraefte-drittstaaten'}))}
  if(o.off2)box('red','About your offer',o.off2);
  if(o.gm)box('tip',A.goal=='any'?'':'About your goal',o.gm);

@@ -127,7 +127,8 @@ h1:focus{outline:none}
 .cmp{border-collapse:separate;border-spacing:4px 0}.cmp thead td{padding:8px 8px 10px;color:#06102f;border-radius:12px 12px 0 0;font-size:15px;line-height:1.25}.cmp thead small{display:block;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px;margin-bottom:2px}
 .k1{background:#6db1ff}.k2{background:#c9a2ff}.k3{background:#ff9fcf}
 .cmp tbody th{background:#070b26;color:#dbe6ff;border:0;border-radius:8px;padding:7px 10px;font-weight:700}
-.cmp td{-webkit-hyphens:auto;hyphens:auto}.cmp tbody td{padding:9px 8px 12px}.c1{background:rgba(109,177,255,.14)}.c2{background:rgba(201,162,255,.14)}.c3{background:rgba(255,159,207,.14)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.seg button{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 17px system-ui,sans-serif;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:#0b1033;border-color:var(--ink)}
+.cmp td{-webkit-hyphens:auto;hyphens:auto;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4;hyphenate-limit-chars:9 4 4}.cmp tbody td{padding:9px 8px 12px}.c1{background:rgba(109,177,255,.14)}.c2{background:rgba(201,162,255,.14)}.c3{background:rgba(255,159,207,.14)}
 .oth .ny{margin:6px 0 0;font-size:15.5px}.oth .h4{margin-top:12px}.oth .li li{font-size:15.5px}
 button.opt.go::before{display:none}
 @media(max-width:359px){.cmp{font-size:13.5px}.cmp thead td{font-size:13.5px;padding-left:6px;padding-right:4px}.cmp tbody td{padding-left:6px;padding-right:4px}}
@@ -309,7 +310,7 @@ const Q=[
   ['adm','Ha, universitetga qabul xati','','Universitet yoki Studienkolleg (tayyorlov kursi) xati.',a=>D(a).att||a.edu=='now'&&a.age>=17],
   ['fsj','Ha, köngillilik (volontyorlik) joyi','','FSJ, FÖJ yoki BFD dasturi böyiça kelişuv.',a=>a.age>=16&&a.edu!='now'],
   ['aup','Ha, au-pair oilasi bor','','Germaniyadagi oila sizni bolalariga qaraşga qabul qilgan.',a=>a.age>=18&&a.age<=26]]},
- {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'Bilmayman',q:'Taklifda oylik maoş qança?',n:'Soliqdan oldingi summa (brutto), yevroda.',ph:'Masalan: 3500',y:'Ayrim vizalarda eng kam maoş belgilangan.',err:'Oylik summani raqam bilan yozing, masalan 3500.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
+ {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'Bilmayman',q:'Taklifda qança maoş yozilgan?',n:'Soliqdan oldingi summa (brutto), yevroda. Avval yillik yoki oylik ekanini tanlang.',ph:'Masalan: 50000',ph2:'Masalan: 3500',y:'Ayrim vizalarda eng kam maoş belgilangan.',err:'Summani raqam bilan yozing.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
  {k:'mon',q:a=>a.age<18?'Germaniyada birinçi yil yaşaşingiz uçun oilangiz qança pul ajrata oladi?':'Germaniyada birinçi yil yaşaş uçun qança pulingiz bor?',n:'Oila yordami ham hisobga kiradi. Har xil viza har xil summa talab qiladi. Bu pulni heç kimga bermaysiz: u öz nomingizdagi maxsus hisobda turadi va har oy bir qismi sizga qaytadi.',y:'Öqiş va iş izlaş vizalarida yaşaşga pulingiz borligini isbotlaysiz. Iş yoki Ausbildung bilan borilganda bu köpinça kerak emas.',if:a=>!TEMP.includes(a.off)&&a.off&&a.edu!='g9'&&!(a.edu=='col'&&!D(a).dip&&a.att=='no'),o:[
   ['0','Hozirça yöq yoki 11 900 € dan kam','Pul isboti kerak bölmagan yöllar ham bor.','Köpçilikda şunday. Masalan, Ausbildung yoki iş bilan borilganda bu köpinça kerak emas.'],
   ['k','Pulim yetarli emas, lekin Germaniyada kafilim bor','U xarajatlaringizni qoplaşga rasman majburiyat oladi.','Kafil – Germaniyada yaşaydigan, yaxşi daromadli odam. U öz şahridagi idorada «Verpflichtungserklärung» degan hujjatni imzolaydi va xarajatlaringiz uçun qonun oldida javob beradi. Hujjat yetarlimi, buni elçixona hal qiladi.'],
@@ -345,6 +346,7 @@ const rng=(f,t,k)=>{const x=[0,1].map(i=>Math.max(1,Math.round((HR[t][i]-HR[f][i
 /* saytda izlaş uçun nemisça sözlar */
 const KW={med:'«Assistenzarzt» (mutaxassislikka öqiyotgan şifokor) yoki «Apotheker» (farmatsevt)',nur:'«Pflegefachkraft» (hamşira)',pha:'«PTA» (farmatsevt yordamçisi) yoki «Medizinischer Technologe» (laborant)',tea:'«Erzieher» (tarbiyaçi) yoki «Lehrer» (öqituvçi)',it:'«Softwareentwickler» (dasturçi) yoki «Systemadministrator» (tarmoq mutaxassisi)',eng:'«Ingenieur» (muhandis) yoki «Bauingenieur» (quriliş muhandisi)',sci:'«Chemiker» (kimyogar) yoki «Biologe» (biolog)',eco:'«Buchhalter» (buxgalter)',agr:'«Landwirt» (fermer) yoki «Agraringenieur» (agronom)',cra:'«Elektroniker» (elektrik), «Schweißer» (payvandçi) yoki «Maurer» (ğişt teruvçi)',gas:'«Koch» (oşpaz) yoki «Bäcker» (novvoy)',drv:'«Berufskraftfahrer» (haydovçi)',tex:'«Näher» (tikuvçi) yoki «Maschinenführer» (stanokçi)',sel:'«Buchhalter» (buxgalter) yoki «Verkäufer» (sotuvçi)'};
 const EC={};const eur=n=>EC[n]||(EC[n]=n.toLocaleString('de-DE',{minimumFractionDigits:n%1?2:0}).replace(/\./g,'\u00a0')+'\u00a0€');
+const both=(y,m)=>eur(y)+' (oyiga '+eur(m)+')';
 const pay=(y,m)=>eur(y)+' (2027, soliqdan oldin; oyiga taxminan '+eur(m)+')';
 
 const NOT='Şart emas', STAR='Şart emas*', NOK='Kerak emas', BYAGE='Yoşga qarab';
@@ -358,7 +360,7 @@ function engine(a){
  const y1=a.uniy=='u1',y2=a.uniy=='u2', s11=a.edu=='s11'||a.att=='yes'||uni&&a.unic!='yes', only=att&&!deg&&!s11; /* only: faqat kollej diplomi */
  const kolleg=!deg&&!(uni&&(s11?y1||y2:y2));
  const REG=['med','nur','pha','tea'], reg=REG.includes(F), acad=deg&&['med','nur','tea','it','eng','sci','agr'].includes(F);
- const itx=W=='it'&&(!deg||F!='it'&&has3), sal=a.sal&&a.sal!='x'?+a.sal*12:0, now=a.edu=='now', g9=!att&&!now;
+ const itx=W=='it'&&(!deg||F!='it'&&has3), sal=a.sal&&a.sal!='x'?Math.round(a.sal*1200)/100:0, now=a.edu=='now', g9=!att&&!now;
  /* şifokor uçun öqiş yoki Ausbildung emas, iş yöli: ordinatura şifoxonada iş bilan ötadi */
  const medT=deg&&F=='med'&&['study','voc'].includes(a.goal), G=medT?'work':a.goal;
  const goalR={work:['fach','blue','erf','aner','chan','drv','koch'],voc:['aus'],study:['stu'],year:['aup','fsj','kurs'],fam:['fam','elt','nik'],visit:['meh']}[G]||[];
@@ -402,12 +404,12 @@ function engine(a){
  const amal=(r,f)=>{ r.c.til=f=='it'&&en?NOT:STAR; if(de<3){ if(off=='job'){r.c.til=NOT;chk(r,'Nemis tili: işda kerak böladi',f=='it'?'Nemis tili qonunda şart emas. IT sohasida köpinça ingliz tili yetadi, lekin kundalik hayotda nemis tili kerak böladi.':'Nemis tili qonunda şart emas, lekin işda va kundalik hayotda kerak böladi.',KURS,.4)} else chk(r,'Nemis tili: iş topiş uçun',f=='it'?'Nemis tili qonunda şart emas. IT sohasida ingliz tili bilan ham iş topsa böladi, lekin nemis tili imkoniyatni oşiradi.':'Nemis tili qonunda şart emas, lekin iş topiş uçun amalda köpinça B1 atrofida kerak böladi.',KURS,f=='it'?(en?.4:1.2):(CW[3]-CW[de])*.75)} };
  /* maoş taklifi bilan solişturuv: min – yillik çegara */
  const S45=58410, m45=age>=45;
- const maos=(r,min,mm,ext)=>{ const T='kamida '+pay(min,mm);r.c.min=eur(Math.ceil(min/12));
+ const maos=(r,min,mm,ext)=>{ const T='kamida '+pay(min,mm);r.c.min=both(min,mm);
   if(!sal) {chk(r,'Maoş yetarlimi?','Yillik maoş '+T+' bölişi kerak.'+ext);return true}
   if(sal>=min) {have(r,'Maoş yetarli','Yillik maoş '+T+' bölişi kerak. Taklifingiz bundan kam emas.');return true}
-  need(r,'sal','Maoş oyiga kamida '+eur(Math.ceil(min/12))+' (sizda '+eur(+a.sal)+')','Taklifdagi maoş yiliga '+eur(sal)+', kerak esa '+T+'.'+ext+' Iş beruvçi bilan maoş haqida gaplaşib köring.',sal/min<.75?7:3.5);r.need[r.need.length-1].v=eur(Math.ceil(min/12));return false };
+  need(r,'sal','Maoş yiliga kamida '+eur(min)+' (sizda '+eur(sal)+')','Taklifdagi maoş yiliga '+eur(sal)+', kerak esa '+T+'.'+ext+' Iş beruvçi bilan maoş haqida gaplaşib köring.',sal/min<.75?7:3.5);r.need[r.need.length-1].v=eur(min);return false };
  const E45=' 45 yoşdan boşlab birinçi ruxsat uçun şunday talab bor. Maoş kamroq bölsa, keyin yetarli pensiya olişingizni isbotlaysiz.';
- const Y45=r=>{ if(!m45||ger) return; if(off=='job') maos(r,S45,4868,E45); else { r.c.min=eur(4868);need(r,'s45','Maoş oyiga kamida '+eur(4868)+' (45 yoşdan)','Yillik maoş kamida '+pay(S45,4868)+' bölişi kerak.'+E45,2)} };
+ const Y45=r=>{ if(!m45||ger) return; if(off=='job') maos(r,S45,4868,E45); else { r.c.min=both(S45,4868);need(r,'s45','Maoş yiliga kamida '+eur(S45)+' (45 yoşdan)','Yillik maoş kamida '+pay(S45,4868)+' bölişi kerak.'+E45,2)} };
  const KASB=r=>{ /* şifokor, hamşira, farmatsevt, öqituvçi ruxsati */
   r.c.til=F=='tea'?'B2–C1':'B2';if(rec=='ful'&&de>=4) chk(r,'Kasb ruxsati','Kasb bilan şuğullaniş ruxsati (Berufsausübungserlaubnis) yoki uning yozma vaʼdasi bormi? Bu kasbda u odatda şart.');
   else { need(r,'rec','Kasb ruxsati',(F=='med'?'Şifokor, stomatolog, farmatsevt va veterinarlarga alohida ruxsat kerak. Odatda nemis tili B2 va kasbiy til imtihoni (C1) söraladi.':F=='nur'?'Hamşiralarga alohida ruxsat kerak. Odatda nemis tili B2, ayrim yerlarda B1 söraladi.':F=='pha'?'Farmatsevt yordamçisi va laborantlarga davlat ruxsati kerak. Odatda nemis tili B2 söraladi.':'Öqituvçi va tarbiyaçilarga alohida ruxsat kerak. Maktabda odatda nemis tili C1 yoki C2, boğçada B2–C1 söraladi.')+' Nemisça nomi: Berufsausübungserlaubnis.',1.5+Math.max(0,CW[4]-CW[de]),ANER);r.lang=de<4?4:0; } };
@@ -415,7 +417,7 @@ function engine(a){
  const DIPT='Kamida 2 yil öqib olingan kasb diplomi yoki oliy maʼlumot diplomi kerak.', Y18='Bu yöl 18 yoşdan oçiladi.'+(dip?'':' Unga diplom ham kerak böladi.');
  const OTA=r=>need(r,'ota','Ota-onaning yozma roziligi','18 yoşga tölmaganlarga ota-onaning yozma roziligi kerak. Germaniyada kim bilan va qayerda yaşaşingiz ham oldindan hal qilinadi.',.3);
  /* qonuniy eng kam ish haqidan past maoş: 2027-yilda 14,60 € x 40 soat = taxminan 2 530 € */
- const LOW=r=>{if(off=='job'&&sal&&sal<2530*12)need(r,'low','Maoş juda kam: şartnomani tekşiring','2027-yilda töliq iş kuni uçun qonuniy eng kam maoş oyiga taxminan '+eur(2530)+' (haftasiga 40 soat, soliqdan oldin). Taklifda bundan kam yozilgan.',4)};
+ const LOW=r=>{if(off=='job'&&sal&&sal<2530*12)need(r,'low','Maoş juda kam: şartnomani tekşiring','2027-yilda töliq iş kuni uçun qonuniy eng kam maoş yiliga taxminan '+eur(30370)+', oyiga '+eur(2530)+' (haftasiga 40 soat, soliqdan oldin). Taklifda bundan kam yozilgan.',4)};
  const PSP='Pasport';
  let r;
 
@@ -485,7 +487,7 @@ function engine(a){
 
  /* 2 mutaxassis */
  const eq=deg&&!reg; /* reglamentsiz oliy diplom: "tan oldiriş" emas, "teng deb baholaniş" */
- r=mk('fach','Kasb böyiça iş (mutaxassis vizasi)','Fachkraft, § 18a va § 18b',eq?'Universitet diplomi nemis diplomiga teng deb baholanganlar uçun: malakali işda işlaysiz.':'Diplomi Germaniyada tan olinganlar uçun: malakali işda işlaysiz.',{til:STAR,off:'Iş taklifi',dip:ger?'Germaniya diplomi':eq?'Nemis diplomiga teng':'Tan olingan bölsin',dur:'4 yilgaça, uzaytirsa böladi'});
+ r=mk('fach','Kasb böyiça iş (mutaxassis vizasi)','Fachkraft, § 18a va § 18b',eq?'Universitet diplomi nemis diplomiga teng deb baholanganlar uçun: malakali işda işlaysiz.':'Diplomi Germaniyada tan olinganlar uçun: malakali işda işlaysiz.',{til:STAR,off:'Iş taklifi',dip:ger?'Germaniya diplomi':eq?'Oliy diplom, nemis diplomiga teng':'Tan olingan bölsin',dur:'4 yilgaça, uzaytirsa böladi'});
  if(young) r.block=Y18; else if(!dip) r.block=DIPT;
  else{
   haveD(r);if(rec=='ful'&&!ger)have(r,'Diplom tan olingan');if(own&&has2)have(r,TN);
@@ -512,12 +514,12 @@ function engine(a){
   else if(rec=='par') need(r,'rec','Diplom nemis diplomiga teng bölişi','Hozirça diplomingiz qisman tan olingan. Blue Card uçun u nemis diplomiga teng bölişi kerak.',3,ANAB);
   else {haveD(r);chk(r,'Diplom nemis diplomiga tengmi?',TENG,ANAB)}
   if(reg) KASB(r);
-  const low=acad||itx||a.when=='new', sum=low?48108.6:53100, mm=low?4010:4425;r.c.min=eur(mm);
+  const low=acad||itx||a.when=='new', sum=low?48108.6:53100, mm=low?4010:4425;r.c.min=both(sum,mm);
   const ext=a.when=='new'&&!acad&&!itx?' Bu pasaytirilgan çegara: diplomingiz yangi (3 yildan oşmagan).':low?' Bu pasaytirilgan çegara: Germaniyada bu sohada odam yetişmaydi. Iş ham şu sohada bölişi kerak.':'';
   if(off=='job'){haveJ(r);maos(r,sum,mm,ext); if(own&&sal>=sum)r.cost-=.6;if(!itx) chk(r,'Iş diplomga mosmi?','Taklif qilingan iş diplomingizga mos kelişi kerak.',null,own?.2:1.2);}
-  else need(r,'job','Iş taklifi, maoşi oyiga kamida '+eur(Math.ceil(sum/12)),(itx?'Tajribangizga':'Diplomingizga')+' mos iş taklifi. Yillik maoş kamida '+pay(sum,mm)+'.'+ext,3.2+(own||itx?0:.8),JOBS);
+  else need(r,'job','Iş taklifi, maoşi yiliga kamida '+eur(sum),(itx?'Tajribangizga':'Diplomingizga')+' mos iş taklifi. Yillik maoş kamida '+pay(sum,mm)+'.'+ext,3.2+(own||itx?0:.8),JOBS);
   if(!reg) amal(r,itx?'it':F);
-  if(m45&&!ger) r.note='45 yoşdan keyingi yuqori maoş talabi ('+eur(4868)+') Blue Cardga tegişli emas. ';
+  if(m45&&!ger) r.note='45 yoşdan keyingi yuqori maoş talabi (yiliga '+eur(S45)+') Blue Cardga tegişli emas. ';
   r.go=L('Blue Card kalkulyatorimiz',HUB+'bluecard/');
  }
 
@@ -532,11 +534,11 @@ function engine(a){
  else{
   if(dip)haveD(r);have(r,TN,'Kamida 2 yili oxirgi 5 yil içida bölişi va hujjat bilan isbotlanişi kerak.');
   if(W!='it'&&rec=='unk') zab(r);
-  const T19=' Iş beruvçi jamoa kelişuvi (Tarifvertrag) böyiça maoş tölasa, bu çegara yöq.';r.c.min=eur(m45?4868:3983);
+  const T19=' Iş beruvçi jamoa kelişuvi (Tarifvertrag) böyiça maoş tölasa, bu çegara yöq.';r.c.min=m45?both(S45,4868):both(47790,3983);
   if(off=='job'){haveJ(r);
    if(m45) maos(r,S45,4868,E45); else maos(r,47790,3983,T19);
    chk(r,'Iş malakalimi?','Iş malakali bölişi va tajribangizga mos kelişi kerak. Yordamçi iş uçun bu yöl mos emas.',null,['oth','agr','sel','tex'].includes(W)?1:.3);}
-  else need(r,'job','Iş taklifi, maoşi oyiga kamida '+eur(m45?4868:3983),'Tajribangizga mos malakali iş taklifi. Yillik maoş kamida '+(m45?pay(S45,4868)+'.'+E45:pay(47790,3983)+'.'+T19),3+(m45?1:0)+(['oth','agr','sel','tex'].includes(W)?1:0),JOBS);
+  else need(r,'job','Iş taklifi, maoşi yiliga kamida '+eur(m45?S45:47790),'Tajribangizga mos malakali iş taklifi. Yillik maoş kamida '+(m45?pay(S45,4868)+'.'+E45:pay(47790,3983)+'.'+T19),3+(m45?1:0)+(['oth','agr','sel','tex'].includes(W)?1:0),JOBS);
   chk(r,'Tajriba hujjatlari','Tajribaning kamida 2 yili oxirgi 5 yil içida bölişi va hujjat bilan isbotlanişi kerak.',null,.2);
   amal(r,W);
   r.go=L('Rasmiy şartlar (ingliz tilida)','https://digital.diplo.de/arbeitsaufnahme-berufserfahrung');
@@ -767,7 +769,7 @@ function engine(a){
   [['rec'],()=>({t:'Quyidagi rasmiy saytda kasbingizni tanlang: u qaysi idoraga yozişni va qanday hujjat kerakligini körsatadi.',l:ANER})],
   [['job'],()=>({t:kd?'Quyidagi rasmiy iş saytida qidiruvga '+kd+' deb yozing. Sahifa nemisça, brauzerda tarjima qilsa böladi.':byDip?'Diplomingizdagi kasb nomini telefondagi tarjimonda nemisçaga ögiring va şu sözni quyidagi rasmiy iş saytida qidiruvga yozing.':'Kasbingiz nomini telefondagi tarjimonda nemisçaga ögiring va şu sözni quyidagi rasmiy iş saytida qidiruvga yozing.',l:JOBS})],
   [['aus'],()=>({t:'Quyidagi rasmiy saytda qiziqqan kasbingizni izlang, masalan «Pflegefachmann» (hamşira) yoki «Elektroniker» (elektrik). Sahifani brauzerda tarjima qilsa böladi.',l:AUSB})],
-  [['sal'],n=>({t:'Iş beruvçidan maoşni oyiga kamida '+n.v+' ga oşiriş mumkinligini sörang. Usiz bu viza odatda berilmaydi.'})],
+  [['sal'],n=>({t:'Iş beruvçidan maoşni yiliga kamida '+n.v+' ga oşiriş mumkinligini sörang. Usiz bu viza odatda berilmaydi.'})],
   [['low'],()=>({t:'Iş beruvçidan yozma sörang: haftasiga neça soat işlaysiz va soatiga qança tölanadi?'})],
   [['spon'],()=>({t:'Yaqiningizdan öz şahridagi idoraga (Ausländerbehörde) yozib, kafillik uçun qanday daromad va hujjat kerakligini söraşini iltimos qiling.'})],
   [['money'],()=>({t:'Pul yoki rasmiy kafil masalasini oilangiz bilan hisoblab çiqing. Hisob öz nomingizda oçiladi, pulni heç kimga bermaysiz.'})],
@@ -821,7 +823,7 @@ $('d2').onclick=$('d4').onclick=fresh;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 /* öz kalkulyatorlarimiz şu oynada, boşqa saytlar yangi oynada oçiladi */
 const lk=(l,c)=>{const own=l.u.startsWith(HUB)&&!window.PREVIEW,a=el('a',c,l.t+(c||own?'':'\u00a0↗'));a.href=l.u;if(!own){a.target='_blank';a.rel='noopener'}return a};
-const lab=(q,v)=>q.num?(v=='x'?q.skip:v+' '+q.unit):(opts(q,A).find(o=>o[0]==v)||[])[1];
+const lab=(q,v)=>q.num?(v=='x'?q.skip:q.k=='sal'?(A.salp=='m'?eur(+v)+' oyiga':eur(Math.round(v*1200)/100)+' yiliga'):v+' '+q.unit):(opts(q,A).find(o=>o[0]==v)||[])[1];
 /* taxminan neçta savol böladi: eng uzun yöl böyiça, son keyin faqat kamayadi */
 const WORST={edu:'uni',colf:'fin',coly:'y2',att:'yes',unif:'bak',dde:'no',rec:'unk',job:'joth',wrk:'cra',yrs:'y2',de:'1',off:'no',fam:'uz',rel:'pa',par:'no',when:'old',lic:'b'};
 function total(){const c={...A};for(let n=0;n<60;n++){const v=flow(c),q=v[v.length-1];if(!q||c[q.k]!==undefined)return v.length;const o=q.num?null:opts(q,c);c[q.k]=q.num?(q.k=='age'?30:'x'):(o.find(x=>x[0]==WORST[q.k])||o[0])[0]}return 20}
@@ -848,16 +850,19 @@ function ask(focus){
  $('back').hidden=false;$('back').textContent=editing&&!v.some(x=>A[x.k]===undefined)?'← Natijaga qaytiş':'← Orqaga';
  if(focus){T0=Date.now();window.scrollTo({top:$('quiz').offsetTop-12});$('qh').focus({preventScroll:true})}
 }
-/* yozilgan matndan son: "23 yosh", "3.500", "3500 brutto" ham tuşuniladi */
-function read(q,s){const a=q.k=='age',t=s.trim().toLowerCase();
- if(!a&&/\d\s*[-–—]\s*\d/.test(t))return[NaN,'Bitta summa yozing, masalan 3500. Aniq bölmasa, kiçiğini yozing.'];
- const c=t.replace(/[^\d.,]/g,'').replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,''),n=/^\d+$/.test(c)?+c:NaN;
- if(a&&n>1900&&n<2100)return[NaN,'Tuğilgan yilingizni emas, yoşingizni yozing.'];
- if(!a&&n>200000)return[NaN,'Summani yevroda yozing, masalan 3500.'];
- if(!a&&n>q.max)return[NaN,'Bu yillik maoşga öxşaydi. Oylik summani yozing: yillik summani 12 ga böling.'];
- return n>=TX(q.min,A)&&n<=q.max?[n,'']:[NaN,TX(q.err,A)]}
+/* yozilgan matndan son: "23 yosh", "50.000", "48 108,60 brutto" ham tuşuniladi; maoş A.salp: y – yiliga, m – oyiga, saqlanadigan qiymat har doim oylik */
+function read(q,s){const a=q.k=='age',t=s.trim().toLowerCase(),y=A.salp!='m';
+ if(!a&&/\d\s*[-–—]\s*\d/.test(t))return[NaN,'Bitta summa yozing. Aniq bölmasa, kiçiğini yozing.'];
+ const z=t.replace(/[^\d.,]/g,''),d=z.match(/[.,](\d{1,2})$/),c=z.replace(/[.,]\d{1,2}$/,'').replace(/[.,]/g,''),n=/^\d+$/.test(c)?+c+(!a&&d?+('0.'+d[1]):0):NaN;
+ if(a){if(n>1900&&n<2100)return[NaN,'Tuğilgan yilingizni emas, yoşingizni yozing.'];return n>=TX(q.min,A)&&n<=q.max?[n,'']:[NaN,TX(q.err,A)]}
+ if(n>400000)return[NaN,'Summani yevroda yozing.'];
+ if(!(n>=q.min))return[NaN,q.err];
+ if(!y&&n>q.max)return[NaN,'Bu yillik maoşga öxşaydi. «Yiliga» tugmasini bosing.'];
+ if(y&&n<10000)return[NaN,'Bu oylik maoşga öxşaydi. «Oyiga» tugmasini bosing.'];
+ return[y?n/12:n,'']}
 function number(q){const f=el('div','nf'),w=el('div','num'),x=el('input'),e=el('p','err'),b=el('button','btn','Davom etiş');
- x.type='text';x.inputMode='numeric';x.autocomplete='off';x.maxLength=20;x.placeholder=q.ph;x.setAttribute('aria-labelledby','qh');if(A[q.k]!==undefined&&A[q.k]!='x')x.value=A[q.k];
+ x.type='text';x.inputMode='numeric';x.autocomplete='off';x.maxLength=20;x.placeholder=q.ph;x.setAttribute('aria-labelledby','qh');if(A[q.k]!==undefined&&A[q.k]!='x')x.value=q.k!='sal'||A.salp=='m'?A[q.k]:Math.round(A.sal*1200)/100;
+ if(q.k=='sal'){const g=el('div','seg');g.setAttribute('role','group');g.setAttribute('aria-labelledby','qh');const set=p=>{A.salp=p;x.placeholder=p=='m'?q.ph2:q.ph;e.hidden=true;[...g.children].forEach((k,n)=>k.setAttribute('aria-pressed',String((n?'m':'y')==p)))};[['y','Yiliga'],['m','Oyiga']].forEach(([p,t])=>{const k=el('button',null,t);k.type='button';k.onclick=()=>{set(p);x.focus()};g.append(k)});f.append(g);set(A.salp||'y')}
  w.append(x,el('span',null,q.unit));e.hidden=true;e.setAttribute('role','alert');b.type='button';f.append(w,e,b);
  const go=()=>{const [n,m]=read(q,x.value);if(m){e.textContent=m;e.hidden=false;x.focus();return}x.blur();pick(q,n)};b.onclick=go;x.onkeydown=v=>{if(v.key=='Enter'){v.preventDefault();go()}};
  if(q.skip){const s=el('button','btn sec',q.skip);s.type='button';s.onclick=()=>pick(q,'x');f.append(s)}
@@ -902,8 +907,8 @@ function headline(o){const f=o.top[0];if(!f)return['Javoblaringiz böyiça mos y
  if(f.st=='near')return['Javoblaringizga köra eng yaqin yöl: '+f.t,'Hozirça hammasi tayyor emas. Nima kerakligini quyida yozdik.'];
  return['Tayyor yöl hozirça yöq, lekin tayyorgarlikni boşlaşingiz mumkin',o.top.length>1?'Quyidagi yöllarning şartlari javoblaringizga eng yaqin. Ularga vaqt kerak böladi.':'Quyidagi yölning şartlari javoblaringizga eng yaqin. Unga vaqt kerak böladi.']}
 const okL=r=>+A.de&&![NOT,STAR,NOK,BYAGE].includes(r.c.til)&&!(r.id=='stu'&&A.off=='adm')?'Darajangiz yetadi':'–';
-const RW=[['Til',r=>r.c.til],['Til örganişga ketadigan vaqt',r=>r.lang?rng(+A.de||0,r.lang,43)+' oy**':okL(r)],['Oldindan nima topiş kerak?',r=>r.c.off],['Eng kam maoş (oyiga, soliqdan oldin)',r=>r.c.min],['Hisobda pul kerakmi?',r=>r.c.pul],['Diplom yoki boşqa hujjat',r=>r.c.dip],['Qança vaqt qoliş mumkin?',r=>r.c.dur]];
-const SH=['Anerkennungs-partnerschaft','Şart-nomaga','şart-nomasi','обяза-телен','Предло-жение','доста-точная','предприя-тием','зачис-лении','Согла-шение','организа-цией','Англий-ский','англий-ский','Требо-вания','разре-шения','Универ-ситетский','organi-sation','Vo-cational','certif-icate','experi-ence','suffi-cient','recog-nition','Recog-nition','Admis-sion','admis-sion','Bache-lor','програм-мирование','recog-nised','Employ-ment','Restau-rant','поручи-тель','Подтвер-ждение','подгото-вительный','перево-дом','приглаше-ние','Пригла-шение','воло-нтёрство','Партнёр-ство','Partner-ship','partner-ship','доста-точно','кол-леджа','призна-ние','призна-ния','призна-нию','макси-мум','универ-ситета','свиде-тельство','зачис-ление','разре-шение','Подго-товка','подго-товки'].map(w=>[w.replace('-',''),w.replace('-','\u00AD')]);
+const RW=[['Til',r=>r.c.til],['Til örganişga ketadigan vaqt',r=>r.lang?rng(+A.de||0,r.lang,43)+' oy**':okL(r)],['Oldindan nima topiş kerak?',r=>r.c.off],['Eng kam maoş (yiliga, soliqdan oldin)',r=>r.c.min],['Hisobda pul kerakmi?',r=>r.c.pul],['Diplom yoki boşqa hujjat',r=>r.c.dip],['Qança vaqt qoliş mumkin?',r=>r.c.dur]];
+const SH=['Anerkennungs-partnerschaft','Şart-nomaga','şart-nomasi','обяза-телен','Предло-жение','доста-точная','предприя-тием','зачис-лении','Согла-шение','организа-цией','Англий-ский','англий-ский','Требо-вания','разре-шения','Универ-ситетский','organi-sation','Vo-cational','certif-icate','experi-ence','suffi-cient','recog-nition','Recog-nition','Admis-sion','admis-sion','Bache-lor','програм-мирование','профес-сии','recog-nised','Employ-ment','Restau-rant','поручи-тель','Подтвер-ждение','подгото-вительный','перево-дом','приглаше-ние','Пригла-шение','воло-нтёрство','Партнёр-ство','Partner-ship','partner-ship','доста-точно','кол-леджа','призна-ние','призна-ния','призна-нию','макси-мум','универ-ситета','свиде-тельство','зачис-ление','разре-шение','Подго-товка','подго-товки'].map(w=>[w.replace('-',''),w.replace('-','\u00AD')]);
 const shy=x=>SH.reduce((s,[a,b])=>s.replace(a,b),String(x));
 function compare(top){const s=el('section','card'),t=el('table','cmp'),h=el('thead'),b=el('tbody'),tr=el('tr');s.append(el('h3','ch3','Yöllarni soliştiring'));
  top.forEach((r,n)=>{const d=el('td','k'+(n+1));d.append(el('small',null,(n+1)+'-yöl'),document.createTextNode(shy(r.n)));tr.append(d)});h.append(tr);
@@ -919,7 +924,7 @@ function show(){used();T0=Date.now();const o=engine(A),R=$('res');home=false;hea
  if(o.ban)box('red','Avval kiriş taqiqini aniqlang','Kiriş taqiqi amalda bölsa, boşqa hamma şart bajarilgan bölsa ham, viza odatda berilmaydi. Taqiqni qaysi davlat qöygan bölsa, uning muddatini öşa davlat idorasidan yozma sörang.','Germaniya qöygan taqiqni qisqartirişni yoki bekor qilişni sörab ariza beriş mumkin. Murakkab holatda advokat yoki rasmiy maslahat markaziga murojaat qiling.',lk({t:'Qonun matni: § 11 (nemis tilida)',u:'https://www.gesetze-im-internet.de/aufenthg_2004/__11.html'}));
  if(o.ref)box('red','Avval rad xatidagi sababni öqing','Yangi ariza beriş mumkin, lekin avval rad xatida yozilgan sababni bartaraf etiş kerak. Rad etilganini yaşirmang: elçixona eski arizalarni köradi, notöğri maʼlumot esa keyingi vizalarga ham xalaqit beradi.','Rad xatida sudga murojaat qiliş muddati ham yoziladi. U qisqa bölişi mumkin, şuning uçun murakkab holatda advokat yoki rasmiy maslahat markaziga murojaat qiling.');
  if(o.mid)box('red','Vositaçiga oldindan pul bermang!','Germaniyadagi iş uçun yozma şartnoma yoki rasmiy taklif xati böladi. U bölmasa, viza arizasi ham bölmaydi. Elçixona vositaçilar bilan işlamaydi.','Vositaçidan iş beruvçining nomini, manzilini va yozma şartnomani sörang. Bermasa, bu aldov bölişi mumkin.');
- if(o.lowpay)box('red','Bu maoş töliq iş kuni uçun juda kam','2027-yilda Germaniyada eng kam iş haqi soatiga '+(14.6).toLocaleString(UZ?'de-DE':document.documentElement.lang=='en'?'en-US':'ru-RU',{minimumFractionDigits:2})+' €. Haftasiga 40 soatga bu oyiga taxminan '+eur(2530)+' (soliqdan oldin).','Şartnomada haftasiga neça soat yozilganini tekşiring. Töliq iş kuniga bundan kam maoş qonuniy emas, bunday taklif aldov ham bölişi mumkin.');
+ if(o.lowpay)box('red','Bu maoş töliq iş kuni uçun juda kam','2027-yilda Germaniyada eng kam iş haqi soatiga '+(14.6).toLocaleString(UZ?'de-DE':document.documentElement.lang=='en'?'en-US':'ru-RU',{minimumFractionDigits:2})+' €. Haftasiga 40 soatga bu yiliga taxminan '+eur(30370)+', oyiga '+eur(2530)+' (soliqdan oldin).','Şartnomada haftasiga neça soat yozilganini tekşiring. Töliq iş kuniga bundan kam maoş qonuniy emas, bunday taklif aldov ham bölişi mumkin.');
  if(o.farm){const j=A.off=='hlp';box('red',j?'Oddiy iş taklifi: ehtiyot böling!':'Fermada mavsumiy iş haqida',(j?'Oldindan pul bermang! Bunday yordamçi iş uçun Germaniya odatda viza bermaydi. ':'')+'Dala işiga mavsumiy ruxsat hozir faqat Gruziya va Moldova fuqarolariga beriladi.','Kamdan-kam istisno: 8 oygaça qisqa muddatli iş. Joylar soni çeklangan, faqat jamoa kelişuvi (Tarifvertrag) bor korxonalarda. Hosil yiğiş bunga kirmaydi.',...(j?[]:['Iş uçun oldindan pul söraşsa, bermang.']),lk({t:'Rasmiy maʼlumot (nemis tilida)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/kurzzeitige-kontingentierte-beschaeftigung'}),el('br'),lk({t:'Mavsumiy iş haqida (nemis tilida)',u:'https://www.arbeitsagentur.de/unternehmen/fachkraefte-ausland/saisonarbeitskraefte-drittstaaten'}))}
  if(o.off2)box('red','Taklifingiz haqida',o.off2);
  if(o.gm)box('tip',A.goal=='any'?'':'Siz tanlagan maqsad haqida',o.gm);
