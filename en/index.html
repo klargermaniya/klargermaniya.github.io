@@ -198,10 +198,12 @@ const PERM=[
   ['std','Visa for studying, Ausbildung or job search','','A student, someone doing an Ausbildung or someone with a Chancenkarte.'],
   ['unk','I don\'t know or other','','Ask them what is written on the card.']];
 const KPER=[
-  ['new','Skilled-worker permit or Blue Card','First issued on or after 1 March 2024','Your son or daughter is over 18 and works in their profession. The card says § 18a, § 18b, § 18g, § 19c Abs. 2 or “Blaue Karte EU”.'],
+  ['new','Skilled-worker permit or Blue Card','First issued on or after 1 March 2024','Your son or daughter is over 18 and works in their profession. The card says § 18a, § 18b, § 18g, § 19c Abs. 2 or “Blaue Karte EU”.',a=>a.age>=36],
   ['kid','Under 18 and a German citizen','','For example, a child with one German parent.'],
   ['oth','Another document or an older permit','','For example a study visa, Ausbildung, a permanent permit or a German passport.'],
   ['unk','I don\'t know','','Ask them what is written on the card.']];
+
+const PROF=a=>D(a).dip||!!a.wrk&&a.wrk!='wnon';
 const YN=(y,n)=>[['yes',y||'Yes'],['no',n||'No']];
 
 const Q=[
@@ -271,7 +273,7 @@ const Q=[
   ['new','0–3 years ago','','Check the date on your degree.'],['old','More than 3 years ago','','Check the date on your degree.',a=>a.age>=(a.unif=='mag'?25:24)]]},
  {k:'dde',q:'Where did you get your diploma or degree?',y:'A diploma from Germany does not need recognition.',if:a=>D(a).dip,o:[
   ['no','Outside Germany','','If you studied outside Germany.'],
-  ['de','In Germany','','From a German university or after an Ausbildung.']]},
+  ['de','In Germany','','From a German university or after an Ausbildung.',a=>a.age>=(D(a).deg?21:19)]]},
  {k:'rec',q:'Has a German authority already checked your diploma or degree and sent you an official answer?',n:'Most people don\'t have this answer yet. That is quite usual.',y:'With such an answer, some visas are easier to get.',if:a=>D(a).dip&&a.dde=='no',o:[
   ['unk','No, or I don\'t know','','If you haven\'t applied yet or are waiting for the answer.'],
   ['par','Yes, partly recognised','','The letter says “teilweise Gleichwertigkeit”: a part is missing.'],
@@ -303,10 +305,10 @@ const Q=[
  {k:'off',q:'Do you already have a written offer from Germany?',n:'Spoken promises and an agent\'s words don\'t count.',y:'For many routes a written offer is the main condition. An offer for unskilled work usually doesn\'t help.',o:[
   ['no','No','','Most people choose this. No problem.'],
   ['mid','An agent promises me a job, but there is no contract','','Someone you know, an agency or someone online says they will find you a job.',a=>a.age>=17],
-  ['job','Yes, a skilled job','','A contract or official letter. The job needs a trade or degree: nurse, engineer, skilled worker, programmer. Professional athletes, artists and religious workers choose this too.',a=>a.age>=18],
-  ['hlp','Yes, an unskilled job','','Work that needs no training: warehouse, cleaning, farm work, factory helper.',a=>a.age>=18],
-  ['aus','Yes, an Ausbildung place','','A training contract with a company.',a=>a.edu!='now'||a.age>=16],
-  ['adm','Yes, a university admission letter','','A letter from a university or a Studienkolleg (preparatory course).',a=>D(a).att||a.edu=='now'&&a.age>=17],
+  ['job','Yes, a skilled job','','A contract or official letter. The job needs a trade or degree: nurse, engineer, skilled worker, programmer. Professional athletes, artists and religious workers choose this too.',a=>a.age>=18&&PROF(a)],
+  ['hlp','Yes, an unskilled job','','Work that needs no training: warehouse, cleaning, farm work, factory helper.',a=>a.age>=18&&!['year','study'].includes(a.goal)],
+  ['aus','Yes, an Ausbildung place','','A training contract with a company.',a=>a.goal!='year'&&(a.edu!='now'||a.age>=16)],
+  ['adm','Yes, a university admission letter','','A letter from a university or a Studienkolleg (preparatory course).',a=>a.goal!='year'&&(D(a).att||a.edu=='now'&&a.age>=17)],
   ['fsj','Yes, a volunteering place','','An agreement under the FSJ, FÖJ or BFD programme.',a=>a.age>=16&&a.edu!='now'],
   ['aup','Yes, an au pair family','','A family in Germany has agreed to take you to look after their children.',a=>a.age>=18&&a.age<=26]]},
  {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'I don\'t know',q:'What salary does the offer state?',n:'The amount before tax (gross), in euros. First choose: per year or per month.',ph:'For example: 50000',ph2:'For example: 3500',y:'Some visas have a minimum salary.',err:'Enter the amount in numbers.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
@@ -486,7 +488,7 @@ function engine(a){
 
  
  const eq=deg&&!reg; 
- r=mk('fach','Job in your profession (skilled-worker visa)','Fachkraft, § 18a and § 18b',eq?'For people whose degree is rated equal to a German one: you do skilled work.':'For people whose diploma or degree is recognised in Germany: you work in a skilled job.',{til:STAR,off:'Job offer',dip:ger?'German diploma or degree':eq?'Degree equal to a German one':'Must be recognised',dur:'Up to 4 years, can be extended'});
+ r=mk('fach','Job in your profession (skilled-worker visa)','Fachkraft, § 18a and § 18b',eq?'For people whose degree is rated equal to a German one: you do skilled work.':'For people whose diploma or degree is recognised in Germany: you work in a skilled job.'+(voc&&!deg&&!ger?' A university degree is not required: a vocational diploma is enough too, if it is fully recognised in Germany.':''),{til:STAR,off:'Job offer',dip:ger?'German diploma or degree':eq?'Degree equal to a German one':'Must be recognised',dur:'Up to 4 years, can be extended'});
  if(young) r.block=Y18; else if(!dip) r.block=DIPT;
  else{
   haveD(r);if(rec=='ful'&&!ger)have(r,'Recognised diploma');if(own&&has2)have(r,TN);
@@ -605,7 +607,7 @@ function engine(a){
    else need(r,'job','Employment contract','A contract with an employer in Germany. It must also include training for the German licence.',2.5,JOBS);
    if(W!='drv') chk(r,'Do you have driving experience?','The law does not require experience, but employers usually ask for it.',null,1.5);
    Y45(r);
-   if(de<2) chk(r,'German: for the exam','The law sets no level, but you need German for the exam and the job.',KURS,1.5);
+   if(de<2) chk(r,'German: for training and work','You can also take the theory exams (for the licence and the “beschleunigte Grundqualifikation”) in other languages, such as English, Russian or Turkish. The law sets no language level, but in practice you need German for the training and the job.',KURS,1.5);
    r.note='In some cases, 6 more months are added to the 15. ';
    r.go=L('Text of the law (in German)','https://www.gesetze-im-internet.de/beschv_2013/__24a.html');
   }

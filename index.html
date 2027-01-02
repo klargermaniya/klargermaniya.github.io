@@ -199,10 +199,12 @@ const PERM=[
   ['std','Öqiş, Ausbildung yoki iş izlaş vizasi','','Talaba, kasb örganuvçi yoki Chancenkarte egasi.'],
   ['unk','Bilmayman yoki boşqa','','Kartadagi yozuvni undan sörang.']];
 const KPER=[
-  ['new','Mutaxassis ruxsatnomasi yoki Blue Card','Birinçi marta 2024-yil 1-martda yoki undan keyin olgan','Farzandingiz 18 yoşdan katta va kasbi böyiça işlaydi. Kartada § 18a, § 18b, § 18g, § 19c Abs. 2 yoki «Blaue Karte EU» yozilgan.'],
+  ['new','Mutaxassis ruxsatnomasi yoki Blue Card','Birinçi marta 2024-yil 1-martda yoki undan keyin olgan','Farzandingiz 18 yoşdan katta va kasbi böyiça işlaydi. Kartada § 18a, § 18b, § 18g, § 19c Abs. 2 yoki «Blaue Karte EU» yozilgan.',a=>a.age>=36],
   ['kid','U hali 18 yoşga tölmagan va Germaniya fuqarosi','','Masalan, ota-onasidan biri Germaniya fuqarosi bölgan bola.'],
   ['oth','Boşqa hujjat yoki eskiroq ruxsatnoma','','Masalan, öqiş vizasi, Ausbildung, doimiy ruxsatnoma yoki Germaniya pasporti.'],
   ['unk','Bilmayman','','Kartadagi yozuvni undan sörang.']];
+/* kasbi, diplomi yoki iş tajribasi bor odam */
+const PROF=a=>D(a).dip||!!a.wrk&&a.wrk!='wnon';
 const YN=(y,n)=>[['yes',y||'Ha'],['no',n||'Yöq']];
 /* variant: [qiymat, matn, kiçik izoh, info, şart] */
 const Q=[
@@ -272,7 +274,7 @@ const Q=[
   ['new','0–3 yil oldin','','Diplomdagi sanaga qarang.'],['old','3 yildan köp vaqt oldin','','Diplomdagi sanaga qarang.',a=>a.age>=(a.unif=='mag'?25:24)]]},
  {k:'dde',q:'Diplomingizni qayerda olgansiz?',y:'Germaniyada olingan diplomni tan oldiriş kerak emas.',if:a=>D(a).dip,o:[
   ['no','Özbekistonda yoki boşqa davlatda','','Germaniyadan taşqarida öqigan bölsangiz.'],
-  ['de','Germaniyada','','Germaniya universiteti yoki Ausbildung diplomi.']]},
+  ['de','Germaniyada','','Germaniya universiteti yoki Ausbildung diplomi.',a=>a.age>=(D(a).deg?21:19)]]},
  {k:'rec',q:'Germaniya idorasi diplomingizni tekşirib, rasmiy javob berganmi?',n:'Köpçilikda bunday javob hali yöq. Bu odatiy hol.',y:'Bunday javob bölsa, ayrim vizalarni oliş osonroq.',if:a=>D(a).dip&&a.dde=='no',o:[
   ['unk','Yöq yoki bilmayman','','Hali murojaat qilmagan yoki javob kutayotgan bölsangiz.'],
   ['par','Ha, qisman tan olingan','','Xatda «teilweise Gleichwertigkeit» yozilgan böladi: bir qismi yetişmaydi.'],
@@ -304,10 +306,10 @@ const Q=[
  {k:'off',q:'Qölingizda Germaniyadan yozma taklif bormi?',n:'Oğzaki vaʼda yoki vositaçining gapi hisoblanmaydi.',y:'Köp yöllarda yozma taklif asosiy şart. Oddiy iş taklifi esa odatda yordam bermaydi.',o:[
   ['no','Yöq','','Köpçilik şu javobni beradi. Zarari yöq.'],
   ['mid','Vositaçi iş vaʼda qilyapti, lekin şartnoma yöq','','Taniş, agentlik yoki internetdagi odam iş topib beraman desa.',a=>a.age>=17],
-  ['job','Ha, kasbiy iş taklifi','','Şartnoma yoki rasmiy xat. Iş kasb yoki diplom talab qiladi: hamşira, muhandis, usta, dasturçi. Professional sportçi, artist va din xodimi ham şuni tanlasin.',a=>a.age>=18],
-  ['hlp','Ha, oddiy iş taklifi','','Kasb talab qilmaydigan iş: ombor, tozalaş, dala, zavodda yordamçi.',a=>a.age>=18],
-  ['aus','Ha, Ausbildung joyi','','Korxona bilan kasb örganiş şartnomasi.',a=>a.edu!='now'||a.age>=16],
-  ['adm','Ha, universitetga qabul xati','','Universitet yoki Studienkolleg (tayyorlov kursi) xati.',a=>D(a).att||a.edu=='now'&&a.age>=17],
+  ['job','Ha, kasbiy iş taklifi','','Şartnoma yoki rasmiy xat. Iş kasb yoki diplom talab qiladi: hamşira, muhandis, usta, dasturçi. Professional sportçi, artist va din xodimi ham şuni tanlasin.',a=>a.age>=18&&PROF(a)],
+  ['hlp','Ha, oddiy iş taklifi','','Kasb talab qilmaydigan iş: ombor, tozalaş, dala, zavodda yordamçi.',a=>a.age>=18&&!['year','study'].includes(a.goal)],
+  ['aus','Ha, Ausbildung joyi','','Korxona bilan kasb örganiş şartnomasi.',a=>a.goal!='year'&&(a.edu!='now'||a.age>=16)],
+  ['adm','Ha, universitetga qabul xati','','Universitet yoki Studienkolleg (tayyorlov kursi) xati.',a=>a.goal!='year'&&(D(a).att||a.edu=='now'&&a.age>=17)],
   ['fsj','Ha, köngillilik (volontyorlik) joyi','','FSJ, FÖJ yoki BFD dasturi böyiça kelişuv.',a=>a.age>=16&&a.edu!='now'],
   ['aup','Ha, au-pair oilasi bor','','Germaniyadagi oila sizni bolalariga qaraşga qabul qilgan.',a=>a.age>=18&&a.age<=26]]},
  {k:'sal',num:1,min:300,max:15000,unit:'€',skip:'Bilmayman',q:'Taklifda qança maoş yozilgan?',n:'Soliqdan oldingi summa (brutto), yevroda. Avval yillik yoki oylik ekanini tanlang.',ph:'Masalan: 50000',ph2:'Masalan: 3500',y:'Ayrim vizalarda eng kam maoş belgilangan.',err:'Summani raqam bilan yozing.',if:a=>a.off=='job'&&(D(a).dip||a.wrk=='it'||a.wrk=='drv'&&a.age>=45)},
@@ -487,7 +489,7 @@ function engine(a){
 
  /* 2 mutaxassis */
  const eq=deg&&!reg; /* reglamentsiz oliy diplom: "tan oldiriş" emas, "teng deb baholaniş" */
- r=mk('fach','Kasb böyiça iş (mutaxassis vizasi)','Fachkraft, § 18a va § 18b',eq?'Universitet diplomi nemis diplomiga teng deb baholanganlar uçun: malakali işda işlaysiz.':'Diplomi Germaniyada tan olinganlar uçun: malakali işda işlaysiz.',{til:STAR,off:'Iş taklifi',dip:ger?'Germaniya diplomi':eq?'Oliy diplom, nemis diplomiga teng':'Tan olingan bölsin',dur:'4 yilgaça, uzaytirsa böladi'});
+ r=mk('fach','Kasb böyiça iş (mutaxassis vizasi)','Fachkraft, § 18a va § 18b',eq?'Universitet diplomi nemis diplomiga teng deb baholanganlar uçun: malakali işda işlaysiz.':'Diplomi Germaniyada tan olinganlar uçun: malakali işda işlaysiz.'+(voc&&!deg&&!ger?' Universitet şart emas: Germaniyada töliq tan olingan kollej diplomi ham yetadi.':''),{til:STAR,off:'Iş taklifi',dip:ger?'Germaniya diplomi':eq?'Oliy diplom, nemis diplomiga teng':'Tan olingan bölsin',dur:'4 yilgaça, uzaytirsa böladi'});
  if(young) r.block=Y18; else if(!dip) r.block=DIPT;
  else{
   haveD(r);if(rec=='ful'&&!ger)have(r,'Diplom tan olingan');if(own&&has2)have(r,TN);
@@ -606,7 +608,7 @@ function engine(a){
    else need(r,'job','Iş şartnomasi','Germaniyadagi iş beruvçi bilan şartnoma. Unda nemis guvohnomasi uçun öqiş ham yozilgan bölişi kerak.',2.5,JOBS);
    if(W!='drv') chk(r,'Haydovçilik tajribangiz bormi?','Qonunda tajriba şart emas, lekin iş beruvçilar odatda tajribani söraydi.',null,1.5);
    Y45(r);
-   if(de<2) chk(r,'Nemis tili: imtihon uçun','Qonunda daraja yozilmagan, lekin imtihon va iş uçun amalda kerak.',KURS,1.5);
+   if(de<2) chk(r,'Nemis tili: öqiş va iş uçun','Nazariy imtihonlarni (guvohnoma va «beschleunigte Grundqualifikation») ruş, ingliz yoki turk tilida ham topşirsa böladi, özbek tilida esa yöq. Qonunda til darajasi yozilmagan, lekin öqişda va işda nemis tili amalda kerak.',KURS,1.5);
    r.note='Ayrim hollarda 15 oylik muddatga yana 6 oy qöşiladi. ';
    r.go=L('Qonun matni (nemis tilida)','https://www.gesetze-im-internet.de/beschv_2013/__24a.html');
   }
